@@ -1,0 +1,4127 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>HDR Presentation - Télécom Paris</title>
+
+		<link rel="stylesheet" href="css/reset.css">
+		<link rel="stylesheet" href="css/reveal.css">
+		<link rel="stylesheet" href="css/theme/telecom.css">
+
+		<!-- Theme used for syntax highlighting of code -->
+		<link rel="stylesheet" href="lib/css/github.css">
+
+		<!-- Printing and PDF exports -->
+		<script>
+			var link = document.createElement( 'link' );
+			link.rel = 'stylesheet';
+			link.type = 'text/css';
+			link.href = window.location.search.match( /print-pdf/gi ) ? 'css/print/pdf.css' : 'css/print/paper.css';
+			document.getElementsByTagName( 'head' )[0].appendChild( link );
+		</script>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<section class="cover" data-background="figures/background-blur.jpg"  data-state="no-title-footer no-progressbar has-dark-background">
+
+					<h2 id='coverh2'>Contributions to Speech Processing and Machine Listening</h2>
+					<h1  id='title_seminar'> HDR Presentation</h1>
+					<h3><a href="https://matfontaine.github.io/HDR_SLIDES", id='github_url'>matfontaine.github.io/HDR_SLIDES</a></h3>
+					<p id='coverauthors'>
+						Mathieu FONTAINE<br />
+						Associate Professor in Machine Listening
+					</p>
+					<p id="date">
+					December, 3rd
+					</p>
+					<p>
+					<img src="css/theme/img/logo-Telecom.svg" id="telecom" class="logo" alt="">
+					<aside class="notes">
+						<ul><li>We will consider historical audio source separation technique</li>
+									<li>e.g. no deep learning extensions or nonnegative matrix factorization</li>
+								<li>the Handbook for that course is available on the moodle (PAM/Audio_source_separation)</li>
+						</ul>
+					</aside>
+				</section>
+
+				<!-- Outline of the presentation -->
+				<section>
+					<h1>About me</h1>
+					<center>					
+						 <img src="figures/images/frise_1.png" width="100%">
+						 </center>
+			    <ul>
+					<li>Born in Le Mans (150km West of Paris)</li>
+				</ul>
+				</section>
+
+				<section>
+					<h1>About me</h1>
+					<center>					
+						 <img src="figures/images/frise_1.png" width="100%">
+						 </center>
+			    <ul>
+					<li>Born in Le Mans (150km West of Paris)</li>
+					<li>Bass/Lead vocalist in a Metal band for almost 20 years</li>
+
+				</ul>
+				</section>
+
+				
+				<section>
+					<h1>About me</h1>
+					<center>					
+						 <img src="figures/images/frise_1.png" width="100%">
+						 </center>
+			    <ul>
+					<li>Born in Le Mans (150km West of Paris)</li>
+					<li>Bass/Lead vocalist in a Metal band for almost 20 years</li>
+					<li>President of an independent Metal Music Label</li>
+					
+				</ul>
+				</section>
+
+	<section>
+					<h1> Audio Data Analysis & Signal Processing (ADASP) group</h1>
+					<center>
+						<img src="figures/images/ADASP_members.png" width="100%">
+					</center>
+					<ul>
+						<li>Currently in ADASP: 17 PhD students (co-supervised), 2 Post-docs, 1 RE</li>
+						<li>One permanent RE: Paraskevas Stamatiadis (Data Management)</li>
+					</ul>
+					</section>
+<section>
+  <h1>Main research projects</h1>
+  <div class="hdr-timeline" data-timeline="projects"></div>
+  <aside class="notes">
+    <p>SAROUMANE: multichannel speaker diarization, separation, sound event
+      detection and localization. Sicheng Mao: 2023–2026. Haocheng Liu: 2024,
+      co-funded by the Hi! Paris Scholarship. Baihan Li: internship, 3 months in 2025.</p>
+    <p>FakeDetect: CIEDS project involving Télécom Paris, ENSTA and École
+      polytechnique. Audio deepfake co-coordination. Internships in 2026:
+      Emile Beret, 6 months; Naman Kothari, 3 months.</p>
+    <p>FrontIA: speech/audio topic co-led with Yoshiaki Bando (AIST).
+      International partners include CMU, Oxford, MILA and Télécom Paris.</p>
+  </aside>
+</section>
+
+<section>
+  <h1>Research Projects Co-Supervision</h1>
+  <div class="hdr-timeline" data-timeline="supervision-projects"></div>
+  <aside class="notes">
+    <p>AUDIBLE: BPI i-demo project led by Slim Essid, with Mathieu Fontaine
+      coordinating the final 6 months. Elio Gruttadauria: 2022–2026.</p>
+    <p>Hi-Audio: ERC Advanced Grant of Gaël Richard. Louis Bahrman:
+      co-supervision on hybrid audio models, 2022–2025.
+      The bar shows the PhD period, rather than the full grant period.</p>
+  </aside>
+</section>
+
+<section>
+  <h1>Other doctoral funding</h1>
+  <div class="hdr-timeline" data-timeline="supervision-funding"></div>
+  <aside class="notes">
+    <p>DEESSE: co-supervision of Liam Kelley with Geoffroy Peeters,
+      with Orange and CentraleSupélec Rennes. Year supplied: 2024.</p>
+    <p>E4C: co-supervision of Wen Yang with Florence d’Alché-Buc. Year supplied: 2024.</p>
+    <p>CDSN: co-supervision of Louis Lalay with Roland Badeau, 2023–2026.</p>
+  </aside>
+</section>
+
+<section>
+  <h2 class="tl-heading">Joint Laboratories and collaborations</h2>
+  <div class="hdr-timeline" data-timeline="collectives"></div>
+  <aside class="notes">
+    <p>LISTEN: coordination during 2023 and part of 2025, including workshops,
+      seminars and steering committee meetings. Industrial partners include
+      Orosound/Syntiant, Sony AI, Valeo, MWM, BruitParif and Claimy.</p>
+    <p>LISTEN doctoral co-supervisions: Anton Emelchenkov and Victor Letzelter
+      with Valeo (2023–2026); Thomas Serre with Orosound/Syntiant (2023–2026);
+      Bernardo Vieira de Miranda (2024–?).</p>
+    <p>FinAI-Lab: BNP joint laboratory. Axis 3 co-led since 2026 with F. Roueff
+      and B. Barreau. Ayoub Marzoug and Sacha Hakim: September 2026;
+      Timothée Ly: 2026.</p>
+    <p>Ministry of the Interior: confirmed start in December 2026.
+      Co-supervision of Quoc Duong Nguyen with Gaël Richard on audio
+      segmentation and multi-task learning.</p>
+  </aside>
+</section>
+
+										<section>
+						<h1>Sound Scene: what can  be done ?</h1>
+						<div class="multiCol">
+							<div class="col">
+								<img src="figures/images/sound_scene.png" width="100%">
+								<center>
+								<caption>
+										<em>Sound Scene Illustration</em>
+									</caption>
+								</center>
+							</div>
+							<div class="col">
+
+							</div>
+							</div>
+							</section>
+
+					<section>
+						<h1>Sound Scene: what can  be done ?</h1>
+						<div class="multiCol">
+							<div class="col">
+								<img src="figures/images/sound_scene.png" width="100%">
+								<center>
+								<caption>
+										<em>Sound Scene Illustration</em>
+									</caption>
+								</center>
+							</div>
+							<div class="col">
+
+    <h3>Recover speech</h3>
+
+    <ul>
+		<li><strong>One desired speaker</strong>
+		$
+		\\
+		\quad \rightarrow \text{Speech enhancement (SE)} \\
+		$
+		</li>
+	</ul>
+	<img src="figures/images/speech_enhancement1.png" width="100%">
+				<div class="multiCol" style="margin-top:-0.em">
+				<div class="col">
+						<audio id="mix" controls style="width:100px; margin-left:0.5em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/no_sp.wav"/>
+							</audio>
+				</div>
+				<div class="col">
+						<audio id="vocals" controls style="width:100px; margin-left:3.0em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/cl_sp.wav"/>
+							</audio>
+				</div>
+
+    <!-- <p>
+      <strong>Several desired speakers</strong><br>
+      Speech separation · Multi-target speaker extraction
+    </p> -->
+
+    <!-- Exemple pour ajouter des noms
+    <p class="scene-phd">Louis Bahrman · Thomas Serre</p>
+    -->
+  </div>
+<p class="scene-phd"> Mainly my work as a PhD student and Post-doc (co-supervised interns at Kyodai)</p>
+  <!-- <div class="scene-branch fragment" data-fragment-index="1">
+    <h3>Estimate room acoustics</h3>
+
+    <p>
+      Acoustic parameter estimation · RIR estimation<br>
+      Mesh-to-RIR estimation
+    </p>
+  </div>
+
+  <div class="scene-branch fragment" data-fragment-index="2">
+    <h3>Identify activity and location</h3>
+
+    <p>
+      Voice activity detection · Speaker diarization<br>
+      Sound event detection · Sound source localization<br>
+      Joint sound event localization and detection
+    </p>
+  </div>
+
+  <div class="scene-branch fragment" data-fragment-index="3">
+    <h3>Describe the content</h3>
+
+    <p>
+      Automatic speech recognition · Audio captioning
+    </p>
+  </div>
+
+  <div class="scene-branch fragment" data-fragment-index="4">
+    <h3>Detect anomalies and manipulations</h3>
+
+    <p>
+      Audio deepfake detection · Acoustic anomaly detection
+    </p>
+  </div>
+
+  <p class="scene-generation fragment" data-fragment-index="5">
+    And we can also generate audio!
+  </p> -->
+
+	</div>
+
+	</section>
+
+					<section>
+						<h1>Sound Scene: what can  be done ?</h1>
+						<div class="multiCol">
+							<div class="col">
+								<img src="figures/images/sound_scene.png" width="100%">
+								<center>
+								<caption>
+										<em>Sound Scene Illustration</em>
+									</caption>
+								</center>
+							</div>
+							<div class="col">
+
+    <h3>Recover speech</h3>
+
+    <ul>
+		<li><strong>One desired speaker</strong>
+		$
+		\\
+		\quad \rightarrow \text{Speech enhancement (SE)} \\
+		\quad \rightarrow \text{Speech dereverberation} \\
+		$
+		</li>
+	</ul>
+	<img src="figures/images/dereverberation1.png" width="100%">
+   				<div class="multiCol" style="margin-top:-0.em">
+				<div class="col">
+						<audio id="mix" controls style="width:100px; margin-left:0.5em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/dereverberation_input_reverberant.wav"/>
+							</audio>
+				</div>
+				<div class="col">
+						<audio id="vocals" controls style="width:100px; margin-left:4.0em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/dereverberation_target_dry.wav"/>
+							</audio>
+ 
+						</div>
+  </div>
+<p class="scene-phd">Louis Bahrman  (PhD from 2022 to 2025 co-supervised w/ G. Richard, ERC Hi-Audio)</p>
+  <!-- <div class="scene-branch fragment" data-fragment-index="1">
+    <h3>Estimate room acoustics</h3>
+
+    <p>
+      Acoustic parameter estimation · RIR estimation<br>
+      Mesh-to-RIR estimation
+    </p>
+  </div>
+
+  <div class="scene-branch fragment" data-fragment-index="2">
+    <h3>Identify activity and location</h3>
+
+    <p>
+      Voice activity detection · Speaker diarization<br>
+      Sound event detection · Sound source localization<br>
+      Joint sound event localization and detection
+    </p>
+  </div>
+
+  <div class="scene-branch fragment" data-fragment-index="3">
+    <h3>Describe the content</h3>
+
+    <p>
+      Automatic speech recognition · Audio captioning
+    </p>
+  </div>
+
+  <div class="scene-branch fragment" data-fragment-index="4">
+    <h3>Detect anomalies and manipulations</h3>
+
+    <p>
+      Audio deepfake detection · Acoustic anomaly detection
+    </p>
+  </div>
+
+  <p class="scene-generation fragment" data-fragment-index="5">
+    And we can also generate audio!
+  </p> -->
+
+	</div>
+
+	</section>
+
+					<section>
+						<h1>Sound Scene: what can  be done ?</h1>
+						<div class="multiCol">
+							<div class="col">
+								<img src="figures/images/sound_scene.png" width="100%">
+								<center>
+								<caption>
+										<em>Sound Scene Illustration</em>
+									</caption>
+								</center>
+							</div>
+							<div class="col">
+
+    <h3>Recover speech</h3>
+
+    <ul>
+		<li><strong>One desired speaker</strong>
+		$
+		\\
+		\quad \rightarrow \text{Speech enhancement (SE)} \\
+		\quad \rightarrow \text{Speech dereverberation} \\
+		\quad  \rightarrow \text{Personalized SE}
+		$
+		</li>
+	</ul>
+		<img src="figures/images/PSE1.png" width="100%">
+   				<div class="multiCol" style="margin-top:0.0em">
+				<div class="col">
+						<audio id="a" controls style="width:100px; margin-left:1.8em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/bonus_mixture_three_speakers.wav"/>
+							</audio>
+				</div>
+			<div class="col">
+						<audio id="b" controls style="width:100px; margin-left:0.7em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/original_enrollment_A.wav"/>
+							</audio>
+				</div>
+				<div class="col">
+						<audio id="vc" controls style="width:100px; margin-left:0.0em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/original_A.wav"/>
+							</audio>
+
+
+						</div>
+    
+
+    <!-- <p>
+      <strong>Several desired speakers</strong><br>
+      Speech separation · Multi-target speaker extraction
+    </p> -->
+
+    <!-- Exemple pour ajouter des noms
+    <p class="scene-phd">Louis Bahrman · Thomas Serre</p>
+    -->
+  </div>
+<p class="scene-phd"> Thomas Serre  (PhD from 2023 to tomorrow ! <br> co-supervised w/ S. Essid and E. Benhaim Syntiant, Listen Lab)</p>
+  <!-- <div class="scene-branch fragment" data-fragment-index="1">
+    <h3>Estimate room acoustics</h3>
+
+    <p>
+      Acoustic parameter estimation · RIR estimation<br>
+      Mesh-to-RIR estimation
+    </p>
+  </div>
+
+  <div class="scene-branch fragment" data-fragment-index="2">
+    <h3>Identify activity and location</h3>
+
+    <p>
+      Voice activity detection · Speaker diarization<br>
+      Sound event detection · Sound source localization<br>
+      Joint sound event localization and detection
+    </p>
+  </div>
+
+  <div class="scene-branch fragment" data-fragment-index="3">
+    <h3>Describe the content</h3>
+
+    <p>
+      Automatic speech recognition · Audio captioning
+    </p>
+  </div>
+
+  <div class="scene-branch fragment" data-fragment-index="4">
+    <h3>Detect anomalies and manipulations</h3>
+
+    <p>
+      Audio deepfake detection · Acoustic anomaly detection
+    </p>
+  </div>
+
+  <p class="scene-generation fragment" data-fragment-index="5">
+    And we can also generate audio!
+  </p> -->
+
+	</div>
+
+	</section>
+
+
+	<section>
+		<h1>Sound Scene: what can  be done ?</h1>
+		<div class="multiCol">
+			<div class="col">
+				<img src="figures/images/sound_scene.png" width="100%">
+				<center>
+				<caption>
+						<em>Sound Scene Illustration</em>
+					</caption>
+				</center>
+			</div>
+			<div class="col">
+
+    <h3>Recover speech</h3>
+
+    <ul>
+		<li><strong>Several desired speakers</strong>
+		$
+		\\
+		\quad \rightarrow \text{Speech separation}
+		$
+		</li>
+	</ul>
+		<img src="figures/images/speech_sep.png" width="100%">
+   				<div class="multiCol" style="margin-top:0.0em">
+				<div class="col">
+						<audio id="a" controls style="width:100px; margin-left:1.8em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/bonus_mixture_three_speakers.wav"/>
+							</audio>
+				</div>
+			<div class="col">
+						<audio id="b" controls style="width:50px; margin-left:4.3em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/bonus_speaker_A_clean_aligned.wav"/>
+							</audio>
+				</div>
+				<div class="col">
+						<audio id="vc" controls style="width:50px; margin-left:2.6em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/bonus_speaker_B_clean_aligned.wav"/>
+							</audio>
+
+
+						</div>
+ 				<div class="col">
+						<audio id="vc" controls style="width:50px; margin-left:1.0em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/bonus_speaker_C_clean_aligned.wav"/>
+							</audio>
+
+
+						</div>   
+
+
+  </div>
+  
+<p class="scene-phd"> Part of my PhD and Post-Doc Experience too </p>
+
+	</div>
+
+	</section>	
+
+
+	<section>
+		<h1>Sound Scene: what can  be done ?</h1>
+		<div class="multiCol">
+			<div class="col">
+				<img src="figures/images/sound_scene.png" width="100%">
+				<center>
+				<caption>
+						<em>Sound Scene Illustration</em>
+					</caption>
+				</center>
+			</div>
+			<div class="col">
+
+    <h3>Recover speech</h3>
+
+    <ul>
+		<li><strong>Several desired speakers</strong>
+		$
+		\\
+		\quad \rightarrow \text{Speech separation} \\
+		\quad \rightarrow \text{\color{red}{Multi-target sp. extraction}}
+		$
+		</li>
+	</ul>
+		<img src="figures/images/MTSE1.png" width="100%">
+
+  
+<p class="scene-phd"> Part of Thomas PhD (new defined task!)</p>
+
+	</div>
+
+	</section>	
+
+
+					<section>
+						<h1>Sound Scene: what can  be done ?</h1>
+						<div class="multiCol">
+							<div class="col">
+								<img src="figures/images/sound_scene.png" width="100%">
+								<center>
+								<caption>
+										<em>Sound Scene Illustration</em>
+									</caption>
+								</center>
+							</div>
+							<div class="col">
+
+    <h3>Estimate Room Acoustics</h3>
+
+    <ul>
+		<li><strong>Room impulse response estimation and synthesis</strong>
+		$
+		\\
+		\quad \rightarrow \text{Using a Statistical Model} \\
+		$
+		</li>
+	</ul>
+	<img src="figures/images/RIR.png" width="100%">
+   				<div class="multiCol" style="margin-top:-0.em">
+				<div class="col">
+						<audio id="mix" controls style="width:100px; margin-left:0.5em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/dereverberation_target_dry.wav"/>
+							</audio>
+				</div>
+				
+				<div class="col">
+						<audio id="vocals" controls style="width:100px; margin-left:4.0em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/dereverberation_input_reverberant.wav"/>
+							</audio>
+ 
+						</div>
+  </div>
+
+    <p class="scene-phd"> Louis Lalay PhD (defense on December, 14th) <br> co-supervised with R. Badeau (CRDN scholarship)</p>
+
+  </div>
+
+
+
+	</div>
+
+	</section>	
+
+
+					<section>
+						<h1>Sound Scene: what can  be done ?</h1>
+						<div class="multiCol">
+							<div class="col">
+								<img src="figures/images/sound_scene.png" width="100%">
+								<center>
+								<caption>
+										<em>Sound Scene Illustration</em>
+									</caption>
+								</center>
+							</div>
+							<div class="col">
+
+    <h3>Estimate Room Acoustics</h3>
+
+    <ul>
+		<li><strong>Room impulse response estimation and synthesis</strong>
+		$
+		\\
+		\quad \rightarrow \text{Using a Statistical Model} \\
+		\quad \rightarrow \text{Using the Mesh of a Room} \\
+		$
+		</li>
+	</ul>
+	<center><img src="figures/images/Mesh1.png" width="60%"></center>
+    <p class="scene-phd"> Liam Kelley's intership co-supervised with <br> K. Yoshii, D. Di Carlo and A. Aditya Nugraha (RIKEN AIP)</p>
+
+  </div>
+
+
+
+	</div>
+
+	</section>		
+
+<section>
+		<h1>Sound Scene: what can  be done ?</h1>
+		<div class="multiCol">
+			<div class="col">
+				<img src="figures/images/sound_scene.png" width="100%">
+				<center>
+				<caption>
+						<em>Sound Scene Illustration</em>
+					</caption>
+				</center>
+			</div>
+			<div class="col">
+
+    <h3>Identify Activity, Location of sound</h3>
+
+    <ul>
+		<li>Speaker diarization</li>
+
+	</ul>
+	<img src="figures/images/speaker_diarization.png" width="100%">
+<p class="scene-phd">Elio Gruttadauria co-supervised with S. Essid <br>on streaming speaker diarization 
+<br>
+Sicheng Mao co-supervised with A. Larcher & Roland Badeau <br>on Multichannel speaker separation and diarization 
+</p>
+						</div>   
+
+
+  </div>
+  
+
+
+
+
+	</section>	
+
+
+	<section>
+		<h1>Sound Scene: what can  be done ?</h1>
+		<div class="multiCol">
+			<div class="col">
+				<img src="figures/images/sound_scene.png" width="100%">
+				<center>
+				<caption>
+						<em>Sound Scene Illustration</em>
+					</caption>
+				</center>
+			</div>
+			<div class="col">
+
+    <h3>Identify Activity, Location of sound</h3>
+
+    <ul>
+		<li>Speaker diarization</li>
+		<li>Sound event detection and localization</li>
+
+	</ul>
+	<img src="figures/images/SELD_task1.png" width="100%">
+	<audio id="mix" controls style="width:100px;
+	position:absolute;
+                left:22em;
+                bottom:9em;
+                width:100px;
+                z-index:2;
+	">
+<source
+		type="audio/mpeg"
+		src="multimedia/mix_SELD.wav"/>
+	</audio>
+<p class="scene-phd">Haocheng Liu co-supervised with G. Richard and D. Di Carlo <br>on  Multichannel physically-informed machine listening
+</p>
+						</div>   
+  </div>
+	</section>	
+
+	<section>
+		<h1>Sound Scene: what can  be done ?</h1>
+		<div class="multiCol">
+			<div class="col">
+				<img src="figures/images/sound_scene.png" width="100%">
+				<center>
+				<caption>
+						<em>Sound Scene Illustration</em>
+					</caption>
+				</center>
+			</div>
+			<div class="col">
+
+    <h3>Detect Anomalies and/or manipulations</h3>
+
+    <ul>
+		<li>Audio Deepfake Detection</li>
+
+	</ul>
+	<img src="figures/images/deepfake1.png" width="100%">
+		<audio id="mix" controls style="width:100px; margin-left:2em; margin-top:0em;">
+<source
+		type="audio/mpeg"
+		src="multimedia/mix_fake.wav"/>
+	</audio>
+<p class="scene-phd"> Naman Kothari and Emile Beret<br>on  Partial conversational deepfake audio dataset <br> and meta-learning for speech deepfake detection (CIEDS project)
+</p>
+						</div>   
+  </div>
+	</section>	
+
+		<section>
+		<h1>Sound Scene: what can  be done ?</h1>
+		<div class="multiCol">
+			<div class="col">
+				<img src="figures/images/sound_scene.png" width="100%">
+				<center>
+				<caption>
+						<em>Sound Scene Illustration</em>
+					</caption>
+				</center>
+			</div>
+			<div class="col">
+
+    <h3>Detect Anomalies and/or manipulations</h3>
+
+    <ul>
+		<li>Audio Deepfake Detection</li>
+		<li>Anomaly Detection</li>
+	</ul>
+	<img src="figures/images/anomaly1.png" width="100%">
+		<audio id="mix" controls style="width:100px; margin-left:2em; margin-top:0em;">
+<source
+		type="audio/mpeg"
+		src="multimedia/moteur_anomalie.wav"/>
+	</audio>
+<p class="scene-phd">Anton Emelchenkov co-supervised with F. Roueff, Y. Grenier and H. Mahe (Valéo)<br>
+	on  Anomaly detection on non-stationary time series (LISTEN Lab)
+</p>
+						</div>   
+  </div>
+	</section>	
+
+		<section>
+		<h1>Sound Scene: what can  be done ?</h1>
+		<div class="multiCol">
+			<div class="col">
+				<img src="figures/images/sound_scene.png" width="100%">
+				<center>
+				<caption>
+						<em>Sound Scene Illustration</em>
+					</caption>
+				</center>
+			</div>
+			<div class="col">
+
+    <h3>Describe the scene with text</h3>
+
+    <ul>
+		<li>Automatic Speech Recognition</li>
+	</ul>
+	<img src="figures/images/MASR1.png" width="100%">
+
+					</div>   
+  </div>
+	</section>		
+
+		<section>
+		<h1>Sound Scene: what can  be done ?</h1>
+		<div class="multiCol">
+			<div class="col">
+				<img src="figures/images/sound_scene.png" width="100%">
+				<center>
+				<caption>
+						<em>Sound Scene Illustration</em>
+					</caption>
+				</center>
+			</div>
+			<div class="col">
+
+    <h3>Describe the scene with text</h3>
+
+    <ul>
+		<li>Automatic Speech Recognition</li>
+		<li>Audio captioning</li>
+	</ul>
+	<img src="figures/images/captioning1.png" width="100%">
+
+					</div>   
+  </div>
+ <p class="scene-phd">$\rightarrow$ Part of Victor Letzelter PhD co-supervised with G. Richard, S. Essid et al. (Valeo) <br>
+	 on Multiple Choice learing for ambiguous signals (LISTEN Lab)
+</p> 
+	</section>
+
+		<section>
+		<h1>Sound Scene: what can  be done ?</h1>
+		<div class="multiCol">
+			<div class="col">
+				<img src="figures/images/sound_scene.png" width="100%">
+				<center>
+				<caption>
+						<em>Sound Scene Illustration</em>
+					</caption>
+				</center>
+			</div>
+			<div class="col">
+
+    <h3>We can also generate audio !</h3>
+
+<p class="scene-phd">Haocheng Liu and Teysir Baoueb Internships co-supervised with G. Richard and J. Le Roux (MERL)<br>
+	on  Mel-spectrogram to audio generation using generative models<br>
+	Bernardo Vieira de Miranda PhD co-supervised with G. Richard and S. Essid (LISTEN Lab) on<br>
+	Audio generation with foundation models
+</p>
+					</div> <br>
+  </div>
+	</section>
+<!-- Q1 : question seule -->
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q1: How can we model sound sources and/or their acoustic environment ?<br>
+  </div>
+</section>
+
+<!-- Q1 : première colonne -->
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q1: How can we model sound sources and/or their acoustic environment ?<br>
+  </div>
+  <p></p>
+
+  <div class="multiCol">
+    <div class="col">
+      <div class="references" style="font-size:12pt;">
+        <ul>
+          <b>Speech separation</b><br>
+          <li>Nugraha et al. <em>Time-domain audio source separation based on gaussian processes with deep kernel learning</em>. WASPAA (2023).</li>
+          <li>Fontaine et al. <em>Generalized fast multichannel nonnegative matrix factorization based on Gaussian scale mixtures for blind source separation</em>. TASLP (2022).</li>
+          <li>Nugraha et al. <em>Flow-based fast multichannel nonnegative matrix factorization for blind source separation</em>. ICASSP (2022).</li>
+          <li>Bando et al. <em>Neural full-rank spatial covariance analysis for blind source separation</em>. SPL (2021).</li>
+          <li>Yoshii et al. <em>Fast multichannel correlated tensor factorization for blind source separation</em>. EUSIPCO (2021).</li>
+          <li>Fontaine et al. <em>Separation of alpha-stable random vectors</em>. Signal Processing (2020).</li>
+          <li>Nugraha et al. <em>Flow-based independent vector analysis for blind source separation</em>. SPL (2020).</li>
+          <li>Fontaine et al. <em>Multichannel audio modeling with elliptically stable tensor decomposition</em>. LVA/ICA (2018).</li>
+
+          <b>Speech enhancement and super-resolution</b><br>
+          <li>Nugraha et al. <em>Sampling-Rate-Agnostic Speech Super-Resolution Based on Gaussian Process Dynamical Systems with Deep Kernel Learning</em>. ICASSP (2026).</li>
+          <li>Fontaine et al. <em>Unsupervised Robust Speech Enhancement Based on Alpha-Stable Fast Multichannel Nonnegative Matrix Factorization</em>. Interspeech (2020).</li>
+          <li>Fontaine et al. <em>Cauchy multichannel speech enhancement with a deep speech prior</em>. EUSIPCO (2019).</li>
+          <li>Fontaine et al. <em>Explaining the parameterized Wiener filter with alpha-stable processes</em>. WASPAA (2017).</li>
+
+          <b>Speech dereverberation</b><br>
+          <li>Sekiguchi et al. <em>Autoregressive moving average jointly-diagonalizable spatial covariance analysis for joint source separation and dereverberation</em>. TASLP (2022).</li>
+          <li>Fontaine et al. <em>Alpha-stable autoregressive fast multichannel nonnegative matrix factorization for joint speech enhancement and dereverberation</em>. Interspeech (2021).</li>
+          <li>Sekiguchi et al. <em>Autoregressive fast multichannel nonnegative matrix factorization for joint blind source separation and dereverberation</em>. ICASSP (2021).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col"></div>
+  </div>
+</section>
+
+<!-- Q1 : les deux colonnes -->
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q1: How can we model sound sources and/or their acoustic environment ?<br>
+  </div>
+  <p></p>
+
+  <div class="multiCol">
+    <div class="col">
+      <div class="references" style="font-size:12pt;">
+        <ul>
+          <b>Speech separation</b><br>
+          <li>Nugraha et al. <em>Time-domain audio source separation based on gaussian processes with deep kernel learning</em>. WASPAA (2023).</li>
+          <li>Fontaine et al. <em>Generalized fast multichannel nonnegative matrix factorization based on Gaussian scale mixtures for blind source separation</em>. TASLP (2022).</li>
+          <li>Nugraha et al. <em>Flow-based fast multichannel nonnegative matrix factorization for blind source separation</em>. ICASSP (2022).</li>
+          <li>Bando et al. <em>Neural full-rank spatial covariance analysis for blind source separation</em>. SPL (2021).</li>
+          <li>Yoshii et al. <em>Fast multichannel correlated tensor factorization for blind source separation</em>. EUSIPCO (2021).</li>
+          <li>Fontaine et al. <em>Separation of alpha-stable random vectors</em>. Signal Processing (2020).</li>
+          <li>Nugraha et al. <em>Flow-based independent vector analysis for blind source separation</em>. SPL (2020).</li>
+          <li>Fontaine et al. <em>Multichannel audio modeling with elliptically stable tensor decomposition</em>. LVA/ICA (2018).</li>
+
+          <b>Speech enhancement and super-resolution</b><br>
+          <li>Nugraha et al. <em>Sampling-Rate-Agnostic Speech Super-Resolution Based on Gaussian Process Dynamical Systems with Deep Kernel Learning</em>. ICASSP (2026).</li>
+          <li>Fontaine et al. <em>Unsupervised Robust Speech Enhancement Based on Alpha-Stable Fast Multichannel Nonnegative Matrix Factorization</em>. Interspeech (2020).</li>
+          <li>Fontaine et al. <em>Cauchy multichannel speech enhancement with a deep speech prior</em>. EUSIPCO (2019).</li>
+          <li>Fontaine et al. <em>Explaining the parameterized Wiener filter with alpha-stable processes</em>. WASPAA (2017).</li>
+
+          <b>Speech dereverberation</b><br>
+          <li>Sekiguchi et al. <em>Autoregressive moving average jointly-diagonalizable spatial covariance analysis for joint source separation and dereverberation</em>. TASLP (2022).</li>
+          <li>Fontaine et al. <em>Alpha-stable autoregressive fast multichannel nonnegative matrix factorization for joint speech enhancement and dereverberation</em>. Interspeech (2021).</li>
+          <li>Sekiguchi et al. <em>Autoregressive fast multichannel nonnegative matrix factorization for joint blind source separation and dereverberation</em>. ICASSP (2021).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="references" style="font-size:12pt;">
+        <ul>
+          <b>Speaker diarization</b><br>
+          <li>Mao et al. <em>Neural Multichannel Distant Speaker Diarization with Heavy-Tailed Source Separation Model</em>. SLT (2026).</li>
+
+          <b>Sound source localization</b><br>
+          <li>Di Carlo et al. <em>SHAMaNS: Sound Localization with Hybrid Alpha-Stable Spatial Measure and Neural Steerer</em>. EUSIPCO (2025).</li>
+          <li>Fontaine et al. <em>Elliptically Contoured Alpha-Stable Representation for MUSIC-Based Sound Source Localization</em>. EUSIPCO (2022).</li>
+          <li>Fontaine et al. <em>Scalable Source Localization with Multichannel α-Stable Distributions</em>. EUSIPCO (2017).</li>
+
+          <b>Room acoustics and RIR estimation</b><br>
+          <li>Rodrigues et al. <em>Taylor-SWFT: Fast Discrete Statistical Wave Field Theory Using Taylor Expansion for Late Reverberation</em>. Forum Acusticum (2026).</li>
+          <li>Lalay et al. <em>Modèle physique variationnel pour l'estimation de réponses impulsionnelles de salles</em>. GRETSI (2025).</li>
+          <li>Lalay et al. <em>Unified Variational and Physics-aware Model for Room Impulse Response Estimation</em>. Interspeech (2025).</li>
+          <li>Kelley et al. <em>RIR-in-a-Box: Estimating Room Acoustics from 3D Mesh Data through Shoebox Approximation</em>. Interspeech (2024).</li>
+
+          <b>Spatial audio modeling and rendering</b><br>
+          <li>Di Carlo et al. <em>Gaussian Process Regression of Steering Vectors With Physics-Aware Deep Composite Kernels for Augmented Listening</em>. TASLP (2026).</li>
+          <li>Picard et al. <em>SIRUP: A Diffusion-Based Virtual Upmixer of Steering Vectors for Highly-Directive Spatialization with First-Order Ambisonics</em>. ICASSP (2026).</li>
+          <li>Di Carlo et al. <em>Neural Steerer: Novel Steering Vector Synthesis with a Causal Neural Field over Frequency and Direction</em>. ICASSPW (2024).</li>
+
+          <b>Vibration analysis and anomaly detection</b><br>
+          <li>Emelchenkov et al. <em>ALERT: Anomaly Detection in Non-Stationary Time Series Using a Linear Autoregressive Latent Space</em>. Submitted to MSSP (2026).</li>
+          <li>Emelchenkov et al. <em>Multifrequency highly oscillating aperiodic amplitude estimation for nonlinear chirp signal</em>. EUSIPCO (2024).</li>
+
+          <b>Audio generation</b><br>
+          <li>Miranda et al. <em>Exploring Representation Autoencoders for Text-to-Audio Generation</em>. arXiv preprint (2026).</li>
+          <li>Baoueb et al. <em>SpecDiff-GAN: A Spectrally-Shaped Noise Diffusion GAN for Speech and Music Synthesis</em>. ICASSP (2024).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q1: How can we model sound sources and/or their acoustic environment ?<br>
+  </div>
+  <p></p>
+
+  <div class="multiCol">
+    <div class="col">
+      <div class="references" style="font-size:12pt;">
+        <ul>
+          <b>Speech separation</b><br>
+          <li style="opacity: 20%;">Nugraha et al. <em>Time-domain audio source separation based on gaussian processes with deep kernel learning</em>. WASPAA (2023).</li>
+          <li style="opacity: 20%;">Fontaine et al. <em>Generalized fast multichannel nonnegative matrix factorization based on Gaussian scale mixtures for blind source separation</em>. TASLP (2022).</li>
+          <li style="opacity: 20%;">Nugraha et al. <em>Flow-based fast multichannel nonnegative matrix factorization for blind source separation</em>. ICASSP (2022).</li>
+          <li style="opacity: 20%;">Bando et al. <em>Neural full-rank spatial covariance analysis for blind source separation</em>. SPL (2021).</li>
+          <li style="opacity: 20%;">Yoshii et al. <em>Fast multichannel correlated tensor factorization for blind source separation</em>. EUSIPCO (2021).</li>
+          <li style="opacity: 20%;">Fontaine et al. <em>Separation of alpha-stable random vectors</em>. Signal Processing (2020).</li>
+          <li style="opacity: 20%;">Nugraha et al. <em>Flow-based independent vector analysis for blind source separation</em>. SPL (2020).</li>
+          <li style="opacity: 20%;">Fontaine et al. <em>Multichannel audio modeling with elliptically stable tensor decomposition</em>. LVA/ICA (2018).</li>
+
+          <b>Speech enhancement and super-resolution</b><br>
+         <li style="opacity: 20%;">Nugraha et al. <em>Sampling-Rate-Agnostic Speech Super-Resolution Based on Gaussian Process Dynamical Systems with Deep Kernel Learning</em>. ICASSP (2026).</li>
+         <li style="opacity: 20%;">Fontaine et al. <em>Unsupervised Robust Speech Enhancement Based on Alpha-Stable Fast Multichannel Nonnegative Matrix Factorization</em>. Interspeech (2020).</li>
+          <li style="opacity: 20%;">Fontaine et al. <em>Cauchy multichannel speech enhancement with a deep speech prior</em>. EUSIPCO (2019).</li>
+          <li style="opacity: 20%;">Fontaine et al. <em>Explaining the parameterized Wiener filter with alpha-stable processes</em>. WASPAA (2017).</li>
+
+          <b>Speech dereverberation</b><br>
+          <li style="opacity: 20%;">Sekiguchi et al. <em>Autoregressive moving average jointly-diagonalizable spatial covariance analysis for joint source separation and dereverberation</em>. TASLP (2022).</li>
+         <li style="opacity: 20%;">Fontaine et al. <em>Alpha-stable autoregressive fast multichannel nonnegative matrix factorization for joint speech enhancement and dereverberation</em>. Interspeech (2021).</li>
+         <li style="opacity: 20%;">Sekiguchi et al. <em>Autoregressive fast multichannel nonnegative matrix factorization for joint blind source separation and dereverberation</em>. ICASSP (2021).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="references" style="font-size:12pt;">
+        <ul>
+          <b>Speaker diarization</b><br>
+          <li>Mao et al. <em>Neural Multichannel Distant Speaker Diarization with Heavy-Tailed Source Separation Model</em>. SLT (2026).</li>
+
+          <b>Sound source localization</b><br>
+          <li style="opacity: 20%;">Di Carlo et al. <em>SHAMaNS: Sound Localization with Hybrid Alpha-Stable Spatial Measure and Neural Steerer</em>. EUSIPCO (2025).</li>
+          <li style="opacity: 20%;">Fontaine et al. <em>Elliptically Contoured Alpha-Stable Representation for MUSIC-Based Sound Source Localization</em>. EUSIPCO (2022).</li>
+          <li style="opacity: 20%;">Fontaine et al. <em>Scalable Source Localization with Multichannel α-Stable Distributions</em>. EUSIPCO (2017).</li>
+
+          <b>Room acoustics and RIR estimation</b><br>
+          <li style="opacity: 20%;">Rodrigues et al. <em>Taylor-SWFT: Fast Discrete Statistical Wave Field Theory Using Taylor Expansion for Late Reverberation</em>. Forum Acusticum (2026).</li>
+         <li style="opacity: 20%;">Lalay et al. <em>Modèle physique variationnel pour l'estimation de réponses impulsionnelles de salles</em>. GRETSI (2025).</li>
+          <li style="opacity: 20%;">Lalay et al. <em>Unified Variational and Physics-aware Model for Room Impulse Response Estimation</em>. Interspeech (2025).</li>
+          <li style="opacity: 20%;">Kelley et al. <em>RIR-in-a-Box: Estimating Room Acoustics from 3D Mesh Data through Shoebox Approximation</em>. Interspeech (2024).</li>
+
+          <b>Spatial audio modeling and rendering</b><br>
+          <li style="opacity: 20%;">Di Carlo et al. <em>Gaussian Process Regression of Steering Vectors With Physics-Aware Deep Composite Kernels for Augmented Listening</em>. TASLP (2026).</li>
+         <li style="opacity: 20%;">Picard et al. <em>SIRUP: A Diffusion-Based Virtual Upmixer of Steering Vectors for Highly-Directive Spatialization with First-Order Ambisonics</em>. ICASSP (2026).</li>
+          <li style="opacity: 20%;">Di Carlo et al. <em>Neural Steerer: Novel Steering Vector Synthesis with a Causal Neural Field over Frequency and Direction</em>. ICASSPW (2024).</li>
+
+          <b>Vibration analysis and anomaly detection</b><br>
+          <li style="opacity: 20%;">Emelchenkov et al. <em>ALERT: Anomaly Detection in Non-Stationary Time Series Using a Linear Autoregressive Latent Space</em>. Submitted to MSSP (2026).</li>
+          <li style="opacity: 20%;">Emelchenkov et al. <em>Multifrequency highly oscillating aperiodic amplitude estimation for nonlinear chirp signal</em>. EUSIPCO (2024).</li>
+
+          <b>Audio generation</b><br>
+          <li style="opacity: 20%;">Miranda et al. <em>Exploring Representation Autoencoders for Text-to-Audio Generation</em>. arXiv preprint (2026).</li>
+          <li style="opacity: 20%;">Baoueb et al. <em>SpecDiff-GAN: A Spectrally-Shaped Noise Diffusion GAN for Speech and Music Synthesis</em>. ICASSP (2024).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q2 : question seule -->
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q2: How can we use prior knowledge to guide learning and inference?<br>
+  </div>
+</section>
+
+<!-- Q2 : question et références -->
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q2: How can we use prior knowledge to guide learning and inference?<br>
+  </div>
+  <p></p>
+
+  <div class="references" style="font-size:12pt;">
+    <ul>
+      <b>Speech separation and <font color="red">Multi-Target Speaker extraction</font></b><br>
+      <li>Serre et al. <em>MTSE: Multi-Target Speaker Extraction for Conversation Scenarios</em>. Interspeech (2025).</li>
+      <li>Du et al. <em>Semi-supervised multichannel speech separation based on a phone- and speaker-aware deep generative model of speech spectrograms</em>. EUSIPCO (2021).</li>
+
+      <b>Personalized speech enhancement</b><br>
+      <li>Serre et al. <em>Contrastive knowledge distillation for embedding refinement in personalized speech enhancement</em>. ICASSP (2025).</li>
+
+      <b>Speech dereverberation</b><br>
+      <li>Bahrman et al. <em>U-DREAM: Unsupervised Dereverberation Guided by a Reverberation Model</em>. TASLP (2026).</li>
+      <li>Bahrman et al. <em>A hybrid model for weakly-supervised speech dereverberation</em>. ICASSP (2025).</li>
+      <li>Bahrman et al. <em>Déréverbération non-supervisée de la parole par modèle hybride</em>. GRETSI (2025).</li>
+      <li>Bahrman et al. <em>Speech dereverberation constrained on room impulse response characteristics</em>. Interspeech (2024).</li>
+
+      <b>Speaker diarization</b><br>
+      <li>Mao et al. <em>Neural Multichannel Distant Speaker Diarization and Source Separation with Beta Speaker Activity Prior</em>. Interspeech (2026).</li>
+
+      <b>Sound event localization and detection</b><br>
+      <li>Liu et al. <em>Physically Informed Spatial Regularization for Sound Event Localization and Detection</em>. WASPAA (2025).</li>
+
+      <b>Spatial audio modeling and rendering</b><br>
+      <li>Martinez et al. <em>Physics-Informed Learning of Neural Scattering Fields Towards Measurement-Free Mesh-to-HRTF Estimation</em>. ICASSP (2026).</li>
+
+      <b>Audio generation</b><br>
+      <li>Baoueb et al. <em>GLA-Grad++: An Improved Griffin-Lim Guided Diffusion Model for Speech Synthesis</em>. ICASSP (2026).</li>
+      <li>Liu et al. <em>GLA-Grad: A Griffin-Lim Extended Waveform Generation Diffusion Model</em>. ICASSP (2024).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q2: How can we use prior knowledge to guide learning and inference?<br>
+  </div>
+  <p></p>
+
+  <div class="references" style="font-size:12pt;">
+    <ul>
+      <b>Speech separation and <font color="red">Multi-Target Speaker extraction</font></b><br>
+      <li>Serre et al. <em>MTSE: Multi-Target Speaker Extraction for Conversation Scenarios</em>. Interspeech (2025).</li>
+      <li style="opacity: 20%;">Du et al. <em>Semi-supervised multichannel speech separation based on a phone- and speaker-aware deep generative model of speech spectrograms</em>. EUSIPCO (2021).</li>
+
+      <b>Personalized speech enhancement</b><br>
+      <li style="opacity: 20%;">Serre et al. <em>Contrastive knowledge distillation for embedding refinement in personalized speech enhancement</em>. ICASSP (2025).</li>
+
+      <b>Speech dereverberation</b><br>
+      <li>Bahrman et al. <em>U-DREAM: Unsupervised Dereverberation Guided by a Reverberation Model</em>. TASLP (2026).</li>
+      <li style="opacity: 20%;">Bahrman et al. <em>A hybrid model for weakly-supervised speech dereverberation</em>. ICASSP (2025).</li>
+      <li style="opacity: 20%;">Bahrman et al. <em>Déréverbération non-supervisée de la parole par modèle hybride</em>. GRETSI (2025).</li>
+      <li style="opacity: 20%;">Bahrman et al. <em>Speech dereverberation constrained on room impulse response characteristics</em>. Interspeech (2024).</li>
+
+      <b>Speaker diarization</b><br>
+      <li>Mao et al. <em>Neural Multichannel Distant Speaker Diarization and Source Separation with Beta Speaker Activity Prior</em>. Interspeech (2026).</li>
+
+      <b>Sound event localization and detection</b><br>
+      <li>Liu et al. <em>Physically Informed Spatial Regularization for Sound Event Localization and Detection</em>. WASPAA (2025).</li>
+
+      <b>Spatial audio modeling and rendering</b><br>
+     <li style="opacity: 20%;">Martinez et al. <em>Physics-Informed Learning of Neural Scattering Fields Towards Measurement-Free Mesh-to-HRTF Estimation</em>. ICASSP (2026).</li>
+
+      <b>Audio generation</b><br>
+      <li style="opacity: 20%;">Baoueb et al. <em>GLA-Grad++: An Improved Griffin-Lim Guided Diffusion Model for Speech Synthesis</em>. ICASSP (2026).</li>
+      <li style="opacity: 20%;">Liu et al. <em>GLA-Grad: A Griffin-Lim Extended Waveform Generation Diffusion Model</em>. ICASSP (2024).</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- Q3 : question seule -->
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q3: How can we represent ambiguity and uncertainty in sound-scene analysis?<br>
+  </div>
+</section>
+
+<!-- Q3 : question et références -->
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q3: How can we represent ambiguity and uncertainty in sound-scene analysis?<br>
+  </div>
+  <p></p>
+
+  <div class="references" style="font-size:12pt;">
+    <ul>
+      <b>Sound scene analysis and uncertainty modeling</b><br>
+      <li>Letzelter et al. <em>Winner-takes-all learners are geometry-aware conditional density estimators</em>. ICML (2024).</li>
+      <li>Letzelter et al. <em>Resilient multiple choice learning: A learned scoring scheme with application to audio scene analysis</em>. NeurIPS (2023).</li>
+
+      <b>Audio captioning and language generation</b><br>
+      <li>Letzelter et al. <em>Multiple Choice Learning of Low-Rank Adapters for Language Modeling</em>. ICML (2026).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q3: How can we represent ambiguity and uncertainty in sound-scene analysis?<br>
+  </div>
+  <p></p>
+
+  <div class="references" style="font-size:12pt;">
+    <ul>
+      <b>Sound scene analysis and uncertainty modeling</b><br>
+      <li style="opacity: 20%;">Letzelter et al. <em>Winner-takes-all learners are geometry-aware conditional density estimators</em>. ICML (2024).</li>
+      <li>Letzelter et al. <em>Resilient multiple choice learning: A learned scoring scheme with application to audio scene analysis</em>. NeurIPS (2023).</li>
+
+      <b>Audio captioning and language generation</b><br>
+      <li>Letzelter et al. <em>Multiple Choice Learning of Low-Rank Adapters for Language Modeling</em>. ICML (2026).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Q4 : question seule -->
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q4: How can we achieve efficient and adaptive inference under computational and latency constraints?<br>
+  </div>
+</section>
+
+<!-- Q4 : question et références -->
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q4: How can we achieve efficient and adaptive inference under computational and latency constraints?<br>
+  </div>
+  <p></p>
+
+  <div class="references" style="font-size:12pt;">
+    <ul>
+      <b>Speech enhancement and automatic speech recognition</b><br>
+      <li>Fujita et al. <em>Run-Time Adaptation of Neural Beamforming for Robust Speech Dereverberation and Denoising</em>. APSIPA ASC (2024).</li>
+      <li>Du et al. <em>Direction-Aware Joint Adaptation of Neural Speech Enhancement and Recognition in Real Multiparty Conversational Environments</em>. Interspeech (2022).</li>
+      <li>Nugraha et al. <em>DNN-free low-latency adaptive speech enhancement based on frame-online beamforming powered by block-online FastMNMF</em>. IWAENC (2022).</li>
+      <li>Sekiguchi et al. <em>Direction-aware adaptive online neural speech enhancement with an augmented reality headset in real noisy conversational environments</em>. IROS (2022).</li>
+
+      <b>Personalized speech enhancement</b><br>
+      <li>Khodakov et al. <em>Towards On-Edge Personalized Speech Enhancement with Feature-Based Knowledge Distillation</em>. EUSIPCO (2026).</li>
+      <li>Serre et al. <em>A lightweight dual-stage framework for personalized speech enhancement based on DeepFilterNet2</em>. ICASSPW (2024).</li>
+
+      <b>Speaker diarization</b><br>
+      <li>Gruttadauria et al. <em>O-EENC-SD: Efficient Online End-to-End Neural Clustering for Speaker Diarization</em>. ICASSP (2025).</li>
+      <li>Gruttadauria et al. <em>Online speaker diarization of meetings guided by speech separation</em>. ICASSP (2024).</li>
+
+      <b>Sound source localization</b><br>
+      <li>Fontaine et al. <em>Sketching for nearfield acoustic imaging of heavy-tailed sources</em>. LVA/ICA (2017).</li>
+
+      <b>Audio model compression</b><br>
+      <li>Diecidue et al. <em>The Silence of the Weights: A Structural Pruning Strategy for Attention-Based Audio Signal Architectures with Second-Order Metrics</em>. Interspeech (2026).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h1>Research questions addressed in my contributions</h1>
+  <div class="affirmation">
+    Q4: How can we achieve efficient and adaptive inference under computational and latency constraints?<br>
+  </div>
+  <p></p>
+
+  <div class="references" style="font-size:12pt;">
+    <ul>
+      <b>Speech enhancement and automatic speech recognition</b><br>
+      <li style="opacity: 20%;">Fujita et al. <em>Run-Time Adaptation of Neural Beamforming for Robust Speech Dereverberation and Denoising</em>. APSIPA ASC (2024).</li>
+      <li style="opacity: 20%;">Du et al. <em>Direction-Aware Joint Adaptation of Neural Speech Enhancement and Recognition in Real Multiparty Conversational Environments</em>. Interspeech (2022).</li>
+     <li style="opacity: 20%;">Nugraha et al. <em>DNN-free low-latency adaptive speech enhancement based on frame-online beamforming powered by block-online FastMNMF</em>. IWAENC (2022).</li>
+      <li style="opacity: 20%;">Sekiguchi et al. <em>Direction-aware adaptive online neural speech enhancement with an augmented reality headset in real noisy conversational environments</em>. IROS (2022).</li>
+
+      <b>Personalized speech enhancement</b><br>
+      <li style="opacity: 20%;">Khodakov et al. <em>Towards On-Edge Personalized Speech Enhancement with Feature-Based Knowledge Distillation</em>. EUSIPCO (2026).</li>
+      <li>Serre et al. <em>A lightweight dual-stage framework for personalized speech enhancement based on DeepFilterNet2</em>. ICASSPW (2024).</li>
+
+      <b>Speaker diarization</b><br>
+      <li style="opacity: 20%;">Gruttadauria et al. <em>O-EENC-SD: Efficient Online End-to-End Neural Clustering for Speaker Diarization</em>. ICASSP (2025).</li>
+      <li style="opacity: 20%;">Gruttadauria et al. <em>Online speaker diarization of meetings guided by speech separation</em>. ICASSP (2024).</li>
+
+      <b>Sound source localization</b><br>
+      <li style="opacity: 20%;">>Fontaine et al. <em>Sketching for nearfield acoustic imaging of heavy-tailed sources</em>. LVA/ICA (2017).</li>
+
+      <b>Audio model compression</b><br>
+      <li style="opacity: 20%;">Diecidue et al. <em>The Silence of the Weights: A Structural Pruning Strategy for Attention-Based Audio Signal Architectures with Second-Order Metrics</em>. Interspeech (2026).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="unified-acoustic-scene">
+  <h1>One acoustic scene, several research questions</h1>
+
+  <div class="affirmation">
+    Observations combine source signals and acoustic propagation
+  </div>
+  <p></p>
+
+  $$x_m(\mathsf t)
+  =\sum_{n=1}^{N}(h_{mn}\star s_n)(\mathsf t)
+  +\varepsilon_m(\mathsf t).$$
+
+  <ul>
+    <li>$s_n$: emitted source signal; $h_{mn}$: room impulse response from source $n$ to microphone $m$.</li>
+    <li>$x_m$: microphone observation; $\varepsilon_m$: residual noise.</li>
+    <li>$N$ sources, $M$ microphones; $\star$ denotes convolution.</li>
+  </ul>
+
+  <aside class="notes">
+    <p>The common object is the acoustic scene, not one identical probabilistic model for all five works. The room impulse response maps the source to the microphone. The discrete-time variable is written mathsf t to distinguish it from the STFT frame index t. This formulation assumes fixed linear propagation during the considered segment.</p>
+  </aside>
+</section>
+
+<section id="unified-source-images">
+  <h1>From emitted sources to their acoustic images</h1>
+
+  <div class="affirmation">
+    A source image includes propagation to the microphone array
+  </div>
+  <p></p>
+
+  $$\mathbf x_{ft}
+  =\sum_{n=1}^{N}\mathbf x_{nft}
+  +\boldsymbol\varepsilon_{ft},
+  \qquad \mathbf x_{ft},\mathbf x_{nft}\in\mathbb C^M.$$
+
+  <ul>
+    <li>$\mathbf x_{nft}$: STFT of the propagated source at all $M$ microphones.</li>
+    <li>$f=1,\ldots,F$: frequency bin; $t=1,\ldots,T$: frame index.</li>
+    <li>Subsequent source models may include background noise as an additional source slot.</li>
+  </ul>
+
+  <aside class="notes">
+    <p>The equality follows from linearity of the STFT. It does not require a multiplicative transfer-function approximation. Source-image covariance matrices will describe the spatial structure of these observations. N counts physical sources here; a later statistical model may include an additional background slot in its own N.</p>
+  </aside>
+</section>
+
+<section id="unified-contribution-roadmap">
+  <h1>Two complementary design choices</h1>
+
+  <div class="affirmation">
+    Structure the acoustic model, then choose what the estimator returns
+  </div>
+  <p></p>
+
+  <div class="multiCol">
+    <div class="col">
+      <p><b>Which structure should we encode?</b></p>
+      <ul>
+        <li>I. Reverberation as supervision.</li>
+        <li>II. Spatial consistency of localization.</li>
+        <li>III. Source spectra and speaker activity.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <p><b>What should the estimator return?</b></p>
+      <ul>
+        <li>IV. Speech from selected speakers.</li>
+        <li>V. Several plausible locations and their scores.</li>
+      </ul>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <p>I: Bahrman. II: Liu. III: Mao. IV: Serre. V: Letzelter. These are complementary perspectives, not disjoint families: conditioning, priors and architecture interact. Research questions Q1–Q4 remain cross-cutting and do not require repeating the full publication inventory between contributions.</p>
+  </aside>
+</section>
+
+<section class="cover" data-background="figures/background-blur.jpg" data-state="no-title-footer no-progressbar has-dark-background">
+  <h2 id='coverh2'>I - Learning from reverberation $\texttt{[Bah. 25]}$</h2>
+</section>
+
+<section id="unified-bahrman-problem">
+  <h1>I: Recover speech through its reverberant image</h1>
+
+  <div class="affirmation">
+    Infer the emitted speech from a single reverberant observation
+  </div>
+  <p></p>
+
+  $$x(\mathsf t)=(h\star s)(\mathsf t)+\varepsilon(\mathsf t),
+  \qquad \widehat s=\mathcal D_w(x).$$
+
+  <p>
+    <img src="slides louis/duality_model_data.png" width="45%"
+         alt="Observed reverberant speech and the unknown clean source"/>
+  </p>
+
+  <ul>
+    <li>Single-source, single-microphone specialization: $N=M=1$.</li>
+    <li>$\mathcal D_w$: dereverberation network with parameters $w$.</li>
+    <li>Available supervision: reverberant speech and room-acoustic descriptors.</li>
+  </ul>
+
+  <aside class="notes">
+    <p>The shared observation is now scalar. The inference target is the emitted signal s, rather than its reverberant source image. The following training construction relies on a modeled acoustic operator; residual noise and mismatch must be treated as limitations rather than assumed to vanish in real recordings.</p>
+  </aside>
+</section>
+
+<section id="unified-bahrman-supervision">
+  <h1>I: Use acoustic knowledge as weak supervision</h1>
+
+  <div class="affirmation">
+    Reapply reverberation to check the estimated clean speech
+  </div>
+  <p></p>
+
+  $$\widehat s=\mathcal D_w(x),
+  \qquad \widehat x=\mathcal H_{\Theta}(\widehat s).$$
+
+  $$\min_w\ \mathbb E\!\left[
+  \ell_{\mathrm{rev}}(\widehat X,X)
+  \right].$$
+
+  <ul>
+    <li>$\Theta$: room-acoustic descriptors used to synthesize reverberation.</li>
+    <li>$\mathcal H_{\Theta}$: modeled reverberation operator; $X,\widehat X$: STFT representations.</li>
+    <li>$\ell_{\mathrm{rev}}$: reverberation-matching loss; no paired clean reference is used in this objective.</li>
+  </ul>
+
+  <aside class="notes">
+    <p>This is schematic operator notation for the existing method, not a replacement signal model. The implementation uses its convolutive time-frequency representation and synthesized RIRs. The expectation is over training examples and any randomness in RIR synthesis. Acoustic descriptors are training information; the method is weakly supervised. The objective is minimized, correcting the argmax of a reconstruction error in the initial draft. A matching observation alone does not prove that the clean estimate is uniquely identifiable.</p>
+  </aside>
+</section>
+
+<section>
+					<h1>Overview of the proposed approach</h1>
+					<figure style="text-align: center;">
+					<img src="slides louis/icassp_box_diagram.png" width="80%" style="margin-top:1em;">
+				</figure>
+				</section>
+
+<section>
+					<h1>Overview of the proposed approach</h1>
+					<figure style="text-align: center;">
+					<img src="slides louis/icassp_box_diagram_only_dereverb.png" width="80%" style="margin-top:1em;">
+				</figure>
+				</section>
+
+<section>
+					<h1>Overview of the proposed approach</h1>
+					<figure style="text-align: center;">
+					<img src="slides louis/icassp_box_diagram_only_rir.png" width="80%" style="margin-top:1em;">
+				</figure>
+				</section>
+
+<section>
+					<h1>Polack's RIR model</h1>
+					<figure style="margin-left:-6em; position: absolute;">
+					<img src="slides louis/icassp_box_diagram_only_rir.png" width="20%" style="margin-top:1em;">
+					</figure>
+					<figure style="text-align: center;">
+					<img src="slides louis/rir.png" width="50%" style="margin-top:1em;">
+					</figure>
+						<ul style="margin-top:0.5em;">						
+							<li>RIR divided in <span style="color:red;">direct path</span>, <span style="color:orange;">early echoes</span> and 
+								<span style="color:rgb(37, 104, 192);">late reverberation</span> ($h_l$)</li>
+								<li>Mixing time  $n_m = \frac{4Vf_s}{cA} \qquad \texttt{[Ble. 01]}$ </li>
+								<li>$V, f_s, c, A$: room volume, sampling frequency, sound speed in the air and area of the walls resp.</li>
+								<li>Polack's RIR model $\texttt{[Pol. 88]}$:</li>
+								<center>
+								$$
+								h_l(n) = b(n)e^{-(n+3n_m)/\tau}
+								$$
+								</center>
+							<li>$b(n) \sim \mathcal{N}(0,\sigma^2); ~ \tau = \frac{\text{RT}_{60}f_s}{3 \ln(10)}$</li>
+						</ul>
+					<div class="references" style="margin-top:0.2sem; font-size:15pt;">
+				<ul>
+					<li>B.A. Blesser (2001). <em>An interdisciplinary synthesis of reverberation viewpoints</em>, JAES</li>									
+					<li>J-D Polack (1988). <em>La transmission de l'energie sonore dans les salles</em> PhD Manuscript, Le Mans</li>
+					<!-- <li>A. Emelchenkov et al. (2024). <em>Multifrequency Highly Oscilating Aperiodic Amplitude Estimation for Nonlinear Chirp Signal</em>, EUSIPCO</li>													 -->
+				</ul>
+				</div>
+				</section>
+
+<section>
+					<h1>Overview of the proposed approach</h1>
+					<figure style="text-align: center;">
+					<img src="slides louis/icassp_box_diagram_only_convolutive.png" width="80%" style="margin-top:1em;">
+				</figure>
+				</section>
+
+<section>
+					<h1>Experimental settings</h1>
+					<ul>
+						<li>Dataset:<br> 
+							
+							$\quad \rightarrow$ WSJ1 + synthetic RIRs sampled from various rooms</li>
+						<li> Variants: <br>
+						$\quad \rightarrow$ 3 Weak supervision variants ($\{\text{RT}_{60}, \sigma, V, A\}, \{\text{RT}_{60}, \sigma\}, \{\text{RT}_{60}\}$)<br>
+						$\quad \rightarrow$ Strong supervision <br>
+						$\qquad \circ$ exact RIR $h$ as an oracle RIR (equivalent to wet-dry pair)<br>
+						$\qquad \circ$ original model: <br>
+						$\qquad \quad \star$
+						 BiLSTM: MSE between dry and estimated magnitude spectra. <br>
+						 $\qquad \quad \star$
+						 FSN: MSE between ground-truth and estimated complex ratio mask (cRM) <br>
+						</li>
+						<li>
+						Scores: <br>
+						 $\quad \rightarrow$ SRMR (used in MetriGAN-U), PESQ, STOI and SI-SDR (higher is better)
+
+						</li>
+					</ul>
+				</section>
+
+<section>
+					<h1>Results</h1>
+					<figure style="text-align:center;">
+					<img src="slides louis/tableau_original.png" width="100%" style="margin-top:1em;">
+	
+					</figure>
+				</section>
+
+<section>
+					<h1>Results</h1>
+					<figure style="text-align:center;">
+					<img src="slides louis/tableau_1.png" width="100%" style="margin-top:1em;">
+	
+					</figure>
+				</section>
+
+<section>
+					<h1>Results</h1>
+					<figure style="text-align:center;">
+					<img src="slides louis/tableau_2.png" width="100%" style="margin-top:1em;">
+	
+					</figure>
+				</section>
+
+<section>
+					<h1>Results</h1>
+					<figure style="text-align:center;">
+					<img src="slides louis/tableau_3.png" width="100%" style="margin-top:1em;">
+	
+					</figure>
+				</section>
+
+<section>
+					<h1>Results</h1>
+					<figure style="text-align:center;">
+					<img src="slides louis/tableau_4.png" width="100%" style="margin-top:1em;">
+	
+					</figure>
+				</section>
+
+<section>
+					<h1>Results</h1>
+					<figure style="text-align:center;">
+					<img src="slides louis/tableau_5.png" width="100%" style="margin-top:1em;">
+	
+					</figure>
+				</section>
+
+<section>
+					<h1>Results</h1>
+					<figure style="text-align:center;">
+					<img src="slides louis/tableau_6.png" width="100%" style="margin-top:1em;">
+	
+					</figure>
+				</section>
+
+<section>
+  <h1>I: What does acoustic supervision change?</h1>
+  <div class="affirmation">Room-acoustic descriptors can guide learning without paired clean targets</div>
+  <p></p>
+  <ul>
+    <li><b>Target:</b> estimate the emitted speech.</li>
+    <li><b>Design choice:</b> reconstruct the reverberant observation through a modeled acoustic operator.</li>
+    <li><b>Limitation:</b> performance depends on the available descriptors and acoustic-model mismatch.</li>
+  </ul>
+  <aside class="notes"><p>Transition: reverberation provides a signal-level reconstruction constraint. We now retain a spatial summary of the source images and use it to guide localization training.</p></aside>
+</section>
+
+<section class="cover" data-background="figures/background-blur.jpg" data-state="no-title-footer no-progressbar has-dark-background">
+  <h2 id='coverh2'>II - Connecting localization to spatial acoustics $\texttt{[Liu. 25]}$</h2>
+</section>
+
+<section>
+  <h1>II: Connect predicted locations to spatial acoustics</h1>
+
+  <div class="affirmation">
+    Use microphone geometry and room acoustics to guide predictions
+  </div>
+
+  <p>
+    <img src="figures/images/liu_seld_overview.svg" width="70%"
+         alt="Overview of the physically informed SELD framework"/>
+  </p>
+
+  <ul>
+    <li>SALSA-Lite predicts sound events and 3-D directions.</li>
+    <li>Proposed approach: Regularization through a physical spatial model</li>
+  </ul>
+
+  <div class="references">
+    <ul>
+      <li>Liu et al. <i>Physically Informed Spatial Regularization for Sound Event Localization and Detection</i>. WASPAA (2025).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h1>From predicted directions to spatial covariance scales</h1>
+
+  $$\mathbf G_{ft}=\sum_{n=1}^{N_t}\mathbf G_{nft},
+  \qquad N_t:\ \text{number of active predicted sources}.$$
+
+  <div class="multiCol">
+    <div class="col">
+      <div class="affirmation">
+        IW-Algebraic
+      </div>
+      <p></p>
+      $$\mathbf G_{nft}
+      =\mathbf h_{nft}\mathbf h_{nft}^{H}
+      +\epsilon\mathbf I.$$
+
+      <ul>
+        <li>
+          Predicted direction + microphone positions.<br>
+          $\quad\rightarrow$ Direct-path steering vector.
+        </li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="affirmation">
+        IW-RIR
+      </div>
+ <p></p>
+      $$\mathbf G_{nft}
+      =\mathbb E_\tau\!
+      \left[
+        \check{\mathbf h}_{nf\tau}
+        \check{\mathbf h}_{nf\tau}^{H}
+      \right].$$
+
+      <ul>
+        <li>
+          Retrieve measured RIRs by predicted direction.<br>
+          $\quad\rightarrow$ Include reflections and reverberation.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <p>
+    $\mathbf G_{ft}$: physical scale matrix.
+    The RIR prior is used during training.
+  </p>
+
+  <div class="references">
+    <ul>
+      <li>Liu et al. <i>Physically Informed Spatial Regularization for Sound Event Localization and Detection</i>. WASPAA (2025).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h1>An inverse-Wishart training loss</h1>
+
+  <p>
+    $\widetilde{\mathbf G}_{ft}$: empirical SCM of the mixture;<br>
+    $\mathbf G_{ft}$: physical scale matrix from the predictions.
+  </p>
+
+  $$\mathcal L
+  =\lambda\mathcal L_{\mathrm{BCE}}
+  +\gamma\mathbf 1_{\mathrm{active}}\mathcal L_{\mathrm{MSE}}
+  +\alpha\mathcal L_{\mathrm{IW}},$$
+
+  $$\mathcal L_{\mathrm{IW}}
+  =-\mathbb E_{f,\,t\in\mathcal I_{\mathrm{active}}}
+  \log\mathcal{IW}_{\mathbb C}
+  \!\left(
+    \widetilde{\mathbf G}_{ft}
+    \mid\nu,\mathbf G_{ft}
+  \right).$$
+
+  <ul>
+    <li>BCE: event detection; MSE: direction estimation.</li>
+    <li>
+      Empirical SCM: 9-frame averaging and trace normalization;
+      $M=4$, $\nu=6$.
+    </li>
+  </ul>
+
+  <div class="affirmation">
+    Same network parameters and inference cost as the baseline
+  </div>
+
+  <div class="references">
+    <ul>
+      <li>Liu et al. <i>Physically Informed Spatial Regularization for Sound Event Localization and Detection</i>. WASPAA (2025).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h1>SELD: evaluation criterion</h1>
+<p>SELD error combines detection and localization:</p>
+
+$$
+\mathcal E_{\mathrm{SELD}}
+=\frac{1}{4}\left[
+ER_{20^\circ}
++(1-F_{20^\circ})
++\frac{LE_{\mathrm{CD}}}{180^\circ}
++(1-LR_{\mathrm{CD}})
+\right].
+$$
+
+<ul>
+  <li>
+    $ER_{20^\circ}$ / $F_{20^\circ}$: detection error rate / F-score,
+    with a $20^\circ$ localization tolerance.
+  </li>
+  <li>
+    $LE_{\mathrm{CD}}$ / $LR_{\mathrm{CD}}$:
+    class-dependent angular error / localization recall.
+  </li>
+</ul>
+
+<div class="affirmation">
+  Lower is better: accurate event detection and localization
+</div>
+  <p>
+
+</section>
+
+<section>
+  <h1>Results across data regimes</h1>
+  <p>
+    NIGENS × TAU-SRIR: 4-channel mixtures; seven training rooms,
+    two held-out rooms for validation and evaluation.
+  </p>
+
+  <p>
+    <img src="figures/images/liu_seld_results.svg" width="95%"
+         alt="SELD errors with full and 10-percent training data,
+              for known and unseen rooms"/>
+  </p>
+
+  <ul>
+    <li>
+      Full data: in-domain SELD error
+      $0.323\rightarrow0.314$ with IW-RIR;
+      no aggregate gain in unseen rooms.
+    </li>
+    <li>
+      10% data, unseen rooms: angular error
+      $47.96^\circ\rightarrow40.02^\circ$
+      with IW-RIR (<b>−16.6%</b>).
+    </li>
+  </ul>
+
+  <div class="references">
+    <ul>
+      <li>Liu et al. <i>Physically Informed Spatial Regularization for Sound Event Localization and Detection</i>. WASPAA (2025).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h1>II: What does spatial consistency change?</h1>
+  <div class="affirmation">Physical spatial information guides training without changing inference</div>
+  <p></p>
+  <ul>
+    <li><b>Targets:</b> sound-event classes and directions.</li>
+    <li><b>Design choice:</b> compare the observed mixture SCM with a physical scale matrix built from predictions.</li>
+    <li><b>Evidence and limits:</b> unseen-room localization improves in the low-data regime; gains depend on the evaluation setting.</li>
+  </ul>
+  <div class="references"><ul><li>Liu et al. <i>Physically Informed Spatial Regularization for Sound Event Localization and Detection</i>. WASPAA (2025).</li></ul></div>
+  <aside class="notes"><p>Transition: the covariance is used here to regularize a prediction network. In the next contribution, spatial covariance, spectra and activity become components of a joint latent-variable inference model. A sum of inverse-Wishart matrices is not claimed to be exactly inverse-Wishart; the source paper uses first-moment matching in that construction.</p></aside>
+</section>
+
+<section class="cover" data-background="figures/background-blur.jpg" data-state="no-title-footer no-progressbar has-dark-background">
+  <h2 id='coverh2'>III - Joint source and activity modeling $\texttt{[Mao. 26] x 2}$</h2>
+</section>
+
+<section>
+  <h1>III: Jointly model source content, activity and space</h1>
+
+  <div class="multiCol">
+    <div class="col">
+      <p><b>Activity-gated multichannel mixture</b></p>
+
+      $$\mathbf x_{ft}
+      =\sum_{n=1}^{N}u_{nt}\overline{\mathbf x}_{nft},
+      \qquad u_{nt}\in\{0,1\}.$$
+
+      $$\overline{\mathbf x}_{nft}
+      \sim\mathcal N_{\mathbb C}^{M}
+      (\mathbf 0,\lambda_{nft}\mathbf R_{nf}).$$
+
+      $$\begin{aligned}
+      \mathbf x_{ft}
+      &\sim\mathcal N_{\mathbb C}^{M}
+      (\mathbf 0,\mathbf Y_{ft}),\\
+      \mathbf Y_{ft}
+      &=\sum_n u_{nt}\lambda_{nft}\mathbf R_{nf}.
+      \end{aligned}$$
+
+      <p>
+        $\overline{\mathbf x}_{nft}$: potential source image; its active contribution is $u_{nt}\overline{\mathbf x}_{nft}$.
+        Background noise: $u_{Nt}=1$.
+      </p>
+
+      <p>
+        Neural PSD:
+        $\lambda_{nft}=g_{\theta,f}(\mathbf z_{nt})$.
+      </p>
+    </div>
+
+    <div class="col">
+      <p>
+        <img
+          src="figures/images/mao_neural_fcasa.png"
+          width="100%"
+          alt="Overview of the Neural-FCASA model"
+        />
+      </p>
+
+      <p><b>Joint spatial diagonalization (FastMNMF)</b></p>
+
+      $$\begin{aligned}
+      \mathbf R_{nf}
+      &=\mathbf Q_f^{-1}\mathbf D_n\mathbf Q_f^{-H},\\
+      \mathbf D_n
+      &=\operatorname{diag}(d_{n1},\ldots,d_{nM}).
+      \end{aligned}$$
+    </div>
+  </div>
+
+  <div class="references">
+    <ul>
+      <li>
+        Bando et al.
+        <em>Neural Blind Source Separation and Diarization
+        for Distant Speech Recognition</em>.
+        Interspeech (2024).
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h1>III: Modify the likelihood and the activity prior</h1>
+
+  <div class="multiCol">
+    <div class="col">
+      <div class="affirmation">
+        Change the source model $\texttt{[Mao. 26]}$
+      </div>
+
+      <p>
+        <img
+          src="figures/images/mao_heavy_tails.png"
+          width="100%"
+          alt="Heavy-tailed likelihoods compared with a Gaussian"
+        />
+      </p>
+
+      <ul>
+        <li>
+           heavy-tailed model instead the gaussian model.
+        </li>
+        <li>
+          Hyp.: dynamic range of conversation is more heavy-tailed.
+        </li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="affirmation">
+        Regularize speaker activity  $\texttt{[Mao. 26]}$
+      </div>
+
+      <p>
+        <img
+          src="figures/images/mao_beta_pert.png"
+          width="65%"
+          alt="Beta distributions over speaker activity probability"
+        />
+      </p>
+
+      <ul>
+        <li>
+          Introduce a Beta prior on activity probabilities.
+        </li>
+        <li>
+          Regularizes speaker-activity estimation.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="references">
+    <ul>
+      <li>
+        Mao et al.
+        <em>Neural Multichannel Distant Speaker Diarization
+        with Heavy-tailed Source Separation Model</em>.
+        SLT (2026).
+      </li>
+      <li>
+        Mao et al.
+        <em>Neural Multichannel Distant Speaker Diarization
+        and Source Separation with Beta Speaker Activity Prior</em>.
+        Interspeech (2026).
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h1>Datasets and evaluation</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Corpus</th>
+        <th>Train / validation / test</th>
+        <th>Scenario</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>AMI</td>
+        <td>80.7 / 9.7 / 9.1 h</td>
+        <td>English meetings; 8-mic circular array.</td>
+      </tr>
+      <tr>
+        <td>AliMeeting</td>
+        <td>104.75 / 4 / 10 h</td>
+        <td>Mandarin meetings; 8-mic circular array.</td>
+      </tr>
+      <tr>
+        <td>CHiME-6</td>
+        <td>40.5 / 4.5 / 5 h</td>
+        <td>Dinner parties; two 4-mic linear arrays.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li>16 kHz audio, WPE dereverberation and 10-s chunks.</li>
+    <li>
+      Heavy-tailed extension: separate training on each corpus.
+      Beta paper: AMI.
+    </li>
+    <li>
+      DER and JER, with different collar
+      and overlap-scoring settings.
+    </li>
+  </ul>
+
+  <div class="multiCol" style="margin-top:-0.em">
+				<div class="col">
+          <label for="vocals2">$\qquad\quad$ AMI</label>
+						<audio id="mix" controls style="width:200px; margin-left:0.5em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/AMI_4s.wav"/>
+							</audio>
+				</div>
+				
+				<div class="col">
+          <label for="vocals2">$\qquad\qquad~$ AliMeeting</label>
+						<audio id="vocals" controls style="width:200px; margin-left:4.0em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/AliMeeting_4s.wav"/>
+							</audio>
+						</div>
+
+   				<div class="col">
+            <label for="vocals">$\qquad\qquad\quad$ CHiME-6</label>
+						<audio id="vocals" controls style="width:200px; margin-left:4.0em;">
+						<source
+								type="audio/mpeg"
+								src="multimedia/CHiME6_4s.wav"/>
+							</audio>
+ 
+						</div>         
+  </div>
+</section>
+
+<section>
+  <h1>Diarization: heavy-tailed modeling</h1>
+
+  <div class="affirmation">
+    Lower diarization error across three acoustic conditions
+  </div>
+
+  <p>
+    <img
+      src="figures/images/mao_results_heavy_tailed.svg"
+      width="90%"
+      alt="Full DER: Gaussian baseline versus Student's t"
+    />
+  </p>
+
+  <p>
+    Full protocol: no collar, overlaps included.
+    Separate in-domain training; 10-s chunk-wise scoring.
+  </p>
+</section>
+
+<section>
+  <h1>Diarization: Beta activity prior</h1>
+
+  <div class="affirmation">
+    18.3% relative reduction in Full DER on AMI
+  </div>
+
+  <p>
+    <img
+      src="figures/images/mao_results_beta.svg"
+      width="90%"
+      alt="AMI DER: baseline versus Beta activity prior"
+    />
+  </p>
+
+  <p>
+    Prior mode $m=0.3$, PERT concentration $\lambda=4$.
+    10-s chunk-wise scoring.
+  </p>
+</section>
+
+<section>
+  <h1>III: What does probabilistic modeling change?</h1>
+  <div class="affirmation">Richer likelihoods and activity priors improve the same inference backbone</div>
+  <p></p>
+  <ul>
+    <li><b>Targets:</b> speaker activity and separated source images.</li>
+    <li><b>Design choices:</b> heavy-tailed observation likelihood; Beta prior on activity probabilities.</li>
+    <li><b>Evidence:</b> the two reported experiments reduce diarization error in their evaluated settings.</li>
+  </ul>
+  <div class="references">
+    <ul>
+      <li>Mao et al. <i>Neural Multichannel Distant Speaker Diarization with Heavy-Tailed Source Separation Model</i>. SLT (2026).</li>
+      <li>Mao et al. <i>Neural Multichannel Distant Speaker Diarization and Source Separation with Beta Speaker Activity Prior</i>. Interspeech (2026).</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The Beta prior concerns eta, the activity probability; the binary activity u remains conditionally Bernoulli. The two figures shown establish their own comparisons, without adding an unsupported claim about a combined configuration.</p></aside>
+</section>
+
+<section id="unified-from-models-to-estimators">
+  <h1>From acoustic structure to task-specific inference</h1>
+
+  <div class="affirmation">
+    The same scene can support different inference targets
+  </div>
+  <p></p>
+
+  <div class="multiCol">
+    <div class="col">
+      <p><b>What we have structured</b></p>
+      <ul>
+        <li>Propagation: a reconstruction constraint.</li>
+        <li>Spatial structure: a training regularizer.</li>
+        <li>Spectra and activity: a latent-variable model.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <p><b>What we now ask the estimator to return</b></p>
+      <ul>
+        <li>Only the speakers selected by a user.</li>
+        <li>Several alternatives when localization is ambiguous.</li>
+      </ul>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <p>Transition to Thomas and Victor: move from how acoustic knowledge enters the method to what the prediction should contain. This is an organizational transition, not a claim that the last two methods have no modeling assumptions or that the first three have identical inference procedures.</p>
+  </aside>
+</section>
+
+<section class="cover" data-background="figures/background-blur.jpg" data-state="no-title-footer no-progressbar has-dark-background">
+  <h2 id='coverh2'>IV - Selecting and extracting target speakers $\texttt{[Ser. 24, Ser. 26]}$</h2>
+</section>
+
+<section>
+					<h1>Personalized Speech Enhancement (PSE) (1/2)</h1>
+					<figure>
+						<img src="figures/images/PSE/slide2.png"  style="margin-top:0em;">
+					</figure>
+					<aside class="notes">
+						<ul>
+							<li>The personnalized SE is close but we have a specific target speaker in a noisy environment</li>
+							<li>the noise is splitted into non speech noise (or babble max) and interfering voice</li>
+							<li>we assume that except of the target voice exists</li>
+							<li>globally those data is used and embedded (using e.g. i-vector, x-vectors, ECAPA-TDNN)</li>
+							<li>And feed into the algorithm</li>
+						</ul>
+					</aside>
+				</section>
+
+<section id="unified-serre-target">
+  <h1>IV: Define which speakers should be preserved</h1>
+
+  <div class="affirmation">
+    Condition extraction on the enrolled target speakers
+  </div>
+  <p></p>
+
+  $$x(\mathsf t)
+  =\sum_{n\in\mathcal T}x_n(\mathsf t)
+  +i(\mathsf t)+b(\mathsf t).$$
+
+  $$\widehat y_{\mathcal T}
+  =f_{\theta}\!\left(x;\{\mathbf e_n\}_{n\in\mathcal T}\right),
+  \qquad y_{\mathcal T}=\sum_{n\in\mathcal T}x_n.$$
+
+  <ul>
+    <li>$\mathcal T$: enrolled target set; $\mathbf e_n$: speaker embedding.</li>
+    <li>$x_n$: target speaker image; $i$: interfering speech; $b$: background noise.</li>
+    <li>Architecture goal: support multiple targets with a lightweight system.</li>
+  </ul>
+
+  <aside class="notes">
+    <p>The inference target is the sum of desired speaker images, not all sources and not necessarily anechoic emitted speech. An enrolled speaker may be absent, in which case its contribution is zero. The task is invariant to the order of enrolled identities; the implemented fusion strategy is evaluated rather than assumed perfectly invariant. Use e for embeddings to avoid overloading the activity variable u from the Bayesian chapter.</p>
+  </aside>
+</section>
+
+<section>
+					<h1>From "Nothing" to PSE</h1>
+					<h2>Dual Stage Models</h2>
+					<ul>
+						<li>Dual stage models: top 5 of Deep noise suppression (DNS) challenge 5</li>
+						<li>Example for TEA-PSE3:
+						<br>$\quad\rightarrow$ stage 1: coarse estimation on magnitude
+						<br>$\quad\rightarrow$ stage 2: finer estimation with complex magnitudes</li>
+					</ul>
+					<div class="remarque">Real time but heavy</div>
+					<h2>Compact PSE</h2>
+					<ul>
+						<li>Based on knowledge distillation, model compression etc.</li>
+					</ul>
+					<div class="remarque"> Real time, light but not dual stage</div>
+					<div class="affirmation">Proposed method: adapt a lightweight dual stage SE algorithm for PSE ?</div>
+					<aside class="notes">
+						<ul>
+							<li>There is a trade off between heavy/light models and dual stage or not</li>
+							<li>dual stage strategy can be interesting due to its two explainable step</li>
+							<li>Our goal is to adapt a lightweight dual stage SE algorithm</li>
+						</ul>
+					</aside>
+				</section>
+
+<section>
+					<h1>Proposed Personalized DeepFilterNet2</h1>
+					<img src="figures/images/PSE/slide5.png">
+					<ul>
+						<li>pDeepFilterNet2: Unified Encoder</li>
+						<li>pDeepFilterNet2$_{\text{both}}$: Dual Encoder and E on CF and ERB</li>
+						<li>pDeepFilterNet2$_{\text{ERB}}$: Dual Encoder and E on ERB</li>
+						<li>pDeepFilterNet2$_{\text{DF}}$: Dual Encoder and E on CF</li>
+						<!-- <li>A new loss is added: $\mathcal{L}_{\text{OS}}=\sum_{k,f}\left|h(|Y(k,f)|^c - |S(k,f)|^c)\right|^2$
+							where $h(x) = x\mathbf{1}_{\mathbb{R}^+}(x)$
+						</li> -->
+					</ul>
+					  <div class="remarque">What happens if several speakers want to use the system simultaneously?</div>
+          
+          <aside class="notes">
+						<ul>
+							<li>Either concatenation in the Complex and ERB encoders</li>
+							<li>or in a unified way</li>
+						</ul>
+					</aside>
+
+          <div class="references">
+            <ul>
+              <li>T. Serre et al. <em>Lightweight Personalized Speech Enhancement</em>, ICASSP, 2024.</li>
+            </ul>
+          </div>
+        
+				</section>
+
+<section>
+          <h1>Multi-Target Speaker Extraction and Multi-User Target Speaker Extraction</h1>
+          <center><img src="figures/images/MTSE_illust.png" width="60%">
+          </center>
+                    <center><em>MTSE and MUTSE tasks</em></center>
+        </section>
+
+<section>
+          <h1>Embedding Fusion + Dual Stage Training</h1>
+          <ul>
+            <li>Embedding fusion as in $\texttt{[O'Ma. 23]}$
+              $\\ \quad \rightarrow$ condition the embedding with FiLM $\\$
+            </li>
+            <li>Stage 1: train on MUTSE ($k$ embeddings but one voice to extract)</li>
+            <li>Stage 2: train on MTSE ($k$ embeddings and $2$ voices to extract) </li>
+        </section>
+
+<section>
+<h1>Target extraction: evaluation setup</h1>
+
+<ul>
+  <li>
+    <b>Training data</b><br>
+    $\quad \rightarrow$ Targets: LibriVox.<br>
+    $\quad \rightarrow$ Interference: LibriVox + Common Voice.<br>
+    $\quad \rightarrow$ Noise: AudioSet + Freesound.
+  </li>
+
+  <li>
+    <b>On-the-fly mixing</b><br>
+    $\quad \rightarrow$ SIR ∈ [−5, 25] dB; SNR ∈ [−5, 35] dB.<br>
+    $\quad \rightarrow$ MTSE: <b>10% speech overlap</b>.
+  </li>
+
+  <li>
+    <b>Test sets — VCTK</b><br>
+    $\quad \rightarrow$ Same mixing settings; multiple embeddings.<br>
+    $\quad \rightarrow$ MTSE: <b>2 targets</b>,
+    <b>4 targets</b>.<br>
+    $\quad \rightarrow$ MUTSE: <b>only 1 target</b> .
+  </li>
+</ul>
+        </section>
+
+<section>
+          <h1>MTSE Results</h1>
+<table style="width:100%; font-size:0.75em; white-space:nowrap;">
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Targets (τ)</th>
+      <th colspan="2">PESQ ↑</th>
+      <th colspan="2">CSIG ↑</th>
+      <th colspan="2">CBAK ↑</th>
+      <th colspan="2">COVRL ↑</th>
+      <th colspan="2">SI-SDR ↑</th>
+    </tr>
+    <tr>
+      <th>DST stage</th>
+      <th>—</th>
+      <th>1</th><th>1&amp;2</th>
+      <th>1</th><th>1&amp;2</th>
+      <th>1</th><th>1&amp;2</th>
+      <th>1</th><th>1&amp;2</th>
+      <th>1</th><th>1&amp;2</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Noisy 1</td><td>2</td>
+      <td>1.56</td><td>1.56</td>
+      <td>2.65</td><td>2.65</td>
+      <td>2.39</td><td>2.39</td>
+      <td>2.05</td><td>2.05</td>
+      <td>5.51</td><td>5.51</td>
+    </tr>
+    <tr>
+      <td>Conformer</td><td>2</td>
+      <td>1.92</td><td>2.08</td>
+      <td>3.05</td><td>3.21</td>
+      <td>2.80</td><td><b>2.94</b></td>
+      <td>2.45</td><td>2.62</td>
+      <td>8.50</td><td><b>11.20</b></td>
+    </tr>
+    <tr>
+      <td>pDFNet2</td><td>2</td>
+      <td>1.91</td><td><b>2.15</b></td>
+      <td>3.14</td><td><b>3.40</b></td>
+      <td>2.70</td><td>2.89</td>
+      <td>2.48</td><td><b>2.74</b></td>
+      <td>7.10</td><td>9.98</td>
+    </tr>
+    <tr>
+      <td>E3Net</td><td>2</td>
+      <td>1.82</td><td>1.89</td>
+      <td>2.92</td><td>3.04</td>
+      <td>2.46</td><td>2.68</td>
+      <td>2.34</td><td>2.43</td>
+      <td>8.71</td><td>9.98</td>
+    </tr>
+
+    <tr>
+      <td>Noisy 2</td><td>4</td>
+      <td>1.58</td><td>1.58</td>
+      <td>2.69</td><td>2.69</td>
+      <td>2.46</td><td>2.46</td>
+      <td>2.08</td><td>2.08</td>
+      <td>5.73</td><td>5.73</td>
+    </tr>
+    <tr>
+      <td>Conformer</td><td>4</td>
+      <td>1.75</td><td>2.05</td>
+      <td>2.88</td><td>3.21</td>
+      <td>2.69</td><td><b>2.93</b></td>
+      <td>2.28</td><td>2.59</td>
+      <td>6.34</td><td><b>10.25</b></td>
+    </tr>
+    <tr>
+      <td>pDFNet2</td><td>4</td>
+      <td>1.76</td><td><b>2.10</b></td>
+      <td>3.03</td><td><b>3.38</b></td>
+      <td>2.61</td><td>2.89</td>
+      <td>2.35</td><td><b>2.70</b></td>
+      <td>5.37</td><td>9.47</td>
+    </tr>
+    <tr>
+      <td>E3Net</td><td>4</td>
+      <td>1.75</td><td>1.92</td>
+      <td>2.86</td><td>3.06</td>
+      <td>2.44</td><td>2.71</td>
+      <td>2.27</td><td>2.44</td>
+      <td>7.72</td><td>9.63</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>DST stages <b>1&amp;2</b> outperform stage <b>1</b> alone.</li>
+  <li>Lower best scores for <b>τ = 4</b>.</li>
+</ul>
+        </section>
+
+<section>
+  <h1>MUTSE Results</h1>
+
+<table style="width:100%; font-size:0.70em; white-space:nowrap;">
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Enrolled speakers (k)</th>
+      <th colspan="2">PESQ ↑</th>
+      <th colspan="2">CSIG ↑</th>
+      <th colspan="2">CBAK ↑</th>
+      <th colspan="2">COVRL ↑</th>
+      <th colspan="2">SI-SDR ↑</th>
+    </tr>
+    <tr>
+      <th>DST stage</th>
+      <th>—</th>
+      <th>1</th><th>1&amp;2</th>
+      <th>1</th><th>1&amp;2</th>
+      <th>1</th><th>1&amp;2</th>
+      <th>1</th><th>1&amp;2</th>
+      <th>1</th><th>1&amp;2</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Noisy 3</td><td>—</td>
+      <td>1.58</td><td>1.58</td>
+      <td>2.72</td><td>2.72</td>
+      <td>2.42</td><td>2.42</td>
+      <td>2.09</td><td>2.09</td>
+      <td>5.89</td><td>5.89</td>
+    </tr>
+
+    <tr>
+      <td>Conformer</td><td>1</td>
+      <td>2.20</td><td>—</td>
+      <td>3.28</td><td>—</td>
+      <td><b>2.99</b></td><td>—</td>
+      <td>2.71</td><td>—</td>
+      <td><b>12.67</b></td><td>—</td>
+    </tr>
+    <tr>
+      <td>pDFNet2</td><td>1</td>
+      <td><b>2.28</b></td><td>—</td>
+      <td><b>3.51</b></td><td>—</td>
+      <td>2.98</td><td>—</td>
+      <td><b>2.87</b></td><td>—</td>
+      <td>11.22</td><td>—</td>
+    </tr>
+    <tr>
+      <td>E3Net</td><td>1</td>
+      <td>2.11</td><td>—</td>
+      <td>3.16</td><td>—</td>
+      <td>2.62</td><td>—</td>
+      <td>2.55</td><td>—</td>
+      <td>11.40</td><td>—</td>
+    </tr>
+
+    <tr>
+      <td>Conformer</td><td>2</td>
+      <td>2.21</td><td>2.23</td>
+      <td>3.29</td><td>3.29</td>
+      <td>2.98</td><td>2.99</td>
+      <td>2.72</td><td>2.74</td>
+      <td>12.37</td><td><b>12.57</b></td>
+    </tr>
+    <tr>
+      <td>pDFNet2</td><td>2</td>
+      <td><b>2.34</b></td><td>2.33</td>
+      <td>3.54</td><td><b>3.55</b></td>
+      <td>2.99</td><td><b>3.00</b></td>
+      <td><b>2.91</b></td><td><b>2.91</b></td>
+      <td>11.64</td><td>11.81</td>
+    </tr>
+    <tr>
+      <td>E3Net</td><td>2</td>
+      <td>2.04</td><td>2.08</td>
+      <td>3.07</td><td>3.07</td>
+      <td>2.63</td><td>2.62</td>
+      <td>2.53</td><td>2.54</td>
+      <td>10.82</td><td>10.88</td>
+    </tr>
+
+    <tr>
+      <td>Conformer</td><td>4</td>
+      <td>2.17</td><td>2.19</td>
+      <td>3.30</td><td>3.30</td>
+      <td>2.97</td><td><b>2.98</b></td>
+      <td>2.71</td><td>2.72</td>
+      <td>11.59</td><td><b>11.68</b></td>
+    </tr>
+    <tr>
+      <td>pDFNet2</td><td>4</td>
+      <td><b>2.31</b></td><td>2.27</td>
+      <td><b>3.50</b></td><td><b>3.50</b></td>
+      <td>2.96</td><td>2.96</td>
+      <td><b>2.87</b></td><td>2.85</td>
+      <td>10.89</td><td>10.93</td>
+    </tr>
+    <tr>
+      <td>E3Net</td><td>4</td>
+      <td>2.04</td><td>2.02</td>
+      <td>3.14</td><td>3.09</td>
+      <td>2.64</td><td>2.58</td>
+      <td>2.56</td><td>2.52</td>
+      <td>10.44</td><td>10.44</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Standard PSE with <b>multiple enrolled speakers</b>;
+      lower best scores at k = 4 than at k = 2.</li>
+  <li>Stage 2 has <b>little impact</b> on MUTSE performance.</li>
+</ul>
+</section>
+
+<section>
+  <h1>IV: What does speaker conditioning change?</h1>
+  <div class="affirmation">The desired output is the mixture of selected speakers</div>
+  <p></p>
+  <ul>
+    <li><b>Target:</b> preserve enrolled speakers and reject interfering voices and noise.</li>
+    <li><b>Design choices:</b> embedding fusion, lightweight architecture and two-stage training.</li>
+    <li><b>Evidence and limits:</b> MTSE becomes possible while retaining MUTSE performance in the tested settings; stronger overlap and fusion remain open.</li>
+  </ul>
+  <aside class="notes"><p>Transition: user conditioning specifies which output is wanted. Localization introduces a different issue: even after fixing the task, the observation may support several plausible outputs.</p></aside>
+</section>
+
+<section class="cover" data-background="figures/background-blur.jpg" data-state="no-title-footer no-progressbar has-dark-background">
+  <h2 id='coverh2'>V - Representing ambiguity in source localization $\texttt{[Let. 23]}$</h2>
+</section>
+
+<section>
+					<h1>Ambiguity ?</h1>
+					<ul>
+						<li>An acoustic observation can support several plausible source locations</li>
+						<li>Keep several candidate outputs instead of committing to a single direction</li>
+					</ul>
+					<div class="multiCol">
+						<div class="col">
+							<center><img src="figures/slides_victor/inpainting.png" width="60%">
+							<img src="figures/slides_victor/poses.png">
+							</center>
+						</div>
+						<div class="col">
+							<center>
+							<img src="figures/slides_victor/TS.png">
+							<img src="figures/slides_victor/SSL.png">
+							</center>
+						</div>
+					</div>
+				</section>
+
+<section>
+				<h1>V: Train several candidate outputs</h1>
+<p>$x$: acoustic features; $y$: annotated direction; $K$: prediction heads; $\ell$: task loss.</p>
+				<ul>
+					<li>Train several predictors $f_{\theta}^1, \dots, f_{\theta}^K$ instead of one $f_\theta$</li>
+					<li>Train it as follows for each pair $(x,y) \sim \rho(x,y)$ (computed batch-wise)
+					<ol>
+						<li>Compute $f_{\theta}^1, \dots, f_{\theta}^K$</li>
+						<li>Select the <b>Winner model</b> $k^\star \in \arg\min_{k \in [1,K]}\ell(f_{\theta}^{k}(x), y)$</li>
+						<li>Compute the loss of the Winner: $\mathcal{L}^{\text{WTA}}(\theta) = \ell(f_{\theta}^{k^\star}(x), y)$</li>
+					</ol>
+					</li>
+				</ul>
+			</section>
+
+<section>
+				<h1>Scoring head: resillient MCL (rMCL)</h1>
+				<ul>
+					<li>Optimization criterion for overconfidence issue</li>
+					<li>Scoring heads $\gamma_{\theta}^1, \dots, \gamma_{\theta}^K \in \mathcal{F}(\mathcal{X},[0,1])$ to predict $\mathbb{P}(Y_x \in \mathcal{Y}^k(x))$</li>
+					<img src="figures/slides_victor/RMCL-process.png" width="80%">
+				</ul>
+			</section>
+
+<section>
+				<h1>Scoring and final loss</h1>
+				<ul>
+					<li>$\mathcal{L}^{\text{scoring}}(\theta) \triangleq \sum_{k=1}^{K}\text{BCE}(\bold{1}[y \in \mathcal{Y}_\theta^k(x)], \gamma_\theta^k(x))$</li>
+					<li>$\mathcal{L} = \mathcal{L}^{\text{WTA}} + \beta \mathcal{L}^{\text{scoring}}$ </li>
+				</ul>
+        <img src="figures/slides_victor/EMD_damier.png">
+        <div class="remarque">rMCL is more robust to overconfidence issue</div>
+			</section>
+
+<section id="unified-letzelter-output">
+  <h1>V: Return hypotheses together with their masses</h1>
+
+  <div class="affirmation">
+    Represent plausible outputs and how much probability they receive
+  </div>
+  <p></p>
+
+  $$\widehat\rho_x
+  =\sum_{k=1}^{K}\pi_{\theta}^{k}(x)
+  \delta_{f_{\theta}^{k}(x)},
+  \qquad
+  \pi_{\theta}^{k}(x)
+  =\frac{\gamma_{\theta}^{k}(x)}
+  {\sum_{j=1}^{K}\gamma_{\theta}^{j}(x)}.$$
+
+  <ul>
+    <li>$x$: acoustic features; $f_\theta^k(x)$: candidate direction; $\delta_y$: unit point mass at $y$.</li>
+    <li>$\gamma_\theta^k(x)$: nonnegative learned score; normalized masses satisfy $\sum_k\pi_\theta^k(x)=1$.</li>
+    <li>$K$ counts prediction hypotheses; it is distinct from the physical number of sources $N$.</li>
+  </ul>
+
+  <aside class="notes">
+    <p>The displayed normalization assumes the sum of scores is positive. Sigmoid scores are strictly positive for finite logits; if an implementation produces all zeros, define the masses as uniform. Normalizing finite-network scores is required before calling this a probability measure. In the SELD evaluation, the target measure may distribute mass over several simultaneously active reference directions. Multiple hypotheses may also describe ambiguity about one source; K is not a source-count estimate. These two forms of multiplicity should be distinguished.</p>
+  </aside>
+</section>
+
+<section>
+				<h1>Case of sound source localization</h1>
+				<ul>
+				<li>Let $x_n \in \mathcal{X}$ be an audio frame (multichannel or not) and $Y_n$ the position of sources</li>
+				<li>in our setting, $\rho_{x_n}= \frac{1}{|Y_n|}\sum_{y_n \in Y_n}\delta_{y_n}(y)$ is known </li>
+				<li>We can compute the Earth moving Distance between $\rho_{x_n}$ and $\hat{\rho}_{x_n}$
+					$\\ \quad \rightarrow$ it provides a look at <b>all</b> hypotheses
+				</li>
+				<li>We can compute an Oracle error
+					<center>
+					 $$\mathscr{O}(x_n, Y_n) = \frac{1}{|Y_n|}\sum_{y_n \in Y_n}\min_{k \in [1,K]}d(f_\theta^k(x_n), y_n)$$
+					</center>
+					$\quad \rightarrow $ assess the quality of the <b>best</b> hypothesis.
+					</li>
+				</ul>
+			</section>
+
+<section>
+				<h1>Source Localization in anechoic and reverberant conditions</h1>
+				<ul>
+					<li>Localization of audio events which can move</li>
+					<li>Compared with $\texttt{[Sch. 21]}$ as a backbone</li>
+				</ul>
+							<center>
+				<img src="figures/slides_victor/results1.png" width="55%">
+			</center>
+				<div class="references" style="margin-top:1em;">
+					<ul>
+						<li>C. Schymura et al. (2021). <em>Exploiting attention-based sequence-to-sequence architectures for sound event localization</em>, EUSIPCO</li>
+					</ul>
+					</div>
+
+			</section>
+
+<section>
+  <h1>V: What does multiple-choice learning change?</h1>
+  <div class="affirmation">The output represents alternatives together with their learned scores</div>
+  <p></p>
+  <ul>
+    <li><b>Target:</b> a distribution over candidate locations.</li>
+    <li><b>Design choices:</b> winner-takes-all predictions and scoring heads.</li>
+    <li><b>Evaluation:</b> oracle error tests coverage; transport distance also tests how mass is distributed.</li>
+  </ul>
+  <div class="references"><ul><li>Letzelter et al. <i>Resilient multiple choice learning: A learned scoring scheme with application to audio scene analysis</i>. NeurIPS (2023).</li></ul></div>
+  <aside class="notes"><p>K prediction heads must not be equated with N physical sources. Multiple simultaneous sources and ambiguity about one source are different reasons to retain multiple spatial outputs.</p></aside>
+</section>
+
+<section id="unified-contribution-synthesis">
+  <h1>One scene, complementary contributions</h1>
+
+  <div class="affirmation">
+    Connect acoustic structure, the requested output and uncertainty
+  </div>
+  <p></p>
+
+  <table>
+    <thead>
+      <tr><th>Contribution</th><th>Design choice</th><th>Inference target</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Bahrman</td><td>Reverberation-based supervision</td><td>Clean speech</td></tr>
+      <tr><td>Liu</td><td>Spatial consistency during training</td><td>Event classes and directions</td></tr>
+      <tr><td>Mao</td><td>Source likelihood and activity prior</td><td>Separation and diarization</td></tr>
+      <tr><td>Serre</td><td>Speaker conditioning and compact architecture</td><td>Selected speaker mixture</td></tr>
+      <tr><td>Letzelter</td><td>Multiple predictions with learned scores</td><td>Distribution over locations</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="notes">
+    <p>This is the bridge to future work: identify which structures should be shared across tasks, which inference targets should be combined, and how uncertainty should be represented. These five methods are not claimed to be special cases of a single trained generative model.</p>
+  </aside>
+</section>
+
+<section class="cover"
+         data-background="figures/background-blur.jpg"
+         data-state="no-title-footer no-progressbar has-dark-background">
+  VI - Future directions and open problems
+</section>
+
+
+<section>
+  <h1>A shared spatial generative model</h1>
+
+  <div class="affirmation">
+    Connect source activity, spectral content and spatial structure
+  </div>
+
+  $$\mathbf x_{ft}
+  =\sum_{n=1}^{N}\sum_{k=1}^{K}
+  \mathbf a_f(\boldsymbol\omega_k)s_{nftk},$$
+
+  $$s_{nftk}\sim S\alpha S_{\mathbb C}(c_{nftk}),
+  \qquad c_{nftk}=u_{nt}\lambda_{nft}\gamma_{nf,k},
+  \qquad \lambda_{nft}=g_{\theta,f}(\mathbf z_{nt}).$$
+
+  <ul>
+    <li>
+      $u_{nt}\in\{0,1\}$: speaker activity;
+      $\lambda_{nft}$: spectral scale.
+    </li>
+    <li>
+      $\gamma_{nf,k}\geq0$, $\sum_k\gamma_{nf,k}=1$:
+      spatial mass over directions $\boldsymbol\omega_k$.
+    </li>
+    <li>
+      Conditionally independent components share $\alpha\in(0,2]$;
+      their mixture remains $\alpha$-stable.
+    </li>
+  </ul>
+
+  <p>
+    Open problem: infer activity, source content and location
+    within one model.
+  </p>
+
+  <div class="references">
+    <ul>
+      <li>Working note. <i>Heavy-Tailed NeuralFCASA for joint speech separation and diarization</i>. Section 5, draft_sicheng.lyx.</li>
+      <li>Mao et al. <i>Neural Multichannel Distant Speaker Diarization with Heavy-Tailed Source Separation Model</i>. SLT (2026, accepted).</li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>Short term: temporal MCL</h1>
+
+  <div class="affirmation">
+    Extend local temporal hypotheses to structured machine listening
+  </div>
+
+  <div class="multiCol">
+    <div class="col">
+      <p>
+        Shared encoder, $H$ heads; compete by window
+        $\mathcal W_j$ and active class $c$.
+      </p>
+
+      $$D_{h,j,c}
+      =\frac{1}{|\mathcal W_j|}
+      \sum_{t\in\mathcal W_j}
+      \operatorname{BCE}\big(p_h(t,c),y(t,c)\big).$$
+
+      $$r_{h,j,c}
+      =\operatorname{softmax}_{h}(-D_{h,j,c}/\tau).$$
+
+      <ul>
+        <li>Short term: MATPAC-based SED; extend to SELD and diarization.</li>
+        <li>Learn when to switch hypotheses, potentially using visual evidence.</li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <img src="figures/images/tmcl_sed_results.svg" width="100%"
+           alt="DESED results: PSDS1, PSDS2 and Collar-F1 for 1, 2, 4 and 8 hypotheses"/>
+    </div>
+  </div>
+
+  <div class="references">
+    <ul>
+      <li>Fontaine and Bando. <i>Temporal Multiple Choice Learning for Sound Event Detection</i>. ICASSP (submitted).</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- <section>
+  <h1>Learning through characteristic functions</h1>
+
+  <div class="affirmation">
+    Use an explicit spatial model when the density is intractable
+  </div>
+
+  <p>
+    Condition on the activity, spectral scales and spatial masses:
+  </p>
+
+  <p>
+    $\varphi_{ft}(\boldsymbol\xi)
+    =\mathbb E[e^{i\operatorname{Re}(\boldsymbol\xi^H\mathbf x_{ft})}
+    \mid\mathbf U,\mathbf Z,\boldsymbol\gamma]$.
+  </p>
+
+  $$-\log\varphi_{ft}(\boldsymbol\xi)
+  =\sum_{n,k}u_{nt}\lambda_{nft}\gamma_{nf,k}
+  \left|\boldsymbol\xi^H\mathbf a_f(\boldsymbol\omega_k)\right|^\alpha.$$
+
+  $$\mathcal L_{\mathrm{CF}}
+  =\sum_{f,t,j}w_j
+  \left|\varphi_{ft}(\boldsymbol\xi_j)
+  -\widehat\varphi_{ft}(\boldsymbol\xi_j)\right|^2.$$
+
+  <ul>
+    <li>
+      $\widehat\varphi$: empirical characteristic function
+      from locally stationary observations.
+    </li>
+    <li>
+      Steering vectors or measured RIRs connect spatial masses
+      to acoustic propagation.
+    </li>
+    <li>
+      First test: compare Gaussian, Student-$t$
+      and characteristic-function objectives.
+    </li>
+  </ul>
+
+  <div class="references">
+    <ul>
+      <li>Fontaine et al. <i>Scalable Source Localization with Multichannel α-Stable Distributions</i>. EUSIPCO (2017).</li>
+      <li>Liu et al. <i>Physically Informed Spatial Regularization for Sound Event Localization and Detection</i>. WASPAA (2025).</li>
+    </ul>
+  </div>
+</section> -->
+
+
+<section>
+  <h1>Structured uncertainty in multimodal scenes</h1>
+
+  <div class="affirmation">
+    Predict alternative scenes, including their number of sources
+  </div>
+
+  $$\mathcal Y_t
+  =\left\{(c_{nt},\boldsymbol\omega_{nt},\iota_n)\right\}_{n=1}^{N_t}.$$
+
+  <p>
+    Event class $c$, direction $\boldsymbol\omega$,
+    speaker identity $\iota$;
+    audio features $A$ (e.g. MATPAC) and visual features $V$.
+  </p>
+
+  $$q_\theta(\,\cdot\mid A_{\leq t},V_{\leq t})
+  =\sum_{k=1}^{K_t}\pi_{kt}
+  \delta_{\widehat{\mathcal Y}^{(k)}_t}(\,\cdot\,),
+  \qquad \sum_k\pi_{kt}=1.$$
+
+  <ul>
+    <li>
+      Each hypothesis describes a complete scene;
+      $K_t$ counts alternatives, $N_t$ counts sources.
+    </li>
+    <li>
+      Learn joint class–position explanations
+      and temporally consistent alternatives.
+    </li>
+    <li>
+      FrontIA: compare frozen, fine-tuned and newly trained
+      audio encoders at equal annotation budgets.
+    </li>
+  </ul>
+
+  <div class="references">
+    <ul>
+      <li>Letzelter et al. <i>Resilient multiple choice learning: A learned scoring scheme with application to audio scene analysis</i>. NeurIPS (2023).</li>
+      <li>Letzelter et al. <i>Winner-takes-all learners are geometry-aware conditional density estimators</i>. ICML (2024).</li>
+      <li>Quelennec et al. <i>MATPAC++: Enhanced Masked Latent Prediction for Self-Supervised Audio Representation Learning</i>. Preprint (2025).</li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>Learning from asynchronous events</h1>
+
+  <div class="affirmation">
+    Model when events occur and how they interact
+  </div>
+
+  <p>
+    History $\mathcal H_t=\{(t_i,\ell_i):t_i&lt;t\}$;
+    $\lambda_j(t)$: event rate for output $j$.
+  </p>
+
+  $$\lambda_j(t\mid\mathcal H_t)
+  =\operatorname{softplus}\!\left[
+  \mu_j+\sum_{t_i&lt;t}h_j(t-t_i,\ell_i)\right].$$
+
+  $$\mathbf K\big((\Delta,\ell),(\Delta',\ell')\big)
+  =k_{\mathrm{time}}(\Delta,\Delta')
+  k_{\mathrm{mark}}(\ell,\ell')\mathbf B,
+  \qquad \mathbf B\succeq0.$$
+
+  <ul>
+    <li>
+      Vector-valued RKHS: share information across
+      output event types through $\mathbf B$.
+    </li>
+    <li>
+      Extend Wen's mobility-event model to audio,
+      video and sensor events.
+    </li>
+    <li>
+      First test: timing offsets and missing observations;
+      measure detection quality and delay.
+    </li>
+  </ul>
+
+  <div class="references">
+    <ul>
+      <li>Yang, Fontaine and d'Alché-Buc. <i>Multivariate / multi task Hawkes Process estimation by Vector-valued RKHS</i>. Working manuscript.</li>
+      <li>Bonnet and Sangnier. <i>Nonparametric estimation of Hawkes processes with RKHSs</i>. AISTATS (2025).</li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>Physically consistent scene generation</h1>
+
+  <div class="affirmation">
+    Generate controlled acoustic interventions with known ground truth
+  </div>
+
+  <p>For a fixed linear acoustic scene $\mathcal G$:</p>
+
+  $$x_m(t)
+  =\sum_n(h_{mn}^{\mathcal G}*s_n)(t)+\varepsilon_m(t).$$
+
+  <p>
+    Replace or relocate source $j$,
+    keeping the other contributions:
+  </p>
+
+  $$x'_m
+  =x_m-h_{mj}^{\mathcal G}*s_j
+  +h_{mj}^{\mathcal G'}*s'_j.$$
+
+  <ul>
+    <li>
+      Combine source generation with geometry-conditioned
+      acoustic rendering.
+    </li>
+    <li>
+      Control overlap, reverberation, visibility
+      and spatial consistency.
+    </li>
+    <li>
+      FrontIA: paired recordings and simulations for
+      scene understanding and spatial audio editing.
+    </li>
+  </ul>
+
+  <div class="references">
+    <ul>
+      <li>Picard et al. <i>SIRUP: A Diffusion-Based Virtual Upmixer of Steering Vectors for Highly-Directive Spatialization with First-Order Ambisonics</i>. ICASSP (2026).</li>
+      <li>Rodrigues et al. <i>Taylor-SWFT: Fast Discrete Statistical Wave Field Theory Using Taylor Expansion for Late Reverberation</i>. Preprint (2026).</li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>What should a time-series token preserve?</h1>
+
+  <div class="affirmation">
+    Preserve statistical parameters and physical time scales
+  </div>
+
+  <p>
+    Starting point: probes of frozen Timestral input embeddings,
+    before the Transformer.
+  </p>
+
+  $$\mathbf Z_k^{\mathrm{aug}}
+  =\left[T_\psi(\widetilde{\mathbf x}_{I_k});
+  \ m_k;\ \log s_k\right].$$
+
+  <p>
+    $m_k,s_k$: normalization metadata;
+    proposed augmented tokens retain level and scale.
+  </p>
+
+  $$\rho=e^{-\kappa\Delta t}
+  \quad\Longrightarrow\quad
+  \kappa=-\frac{\log\rho}{\Delta t}.$$
+
+  <ul>
+    <li>
+      OU example: recovering a continuous-time reversion rate
+      $\kappa$ requires the sampling interval $\Delta t$.
+    </li>
+    <li>
+      FinAI Lab: design tokens and positional encodings around
+      level, volatility and temporal dependence.
+    </li>
+    <li>
+      Evaluate parameter recovery across sampling rates,
+      alongside forecasting.
+    </li>
+  </ul>
+
+  <div class="references">
+    <ul>
+      <li><i>From Forecasting to Parameter Estimation: Probing Frozen Input Embeddings on Simulated Financial Time Series</i>. Working manuscript.</li>
+      <li>Nugraha et al. <i>Sampling-Rate-Agnostic Speech Super-Resolution Based on Gaussian Process Dynamical Systems with Deep Kernel Learning</i>. ICASSP (2026).</li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>Adaptive distributed listening</h1>
+
+  <div class="affirmation">
+    Adapt model size and communication to informative events
+  </div>
+
+  <p>
+    $\pi$: communication and adaptation policy;
+    $\theta_j^\pi(T)$: model obtained on device $j$.
+  </p>
+
+  $$\begin{aligned}
+  \min_\pi\quad&
+  \mathbb E\!\left[\sum_j w_j
+  \mathcal L_j\big(\theta_j^\pi(T)\big)\right]\\
+  \text{subject to}\quad&
+  \mathbb E\!\left[\sum_j N_j^\pi(T)\right]\leq B,\\
+  &\operatorname{Cost}\big(\theta_j^\pi\big)\leq C_j.
+  \end{aligned}$$
+
+  <ul>
+    <li>
+      $N_j^\pi(T)$: transmitted updates;
+      $B$: communication budget; $C_j$: device capacity.
+    </li>
+    <li>
+      Trigger updates from local novelty or uncertainty;
+      prune models to device capacity.
+    </li>
+    <li>
+      Compare periodic and event-driven learning
+      at equal communication budgets.
+    </li>
+  </ul>
+
+  <div class="references">
+    <ul>
+      <li>Diecidue et al. <i>The Silence of the Weights: A Structural Pruning Strategy for Attention-Based Audio Signal Architectures with Second-Order Metrics</i>. Interspeech (2026).</li>
+      <li>Khodakov et al. <i>Towards On-Edge Personalized Speech Enhancement with Feature-Based Knowledge Distillation</i>. EUSIPCO (2026).</li>
+    </ul>
+  </div>
+</section>
+        <!-- 
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ANNNNEXES !!!
+
+-->
+
+<section id="annexeA">
+	Trop cool ! 
+</section>
+<section>
+	Trop cool ! 
+</section>
+<section id="annexeB">
+  <h1>What describes a sound source?</h1>
+
+  <div class="affirmation">
+    Separate spectral power, activity and spatial propagation
+  </div>
+  <p></p>
+
+  <p>
+    $\mathbf x_{ft}\in\mathbb C^M$:
+    microphone STFT coefficients at frequency $f$ and frame $t$.
+  </p>
+
+  $$\mathbf x_{ft}=\sum_{n=1}^{N}\mathbf x_{nft},
+  \qquad
+  \mathbf x_{ft}\sim\mathcal N_{\mathbb C}^{M}\left(
+  \mathbf 0,\sum_n u_{nt}\lambda_{nft}\mathbf R_{nf}
+  \right).$$
+
+  <table>
+    <thead>
+      <tr>
+        <th>Quantity</th>
+        <th>Meaning</th>
+        <th>What it describes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>$\lambda_{nft}>0$</td>
+        <td>Source PSD</td>
+        <td>Its spectral power over time.</td>
+      </tr>
+      <tr>
+        <td>$u_{nt}\in\{0,1\}$</td>
+        <td>Source activity</td>
+        <td>When the source is active.</td>
+      </tr>
+      <tr>
+        <td>$\mathbf R_{nf}$</td>
+        <td>Spatial covariance</td>
+        <td>How the array observes the source.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    $M$ microphones; $N$ source slots,
+    including always-active background noise: $u_{Nt}=1$.
+  </p>
+
+  <div class="references">
+    <ul>
+      <li>
+        Bando et al.
+        <em>Neural Blind Source Separation and Diarization
+        for Distant Speech Recognition</em>.
+        Interspeech (2024).
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>Spatial inference: a common transform</h1>
+
+  $$\mathbf R_{nf}
+  =\mathbf Q_f^{-1}\mathbf D_n\mathbf Q_f^{-H},
+  \qquad
+  \mathbf D_n=\operatorname{diag}(d_{n1},\ldots,d_{nM}).$$
+
+  <ul>
+    <li>
+      $\mathbf Q_f$:
+      one invertible transform shared by all sources at frequency $f$.
+    </li>
+    <li>
+      $\mathbf D_n$:
+      source-specific weights in the transformed spatial coordinates.
+    </li>
+  </ul>
+
+  $$\widetilde{\mathbf x}_{ft}=\mathbf Q_f\mathbf x_{ft},
+  \qquad
+  \widetilde y_{ftm}=\sum_n u_{nt}\lambda_{nft}d_{nm}.$$
+
+  <div class="affirmation">
+    The transform produces $M$ spatial channels;
+    the model estimates $N$ source slots.
+  </div>
+
+  <p>
+    Implementation detail: the released code uses frequency-dependent
+    diagonal weights $\operatorname{diag}(\mathbf w_{nf})$,
+    extending the HDR notation $\mathbf D_n$.
+  </p>
+
+  <div class="references">
+    <ul>
+      <li>
+        Bando et al.
+        <em>Neural Blind Source Separation and Diarization
+        for Distant Speech Recognition</em>.
+        Interspeech (2024).
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>What do NN and ISS exchange?</h1>
+
+  <p>
+    <img
+      src="figures/images/mao_nn_iss.png"
+      width="90%"
+      alt="Neural features and TF weights exchanged between NN and ISS"
+    />
+  </p>
+
+  <ul>
+    <li>
+      <b>NN:</b>
+      updates hidden features $\mathbf h^{(b)}$
+      and predicts TF weights $\mathbf m_{\phi,ft}^{(b)}$.
+    </li>
+    <li>
+      <b>ISS — iterative source steering:</b>
+      uses these weights to update $\mathbf Q_f$ analytically.
+    </li>
+    <li>
+      The next NN receives the transformed mixture
+      and the preceding hidden features.
+    </li>
+  </ul>
+
+  $$\widetilde{\mathbf x}_{ft}^{(b)}
+  =\mathbf Q_f^{(b)}\mathbf x_{ft}.$$
+
+  <p>
+    Eight NN blocks; seven interleaved ISS blocks,
+    each with two sweeps.
+    Superscripts $(b)$ identify blocks;
+    square brackets give tensor dimensions.
+  </p>
+
+  <div class="references">
+    <ul>
+      <li>
+        Bando et al.
+        <em>Neural Blind Source Separation and Diarization
+        for Distant Speech Recognition</em>.
+        Interspeech (2024).
+        Figures: S. Mao, PhD thesis, Chapter 4.
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>Inside a neural block</h1>
+
+  <p>
+    <img
+      src="figures/images/mao_nn_block.png"
+      width="100%"
+      alt="Temporal self-attention and cross-channel communication"
+    />
+  </p>
+
+  <ul>
+    <li>
+      <b>RE-SepFormer:</b>
+      self-attention within and across temporal chunks.
+    </li>
+    <li>
+      <b>TAC — transform-average-concatenate:</b>
+      communication between channels.
+    </li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Output</th>
+        <th>Tensor shape</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>$\mathbf h^{(b)}$</td>
+        <td>$[BM,S,K_{\mathrm{chunk}},C]$</td>
+        <td>Contextual features for the next NN and output heads.</td>
+      </tr>
+      <tr>
+        <td>$m_{\phi,ftm}^{(b)}\in(0,1)$</td>
+        <td>$[B,F,M,T]$</td>
+        <td>TF weights per spatial channel, used by ISS.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    $B$: batch; $M$: microphones; $S$: chunks;
+    $K_{\mathrm{chunk}}$: frames per chunk;
+    $C$: hidden features; $F,T$: frequencies and frames.
+  </p>
+
+  <p>
+    The figure writes $K$ for $K_{\mathrm{chunk}}$;
+    the HDR's latent dimension is a different $K$.
+    Final overlap-and-add restores $\mathbf h$ to $[BM,T,C]$.
+  </p>
+
+  <div class="references">
+    <ul>
+      <li>
+        Bando et al.
+        <em>Neural Blind Source Separation and Diarization
+        for Distant Speech Recognition</em>.
+        Interspeech (2024).
+        Figures: S. Mao, PhD thesis, Chapter 4.
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>After the backbone: output heads</h1>
+
+  <div class="affirmation">
+    Hidden features $\mathbf h$ feed separate parameter-estimation branches
+  </div>
+
+  <p>
+    <img
+      src="figures/images/mao_output_paths.svg"
+      width="100%"
+      alt="Separate paths for source spectra, speaker activity and spatial weights"
+    />
+  </p>
+
+  <p>
+    Learned microphone weights aggregate features into source slots
+    for the spectral and activity heads.
+  </p>
+</section>
+
+
+<section>
+  <h1>From latent features to source spectra</h1>
+
+  $$q_\phi(\mathbf z_{nt}\mid\mathbf X)
+  =\mathcal N\!\left(
+  \boldsymbol\mu_{\phi,nt},\boldsymbol\Sigma_{\phi,nt}
+  \right),
+  \qquad
+  \mathbf z_{nt}\sim\mathcal N(\mathbf 0,\mathbf I)
+  \ \text{a priori}.$$
+
+  $$\boldsymbol\lambda_{nt}
+  =g_\theta(\mathbf z_{nt})
+  \in\mathbb R_{>0}^{F}.$$
+
+  <ul>
+    <li>
+      The spectral head predicts the mean and diagonal covariance
+      of a $K$-dimensional latent Gaussian.
+    </li>
+    <li>
+      The decoder maps one latent vector to all $F$ spectral powers
+      of source $n$ at frame $t$.
+    </li>
+    <li>
+      <b>Training:</b> sample $\mathbf z_{nt}$ from the posterior.
+      <b>Inference:</b> decode $\boldsymbol\mu_{\phi,nt}$.
+    </li>
+  </ul>
+
+  <div class="affirmation">
+    $\mathbf h$: deterministic neural features.
+    $\mathbf z_{nt}$: a probabilistic source representation.
+  </div>
+</section>
+
+
+<section>
+  <h1>From neural features to speaker activity</h1>
+
+  $$\eta_{\psi,nt}(\mathbf X)
+  =\operatorname{sigmoid}\!\left(
+  \mathrm{Head}_{u}(\mathbf h)_{nt}
+  \right),$$
+
+  $$q_\psi(u_{nt}\mid\mathbf X)
+  =\operatorname{Bernoulli}\!\left(
+  u_{nt};\eta_{\psi,nt}(\mathbf X)
+  \right).$$
+
+  <ul>
+    <li>
+      A separate head predicts one activity probability
+      per source and frame.
+    </li>
+    <li>
+      Activity annotations supervise this head through BCE
+      and permutation-invariant training (PIT).
+    </li>
+  </ul>
+
+  $$\widehat u_{nt}
+  =\mathbf 1\!\left\{
+  \operatorname{Med}_{11}\!\left(
+  \eta_{\psi,n\cdot}(\mathbf X)
+  \right)_t>0.5
+  \right\}.$$
+
+  <p>
+    PIT aligns source slots with reference speakers
+    over the complete training chunk.
+  </p>
+</section>
+
+
+<section>
+  <h1>What makes this a VAE?</h1>
+
+  <div class="affirmation">
+    The latent source model is trained to explain the observed mixture
+  </div>
+  <p></p>
+
+  $$\mathbf z_{nt}\xrightarrow{\ g_\theta\ }\lambda_{nft},
+  \qquad
+  \mathbf Y_{ft}
+  =\sum_n u_{nt}\lambda_{nft}\mathbf R_{nf}.$$
+
+  $$\begin{aligned}
+  \mathscr L_{\mathrm{recons}}^{(\mathrm{sep})}
+  &=-\mathbb E_{q_\phi(\mathbf Z\mid\mathbf X)}
+  \left[
+  \log p_\theta(
+  \mathbf X\mid\mathbf Z,\mathbf U,\mathbf Q,\mathbf D)
+  \right],\\
+  \mathscr L_{\mathrm{KL}}^{(\mathrm{sep})}
+  &=D_{\mathrm{KL}}\!\left[
+  q_\phi(\mathbf Z\mid\mathbf X)\,\|\,p(\mathbf Z)
+  \right].
+  \end{aligned}$$
+
+  <ul>
+    <li>
+      The likelihood evaluates how well the predicted source powers
+      and spatial parameters explain $\mathbf X$.
+    </li>
+    <li>
+      The KL term regularizes the latent representation
+      toward the Gaussian prior.
+    </li>
+    <li>
+      Training requires no clean-source signals
+      or ground-truth source PSDs.
+    </li>
+  </ul>
+
+  <div class="references">
+    <ul>
+      <li>
+        Bando et al.
+        <em>Neural Blind Source Separation and Diarization
+        for Distant Speech Recognition</em>.
+        Interspeech (2024).
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>Training and inference</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Quantity</th>
+        <th>Training</th>
+        <th>Inference</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>$\mathbf z_{nt}$</td>
+        <td>Sample from $q_\phi$.</td>
+        <td>Use posterior mean $\boldsymbol\mu_{\phi,nt}$.</td>
+      </tr>
+      <tr>
+        <td>$\lambda_{nft}$</td>
+        <td>Decode sampled latent vector.</td>
+        <td>Decode posterior mean.</td>
+      </tr>
+      <tr>
+        <td>$u_{nt}$ in reconstruction</td>
+        <td>Oracle activity labels, after PIT alignment.</td>
+        <td>Predicted activity after filtering and thresholding.</td>
+      </tr>
+      <tr>
+        <td>Network parameters</td>
+        <td>Updated by AdamW through the unrolled computation.</td>
+        <td>Fixed; one forward pass with analytical ISS steps.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li>
+      Reconstruction and activity losses train the shared backbone jointly.
+    </li>
+    <li>
+      At inference, $\widehat u_{nt}$ gives diarization;
+      $\widehat u_{nt}$, $\widehat\lambda_{nft}$ and
+      $\widehat{\mathbf R}_{nf}$ also define the multichannel Wiener filter.
+    </li>
+  </ul>
+</section>
+
+
+<section>
+  <h1>Two probabilistic extensions</h1>
+
+  <div class="multiCol">
+    <div class="col">
+      <div class="affirmation">
+        Heavy-tailed acoustic model
+      </div>
+
+      <p>
+        <img
+          src="figures/images/mao_heavy_tails.png"
+          width="100%"
+          alt="Heavy-tailed distributions compared with a Gaussian"
+        />
+      </p>
+
+      <ul>
+        <li>Replace the Gaussian acoustic likelihood.</li>
+        <li>Retain the architecture and activity head.</li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="affirmation">
+        Beta activity prior
+      </div>
+
+      <p>
+        <img
+          src="figures/images/mao_beta_pert.png"
+          width="65%"
+          alt="Beta distributions with different modes and concentrations"
+        />
+      </p>
+
+      <ul>
+        <li>Place a prior on speaker activity probabilities.</li>
+        <li>Predict their mode and concentration.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="references">
+    <ul>
+      <li>
+        Mao et al.
+        <em>Neural Multichannel Distant Speaker Diarization
+        with Heavy-tailed Source Separation Model</em>.
+        SLT (2026).
+      </li>
+      <li>
+        Mao et al.
+        <em>Neural Multichannel Distant Speaker Diarization
+        and Source Separation with Beta Speaker Activity Prior</em>.
+        Interspeech (2026).
+        Figures: S. Mao, PhD thesis, Chapter 4.
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>Training loss: heavy-tailed model</h1>
+
+  $$\mathscr L^{(\mathrm{sep})}
+  =\mathscr L_{\mathrm{recons}}^{(\mathrm{sep})}
+  +\gamma_1\mathscr L_{\mathrm{KL}}^{(\mathrm{sep})}
+  +\gamma_2\mathscr L^{(\mathrm{diar})}.$$
+
+  $$\widetilde{\mathbf x}_{ft}=\mathbf Q_f\mathbf x_{ft},
+  \qquad
+  \widetilde y_{ftm}
+  =\sum_n u_{nt}d_{nm}g_{\theta,f}(\mathbf z_{nt}^{\star}).$$
+
+  <p><b>Student's $t$</b></p>
+
+  $$\begin{aligned}
+  \mathscr L_{\mathrm{recons}}^{(\mathrm{sep})}
+  &\approx
+  -T\sum_f\log\left|
+  \det(\mathbf Q_f\mathbf Q_f^H)
+  \right|\\
+  &\quad+\sum_{ft}\left[
+  \left(\frac{\nu}{2}+M\right)
+  \log\left(
+  1+\frac{2}{\nu}\sum_m
+  \frac{|\widetilde x_{ftm}|^2}{\widetilde y_{ftm}}
+  \right)
+  +\sum_m\log\widetilde y_{ftm}
+  \right].
+  \end{aligned}$$
+
+  <p><b>Leptokurtic generalized Gaussian</b></p>
+
+  $$\begin{aligned}
+  \mathscr L_{\mathrm{recons}}^{(\mathrm{sep})}
+  &\approx
+  -T\sum_f\log\left|
+  \det(\mathbf Q_f\mathbf Q_f^H)
+  \right|\\
+  &\quad+\sum_{ft}\left[
+  \left(
+  \sum_m
+  \frac{|\widetilde x_{ftm}|^2}{\widetilde y_{ftm}}
+  \right)^{\beta/2}
+  +\sum_m\log\widetilde y_{ftm}
+  \right].
+  \end{aligned}$$
+
+  <p>
+    $\mathscr L^{(\mathrm{diar})}
+    =\frac{1}{TN}\sum_t
+    \operatorname{BCE}(\mathbf u_t,\boldsymbol\eta_t)$,
+    with $\boldsymbol\eta_t=(\eta_{\psi,nt}(\mathbf X))_n$.
+    Oracle $u_{nt}$ is used for reconstruction.
+  </p>
+
+  <div class="references">
+    <ul>
+      <li>
+        Mao et al.
+        <em>Neural Multichannel Distant Speaker Diarization
+        with Heavy-tailed Source Separation Model</em>.
+        SLT (2026).
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>The Beta extension: an activity-probability latent</h1>
+
+  $$\eta_{nt}\sim\operatorname{Beta}(\alpha,\beta),
+  \qquad
+  u_{nt}\mid\eta_{nt}
+  \sim\operatorname{Bernoulli}(\eta_{nt}).$$
+
+  <div class="affirmation">
+    The activity branch now has its own variational posterior
+  </div>
+  <p></p>
+
+  $$q_\phi(\eta_{nt}\mid\mathbf X)
+  =\operatorname{Beta}(
+  \eta_{nt};\alpha_{\phi,nt},\beta_{\phi,nt}
+  ).$$
+
+  $$\begin{aligned}
+  \alpha_{\phi,nt}
+  &=1+\lambda_{\phi,nt}m_{\phi,nt},\\
+  \beta_{\phi,nt}
+  &=1+\lambda_{\phi,nt}(1-m_{\phi,nt}).
+  \end{aligned}$$
+
+  <ul>
+    <li>
+      The new head predicts posterior mode
+      $m_{\phi,nt}\in(0,1)$
+      and PERT concentration $\lambda_{\phi,nt}>0$.
+    </li>
+    <li>
+      The released code filters and thresholds the
+      <b>posterior mode</b> to obtain $\widehat u_{nt}$.
+    </li>
+    <li>
+      The fixed prior settings $(m,\lambda)$
+      differ from these predicted posterior parameters.
+    </li>
+  </ul>
+
+  <p>
+    $m_{\phi,nt}$ is a Beta mode;
+    the earlier $m_{\phi,ftm}$ is an ISS TF weight.
+    The indexed spectral PSD remains $\lambda_{nft}$.
+  </p>
+</section>
+
+
+<section>
+  <h1>Training loss: Beta activity prior</h1>
+
+  $$\begin{aligned}
+  -\log p_\theta(\mathbf X,\mathbf U)
+  \leq\;&
+  \mathscr L_{\mathrm{recons}}^{(\mathrm{sep})}
+  +\mathscr L_{\mathrm{KL}}^{(\mathrm{sep})}\\
+  &+\mathscr L_{\mathrm{recons}}^{(\mathrm{diar})}
+  +\mathscr L_{\mathrm{KL}}^{(\mathrm{diar})}.
+  \end{aligned}$$
+
+  <p>
+    $q_\phi(\eta_{nt}\mid\mathbf X)
+    =\mathrm{Beta}(\eta_{nt};\alpha_{\phi,nt},\beta_{\phi,nt})$;
+    prior $\mathrm{Beta}(\alpha,\beta)$.
+  </p>
+
+  $$\begin{aligned}
+  \mathscr L_{\mathrm{recons}}^{(\mathrm{diar})}
+  =-\sum_{nt}\big[
+  &u_{nt}\psi(\alpha_{\phi,nt})
+  +(1-u_{nt})\psi(\beta_{\phi,nt})\\
+  &-\psi(\alpha_{\phi,nt}+\beta_{\phi,nt})
+  \big].
+  \end{aligned}$$
+
+  $$\begin{aligned}
+  \mathscr L_{\mathrm{KL}}^{(\mathrm{diar})}
+  =\sum_{nt}\bigg[
+  &\log
+  \frac{
+    \Gamma(\alpha_{\phi,nt}+\beta_{\phi,nt})
+    \Gamma(\alpha)\Gamma(\beta)
+  }{
+    \Gamma(\alpha+\beta)
+    \Gamma(\alpha_{\phi,nt})\Gamma(\beta_{\phi,nt})
+  }\\
+  &+(\alpha_{\phi,nt}-\alpha)\psi(\alpha_{\phi,nt})
+  +(\beta_{\phi,nt}-\beta)\psi(\beta_{\phi,nt})\\
+  &-(\alpha_{\phi,nt}+\beta_{\phi,nt}-\alpha-\beta)
+  \psi(\alpha_{\phi,nt}+\beta_{\phi,nt})
+  \bigg].
+  \end{aligned}$$
+
+  <p>
+    $\Gamma$: Gamma function;
+    $\psi$: digamma function.
+    Both activity terms have closed forms.
+  </p>
+
+  <div class="references">
+    <ul>
+      <li>
+        Mao et al.
+        <em>Neural Multichannel Distant Speaker Diarization
+        and Source Separation with Beta Speaker Activity Prior</em>.
+        Interspeech (2026).
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section>
+  <h1>Datasets and evaluation</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Corpus</th>
+        <th>Train / validation / test</th>
+        <th>Scenario</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>AMI</td>
+        <td>80.7 / 9.7 / 9.1 h</td>
+        <td>English meetings; 8-mic circular array.</td>
+      </tr>
+      <tr>
+        <td>AliMeeting</td>
+        <td>104.75 / 4 / 10 h</td>
+        <td>Mandarin meetings; 8-mic circular array.</td>
+      </tr>
+      <tr>
+        <td>CHiME-6</td>
+        <td>40.5 / 4.5 / 5 h</td>
+        <td>Dinner parties; two 4-mic linear arrays.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li>16 kHz audio, WPE dereverberation and 10-s chunks.</li>
+    <li>
+      Heavy-tailed extension: separate training on each corpus.
+      Beta paper: AMI.
+    </li>
+    <li>
+      DER and JER, with different collar
+      and overlap-scoring settings.
+    </li>
+  </ul>
+</section>
+
+<section id="annexeC">
+  <h1>Technical details: reverberation-based supervision</h1>
+  <div class="affirmation">Network choices, RIR synthesis and the full reconstruction objective</div>
+</section>
+
+<section>
+					<h1>Dereverberation model</h1>
+					<figure style="margin-left:25em; position: absolute;">
+					<img src="slides louis/icassp_box_diagram_only_dereverb.png" width="60%" style="margin-top:1em;">
+					</figure>
+						<ul style="margin-top:2em;">
+							<li>Any dereverberation model can be used</li>
+							<li>In this presentation:
+								<ul>
+									<li>BiLSTM (MetricGAN-U) $\texttt{[Fu 22]}$</li>
+									<li>FullSubNet (FSN) $\texttt{[Hao 22]}$</li>
+								</ul>
+							</li>
+						</ul>
+					<div class="references" style="margin-top:0.2sem; font-size:15pt;">
+				<ul>
+					<li>S-W Fu et al. (2022). <em>MetricGAN-U: Unsupervised Speech Enhancement/ Dereverberation Based Only on Noisy/ Reverberated Speech</em>, ICASSP</li>									
+					<li>X. Hao et al. (2021). <em>Fullsubnet: A Full-Band Sub-Band Fusion Model for Real-Time Single-Channel Speech Enhancement</em>, ICASSP</li>
+					<!-- <li>A. Emelchenkov et al. (2024). <em>Multifrequency Highly Oscillating Aperiodic Amplitude Estimation for Nonlinear Chirp Signal</em>, EUSIPCO</li>													 -->
+				</ul>
+				</div>
+				</section>
+
+<section>
+					<h1>RIR synthesizer</h1>
+					<figure style="margin-left:-6em; position: absolute;">
+					<img src="slides louis/icassp_box_diagram_only_rir.png" width="20%" style="margin-top:1em;">
+					</figure>
+					<center style="margin-top:0.5em;">
+					$$
+					\mathcal{R}(\Theta)(n) = 
+					\begin{cases}
+					|b(n)|e^{-\frac{3\ln(10)}{\text{RT}_{60}f_s}n} & \text{if } n > 2n_m \\
+					1 & \text{if } n = 0 \\
+					0 & \text{otherwise }
+					\end{cases}
+					$$
+					</center>
+					<br>
+					<ul>
+						<li>$b(n) \sim \mathcal{N}(0,\sigma^2); ~ n_m = \frac{4Vf_s}{cA}$ the mixing time</li>
+					</ul>
+				</section>
+
+<section>
+					<h1>RIR synthesizer</h1>
+					<figure style="margin-left:-6em; position: absolute;">
+					<img src="slides louis/icassp_box_diagram_only_rir.png" width="20%" style="margin-top:1em;">
+					</figure>
+					<center style="margin-top:0.5em;">
+					$$
+					\mathcal{R}(\Theta)(n) = 
+					\begin{cases}
+					|b(n)|e^{-\frac{3\ln(10)}{{\color{00ff00}\text{RT}_{60}}f_s}n} & \text{if } n > 2n_m \\
+					1 & \text{if } n = 0 \\
+					0 & \text{otherwise }
+					\end{cases}
+					$$
+					</center>
+					<br>
+					<ul>
+						<li>$b(n) \sim \mathcal{N}(0,{\color{red}\sigma^2}); ~ n_m = \frac{4{\color{orange}V}f_s}{c{\color{orange}A}}$ the mixing time</li>
+					</ul>
+					<figure style="text-align:center;">
+					<img src="slides louis/rir_with_parameters.png" width="50%" style="margin-top:1em;">
+					</figure>					
+				</section>
+
+<section>
+					<h1>Weak supervision settings</h1>
+					<div class="multiCol">
+						<div class="col">
+				   <figure>
+					<img src="slides louis/rir_with_parameters.png" width="100%" style="margin-top:1em;">
+					</figure>
+						</div>
+						<div class="col">
+							<ul>
+								<li>$\Theta = \{{\color{00ff00}\text{RT}_{60}}, {\color{red}\sigma}, {\color{orange}V}, {\color{orange}A} \}$: all the parameters</li>
+								<li>$\Theta = \{{\color{00ff00}\text{RT}_{60}}, {\color{red}\sigma}\}$: fixed ${\color{orange} \text{mixing time}}$ at $20$ mS after the peak (mean over training dataset)</li>
+								<li>$\Theta = \{{\color{00ff00}\text{RT}_{60}}\}$: fixed ${\color{orange} \text{mixing time}}$ at $20$ mS  and fixed ${\color{red} \sigma = 0.02}$ (median over the training dataset)</li>
+
+							</ul>
+						</div>
+					</div>				
+				</section>
+
+<section>
+					<h1>Convolutive model and reverberation matching loss</h1>
+					<figure style="margin-right:-40em; margin-left:34em; margin-top:10em; position: absolute;">
+					<img src="slides louis/icassp_box_diagram_only_convolutive.png" width="20%" style="margin-top:1em;">
+					</figure>
+<ul><li>Convolutive model in the TF domain $\texttt{[Ava. 07]}$</li>					
+	</ul>
+					<center style="margin-top:0.5em;">
+					
+					$$
+					y(n) = (h \star s)(n) \implies Y_{f,t} = \sum_{f^\prime = 0}^{F-1}\sum_{t^\prime = -\infty}^{\infty} \mathscr{H}_{f,f^\prime, t^\prime} S_{f^\prime, t - t^\prime}
+					$$
+
+					</center>
+					then $\hat{Y}_{f,t} = \sum_{f^\prime = f - F^\prime}^{f + F^\prime}\sum_{t^\prime = 0}^{\min(t;T_h)} \hat{\mathscr{H}}_{f,f^\prime, t^\prime} \hat{S}_{f^\prime, t - t^\prime}$ where
+					<center>
+					$$
+					\hat{\mathscr{H}}_{f,f^\prime, t^\prime} = \sum_{m=-N+1}^{N-1} \hat{h}(t^\prime L-m)W_{f,f^\prime}(m)
+					$$
+					</center>
+					<br>
+					<ul>
+						<li>Reverberation Matching loss $\texttt{[Sch. 23]}$</li>
+					</ul>
+					<center>
+						$$
+						\mathcal{L} = \sum_{f,t} \left[ |\hat{Y}_{f,t} - Y_{f,t}|^2 + \left| \ln\left(\frac{1+|\hat{Y}_{f,t}|}{1+|Y_{f,t}|}\right) \right|^2\right]
+						$$
+					</center>
+					<div class="references" style="margin-top:1.8em; font-size:15pt;">
+				<ul>
+					<li>Ava et. al. (2007). <em>On multiplicative transfer function approximation in the short-time Fourier transform domain</em>, SPL</li>									
+					<li>Schwär et. al. (2023). <em>Multi-scale spectral loss revisited</em>, SPL</li>
+					<!-- <li>A. Emelchenkov et al. (2024). <em>Multifrequency Highly Oscilating Aperiodic Amplitude Estimation for Nonlinear Chirp Signal</em>, EUSIPCO</li>													 -->
+				</ul>
+				</div>					
+				</section>
+
+<section id="annexeD">
+  <h1>Technical details: multiple-choice learning</h1>
+  <div class="affirmation">Notation, Voronoi interpretation and scoring details</div>
+</section>
+
+<section>
+					<h1>Notations</h1>
+					<ul>
+						<li>$\mathcal{X}, \mathcal{Y} : $ Input and Output spaces resp.</li>
+						<li>Joint data distribution: $x_i, y_i \sim \rho(x,y)$ on $\mathcal{X} \times \mathcal{Y}$</li>
+						<li>Conditional data distribution for each input $\rho_x(y) = \rho(y \mid x)$</li>
+					</ul>
+			<div class="remarque">Idea: modeling $\rho_x$ using a small set of diverse predictions</div>
+				</section>
+
+<section>
+				<h1>WTA with Voronoi Cell</h1>
+				$\mathcal{L}^{\text{WTA}}$ satisifies:
+					$$
+					\begin{aligned}
+					\mathcal{L}^{\text{WTA}}(\theta) &= \int_{\mathcal{X} \times \mathcal{Y}} \min_{k=1, \dots, K} \ell(f_\theta^k(x), y)\rho(x,y)\,dx\,dy \\
+					&= \int_{\mathcal{X}} \int_{\mathcal{Y}} \min_{k = 1, \dots, K} \ell(f_{\theta}^k(x), y) \rho(y \mid x)\,\rho(x)\,dy\,dx \\
+					&= \int_{\mathcal{X}} \sum_{k=1}^{K} \int _{\mathcal{Y}_\theta^{k}(x)} \ell(f_{\theta}^k(x),y)\rho(x,y)dxdy
+					\end{aligned}
+					$$
+					where 
+					$$\mathcal{Y}_\theta^k(x) \triangleq \{y \in \mathcal{Y} \mid \ell(f_{\theta}^k(x),y) < \ell(f_{\theta}^r(x), y); \forall r \neq k\} \qquad \texttt{(Voronoi Cell)}$$
+				<div class="affirmation">
+					Necessary condition to optimize the risk with the $\ell_2$ loss:
+					<center>
+					$$
+					f_{\theta}^{k}(x) = \mathbb{E}[Y_x \mid Y_x \in \mathcal{Y}_{\theta}^{k}(x)] \quad \texttt{(Centroidal Property)}
+					$$
+					</center>
+				</div>
+        <div class="remarque">Problem: overconfidence in the predictions</div>
+					<div class="references" style="margin-top:1em;">
+						<ul>
+							<li>C. Rupprecht et al. (2017). <em>Learning in an uncertain world: Representing ambiguity through multiple hypotheses.</em>, ICCV.</li>
+
+
+						</ul>
+					</div>
+          
+				</section>
+
+<section>
+				<h1>Overconfidence</h1>
+				We train a three-layer MLP on a Changing Damier dataset
+				<center>
+				<img src="figures/slides_victor/overconf_damier.png" width="75%">
+					
+			</center>
+			<div class="remarque">Overconfidence issue</div>
+			</section>
+
+<section>
+				<h1>Scoring and final loss</h1>
+				<ul>
+					<li>$\mathcal{L}^{\text{scoring}}(\theta) \triangleq \sum_{k=1}^{K}\text{BCE}(\bold{1}[y \in \mathcal{Y}_\theta^k(x)], \gamma_\theta^k(x))$</li>
+					<li>$\mathcal{L} = \mathcal{L}^{\text{WTA}} + \beta \mathcal{L}^{\text{scoring}}$ </li>
+				</ul>
+			</section>
+
+	</div>
+
+
+
+
+
+
+	
+<div class='footer'>
+	<img src="css/theme/img/logo-Telecom.svg" alt="Logo"/>
+	<div id="middlebox">Contributions to Speech Processing and Machine Listening</div>
+</div>
+		
+		</div>
+
+		<script src="js/reveal.js"></script>
+
+		<script>
+			// More info about config & dependencies:
+			// - https://github.com/hakimel/reveal.js#configuration
+			// - https://github.com/hakimel/reveal.js#dependencies
+			Reveal.initialize({
+				controls: false,
+				progress: true,
+				history: true,
+				center: false,
+				slideNumber: function () {
+  const slides = Reveal.getSlides();
+  const index = slides.indexOf(Reveal.getCurrentSlide());
+
+  // Cherche le début du groupe d’annexes courant.
+  for (let debut = index; debut >= 0; debut--) {
+    const groupe = slides[debut].id.match(/^annexe([A-F])$/);
+
+    if (groupe) {
+      return [groupe[1] + (index - debut + 1)];
+    }
+  }
+
+  // Numérotation des slides principales.
+  return [index + 1];
+},
+				minScale: 0.1,
+				maxScale: 5,
+				transition: 'none', //
+
+				dependencies: [
+					{ src: 'plugin/markdown/marked.js' },
+					{ src: 'plugin/markdown/markdown.js' },
+					{ src: 'plugin/notes/notes.js', async: true },
+					{ src: 'plugin/math-katex/math-katex.js', async: true },
+					{ src: 'plugin/reveald3/reveald3.js' },
+					{ src: 'plugin/highlight/highlight.js', async: true }
+				]
+			});
+		</script>
+<script>
+(() => {
+  const START = 2022, END = 2031;
+  const REFERENCE = 2026 + 11.8 / 12;
+  const REFERENCE_LABEL = "Dec. 2026";
+  const YEARS = [2022, 2024, 2026, 2028, 2031];
+
+  const DATA = {
+    projects: [
+      {
+        name: "SAROUMANE", role: "ANR JCJC - PI", dates: "2022–2026 (co sup A. Larcher from LIUM, R. Badeau, G. Richard, D. Di Carlo)",
+        periods: [[2022, 2026 +11/12]],
+        notes: [
+          "Multichannel speaker diarization and sound scene analysis",
+          "PhD: Sicheng Mao · Haocheng Liu | Intern: Baihan Li"
+        ]
+      },
+      {
+        name: "FakeDetect", role: "CIEDS · audio co-coordinator", dates: "2024–2028",
+        periods: [[2024, 2028]],
+        notes: [
+          "Multimodal deepfake detection",
+          "Interns: Emile Beret · Naman Kothari"
+        ]
+      },
+      {
+        name: "FRONTia", role: "NEDO · audio co-lead", dates: "2026–2031",
+        periods: [[2026, 2031]],
+        notes: [
+          "Audio-centered omnimodal foundation models",
+          "With Yoshiaki Bando (AIST), Satoru Fukayama (AIST), Shinji Watanabe (Theme Director - CMU)  and other international institutions"
+        ]
+      }
+    ],
+    supervision: [
+      {
+        name: "AUDIBLE", role: "BPI i-demo . S. Essid", dates: "PhD co-sup: 2022–2026",
+        periods: [[2022, 2026]],
+        notes: [
+          "Embedded AI for wearables devices",
+          "Elio Gruttadauria (streaming speaker diarization)"
+        ]
+      },
+      {
+        name: "Hi-Audio", role: "ERC · G. Richard", dates: "PhD co-sup: 2022–2025",
+        periods: [[2022, 2025]],
+        notes: ["Hybrid audio models", "Louis Bahrman (hybrid models for dereverberation)"]
+      },
+      {
+        name: "DEESSE", role: "ANR  PRC · G. Peeters", dates: "PhD co-sup: 2025–2028",
+        periods: [[2025, 2028+ 2/12]],
+        notes: ["Deep Generative Spatial Source Separation",
+			"Liam Kelley (Ambisonic source separation)"]
+      },
+      {
+        name: "E4C", role: "With F. d’Alché-Buc", dates: "PhD co-sup: 2024-2027",
+        periods: [[2024, 2027 + 11/12]], notes: ["Wen Yang (spatio-temporal process for resource availablity forecasting)"]
+      },
+      {
+        name: "CDSN", role: "With R. Badeau", dates: "PhD co-sup: 2023–2026",
+        periods: [[2023, 2026+12/12]], notes: ["Louis Lalay (Applications of the SWFT to acoustic parameter estimation)"]
+      }
+    ],
+    collectives: [
+      {
+        name: "LISTEN Lab", role: "Laboratory coordination (2023 + part of 2025)", dates: "2023-2028",
+        periods: [[2023, 2028]],
+        notes: [
+          "Industrial joint laboratory on machine listening (Valeo, Orosound/Syntiant, Sony AI, Claimy)",
+          "Anton Emelchenkov · Victor Letzelter · Thomas Serre · Bernardo Vieira de Miranda"
+        ]
+      },
+      {
+        name: "FinAI Lab", role: "Axis 3 co-lead with F. Roueff", dates: "PhD and RE co-sup: September 2026",
+        periods: [[2025, 2029 + 9/12]],
+        notes: [
+          "Foundation models for financial time series (w/ BNPP)",
+          "Ayoub Marzoug · Sacha Hakim · Timothée Ly"
+        ]
+      },
+      {
+        name: "Ministry of Interior", role: "Co-sup· G. Richard", dates: "December 2026",
+        periods: [[2027, 2030]],
+        notes: ["Audio segmentation and multi-task learning", "Quoc Duong Nguyen"]
+      }
+    ]
+  };
+
+  DATA["supervision-projects"] = DATA.supervision.slice(0, 3);
+  DATA["supervision-funding"] = DATA.supervision.slice(3);
+
+  const PERSON_NAMES = [
+    "Sicheng Mao", "Haocheng Liu", "Baihan Li",
+    "Emile Beret", "Naman Kothari", "Elio Gruttadauria",
+    "Louis Bahrman", "Liam Kelley", "Wen Yang", "Louis Lalay",
+    "Anton Emelchenkov", "Victor Letzelter", "Thomas Serre",
+    "Bernardo Vieira de Miranda", "Ayoub Marzoug", "Sacha Hakim",
+    "Timothée Ly", "Quoc Duong Nguyen",
+    "Y. Bando", "S. Essid", "M. Fontaine", "G. Richard",
+    "G. Peeters", "F. d’Alché-Buc", "R. Badeau",
+    "F. Roueff", "B. Barreau"
+  ];
+  const PERSON_PATTERN = new RegExp(
+    "(" + PERSON_NAMES.slice()
+      .sort((a, b) => b.length - a.length)
+      .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|") + ")", "g"
+  );
+
+  const position = year => 100 * Math.max(0, Math.min(1, (year - START) / (END - START)));
+  const node = (cls, text = "") => {
+    const element = document.createElement("div");
+    element.className = cls;
+    String(text).split(PERSON_PATTERN).forEach((part, index) => {
+      if (index % 2 === 1) {
+        const person = document.createElement("strong");
+        person.className = "tl-person";
+        person.textContent = part;
+        element.appendChild(person);
+      } else {
+        element.appendChild(document.createTextNode(part));
+      }
+    });
+    return element;
+  };
+  function mark(parent, cls, from, to) {
+    const element = node(cls);
+    element.style.left = position(from) + "%";
+    if (to !== undefined) element.style.width = (position(to) - position(from)) + "%";
+    parent.appendChild(element);
+    return element;
+  }
+
+  function render() {
+    document.querySelectorAll(".hdr-timeline[data-timeline]").forEach(root => {
+      const data = DATA[root.dataset.timeline];
+      if (!data) return;
+      root.textContent = "";
+      const axis = node("tl-axis");
+      axis.appendChild(node("tl-role", "Years"));
+      const scale = node("tl-axis-track");
+      YEARS.forEach((year, i) => {
+        const tick = mark(scale, "tl-year", year);
+        tick.textContent = year;
+        tick.style.transform = i === 0 ? "none" : i === YEARS.length - 1 ? "translateX(-100%)" : "translateX(-50%)";
+      });
+      mark(scale, "tl-reference", REFERENCE).textContent = REFERENCE_LABEL;
+      axis.appendChild(scale);
+      root.appendChild(axis);
+
+      data.forEach(item => {
+        const row = node("tl-row");
+        const label = node("tl-label");
+        label.append(node("tl-name", item.name), node("tl-role", item.role), node("tl-dates", item.dates));
+        const body = node("tl-body");
+        const track = node("tl-track");
+        track.setAttribute("role", "img");
+        track.setAttribute("aria-label", item.name + ": " + item.dates);
+        track.appendChild(node("tl-rail"));
+        YEARS.forEach(year => {
+          const guide = mark(track, "tl-guide", year);
+          if (year === END) guide.style.transform = "translateX(-1px)";
+        });
+        (item.periods || []).forEach(([from, to]) => {
+          if (from < REFERENCE) mark(track, "tl-bar", from, Math.min(to, REFERENCE));
+          if (to > REFERENCE) mark(track, "tl-future", Math.max(from, REFERENCE), to);
+        });
+        (item.points || []).forEach(year => {
+          const dot = mark(track, "tl-dot", year);
+          if (year > REFERENCE && !item.confirmed) dot.style.opacity = ".45";
+          if (item.ongoing) mark(track, "tl-arrow", year).textContent = "→";
+        });
+        mark(track, "tl-now", REFERENCE);
+        body.appendChild(track);
+        item.notes.forEach(text => body.appendChild(node("tl-note", text)));
+        row.append(label, body);
+        root.appendChild(row);
+      });
+      const kind = root.dataset.timeline;
+      const legend = kind === "projects" ? "Hatched: after Dec. 2026"
+        : kind === "collectives" ? ""
+        : kind === "supervision-funding" ? "" : "";
+      if (legend) root.appendChild(node("tl-legend", legend));
+    });
+    if (window.Reveal && typeof window.Reveal.layout === "function") window.Reveal.layout();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render, { once: true });
+  else render();
+})();
+</script>
+	</body>
+
+</html>

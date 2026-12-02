@@ -1,0 +1,580 @@
+\documentclass[aspectratio=169,9pt,fleqn]{beamer}
+\usepackage{ADASP/beamerthemeadasp}
+\usepackage{hyperref}
+\usepackage{algorithm, algpseudocode}
+\usepackage{bm}
+\usepackage{bbm}
+\usepackage{siunitx}
+\usepackage{ulem}
+\usepackage{svg}
+\usepackage{booktabs, multirow, multicol}
+\usetikzlibrary{shapes.arrows, arrows.meta,fadings,arrows,matrix,spy, calc}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\newcommand{\bfnum}[1]{\textbf{\num{#1}}}
+\newcommand{\grayrow}[1]{\textcolor{gray!60}{#1}}
+
+% \usepackage{amsmath, amssymb}
+\usepackage{anyfontsize}
+\input{math_notation}
+
+\usepackage[
+    style=footnote-dw,
+    backend=biber
+]{biblatex}
+\usepackage{csquotes}
+\addbibresource{biblio.bib}
+
+\title{A Hybrid model for weakly supervised speech dereverberation}
+% \subtitle{Subtitle}
+% \date{12/12/2024}
+\author{Louis Bahrman, Mathieu Fontaine, Gaël Richard}
+
+\setbeameroption{show notes}
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Table of contents}
+    \tableofcontents
+\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{Reverberation}
+\begin{columns}
+\begin{column}{0cm}
+    
+\end{column}
+    \begin{column}{0.5\textwidth}
+    \centering
+    \begin{figure}
+        \includegraphics[width=\linewidth]{reverberation_diagram.png}
+    \end{figure}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{rir.pdf}
+    The reverberation process is uniquely characterized by a Room Impulse Response (RIR)
+    \end{column}
+\end{columns}
+\note{
+Okay, first a reminder on what is reverberation. Before reaching the microphone, my voice bounces
+over the walls of this room and this induces acoustic effects commonly coined as reverberation.
+
+The reverberation process is uniquely characterized by a room impulse response (RIR)
+which is shown on the right. The task of removing reverberation is called dereverberation
+and it aims at retrieving a dry signal given a wet signal
+}
+\end{frame}
+
+\begin{frame}{Dereverberation}
+\begin{itemize}
+    \item Goal: Retrieve the dry signal, given a wet signal.
+    \note{Dereverberation has been tackled
+in the literature by several classical signal processing methods such as the weighted prediction
+error (WPE) or deep learning based methods. And those deep learning methods have several supervision 
+paradigms. we rank them in three categories from more supervision to less supervision.
+}
+    \only<1>{\vspace{-3em}}
+    \item<2-> Tackled by classical signal processing (WPE), or deep learning, under several supervision paradigms:
+\begin{enumerate}
+    \item<3->[3.] Using dry and wet signals (either paired or unpaired): Hard to gather such data
+    \only<3>{
+    \begin{figure}
+    \includegraphics[width=0.4\textwidth, trim={0 0 100 50}, clip]{interspeech_graph_nomethod.png}
+    \vspace{-4em}
+    \end{figure}
+    \note{This is the classical deep-learning approach, wchich corresponds to introducing a deep learning mapping from wet to dry signals}
+    }
+    \item<4->[2.] Using only dry signals: Hard to gather anechoïc data
+    \only<4>{
+    \begin{figure}
+    \includegraphics[width=0.4\textwidth]{anechoic-alto1-1024x768.jpg}
+    \vspace{-3em}
+    \end{figure}
+    \note{Such data has to be recorded in anechoïc rooms}
+    }
+    \item<5->[1.] Using only reverberant signals: 
+    \note<5->{There are only a few approaches that use unsupervised learning from reverberant data: USDNet, which is designed for multichannel but achieves subpar performance compared to WPE, and MetricGAN-U, which uses the supervision of a metric}
+    \begin{itemize}
+        \item<5-> USDNet: Subpar monaural performance
+        \item<5-> MetricGAN-U: Supervised by metric, fails for other metrics
+    \end{itemize}
+    % $\underbrace{\text{USDNet}}_{\uncover<6->{\text{Subpar monaural performance}}}$~\cite{wang_usdnet_2024}, $\underbrace{\text{MetricGAN-U}}_{\uncover<6->{\text{Supervised by metric, fails for other metrics}}}$~\cite{fuMetricGANUUnsupervisedSpeech2022}
+    \end{enumerate}
+\end{itemize}
+\only<6->{
+$\Rightarrow$ No attempts to supervise dereverberation by wet + reverberation parameters
+}
+\end{frame}
+
+\begin{frame}{Solving an inverse problem}
+Let's have a look at the dereverberation problem as an inverse problem, were our goal is to retrieve a source ($s$) from measurements ($y$).
+\note{
+We can look at dereverberation from the point of view of signal restoration
+
+There are two main approaches for signal restoration: model-driven and data driven
+
+Let's consider the example of retrieving a source $s$ from measurments $y$. 
+
+Classical signal processing-based methods often are often model-driven; they assume a model of the source or the degradation (for instance they assume that the problem is linear, introduce a measurement matrix (denoted H) and some model on it (e.g. WPE assumes that H is a toeplitz matrix with as specific structure of off-diagonal coefficients, introduce a model of dry signal $s$).
+They have a loss in a measuremnt space
+
+
+On the other hand, data-driven approaches introduce a nonlinear mapping, and their loss in a source space. 
+
+% What happends when we don't have access to the source ?
+Hybrid deep learning would be in the middle of the two, merging model-based and data-driven approaches.
+}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{duality_model_data.pdf}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Hybrid deep learning for weakly-supervised dereverberation}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.4\linewidth]{duality_model_data.pdf}
+    \end{figure}
+    \begin{equation*}
+        s= \argmin_s \left\lVert \textcolor{purple}{H} \textcolor{blue}{\mathcal{D}_w} (y) - y\right\rVert_2^2
+    \end{equation*}
+    \note{So our approach is a mix of the two, we make a linear model of the measurements, where H is the toeplitz matrix associated with the room impulse response. 
+    
+    However, the dereverberation problem is ill-posed in the monaural case, so we also have to introduce the deep-learning-base mapping.
+
+    The loss function does not involve any data matching term (no $s$), so we do not need any dry signals in the training set. 
+    }
+    \begin{itemize}
+        \item We assume that H  can be synthesized using known acoustic parameters  $\Theta$
+        \item No need for a dataset of paired reverberant and dry signals $(y,s)$
+        \item we use dataset of paired reverberant and acoustic parameters $(y, \Theta)$ instead
+        \item $\rightarrow$ Weak supervision
+    \end{itemize}
+\end{frame}
+\begin{frame}{Our method}
+    \begin{itemize}
+    \item Attached is a SVG file named \url{icassp_box_diagram_blue_pink.svg} containing our model with the same colors as the graph of previous slide.
+    \item The blue part corresponds to the deep-learning model (data-driven part), and the pink one corresponds to our model of H (model-based part).
+    \end{itemize}    
+\end{frame}
+
+\begin{frame}{Dereverberation: Problem formulation}
+\note{This slide is just meant to provide the notations of time-frequency domain convolution}
+\begin{itemize}
+    \item Retrieve a dry signal $s$ from a reverberant $y$, s.t., in the noiseless case:
+    \begin{equation*}
+    y(n) = (h * s)(n) , \label{eqref:reverb_conv} 
+\end{equation*}
+where $n$ denotes the time index
+and $*$ the convolution operator. $h$ is the room impulse response
+\item<2>
+In the time-frequency domain~\cite{avargel_system_2007}:
+\begin{equation*}
+Y_{f,t}=\sum_{f^{\prime}=0}^{F-1}\sum_{t^{\prime}=-\infty}^{\infty} \mathcal{H}_{f,f^{\prime},t^{\prime}} S_{f^{\prime},t-t^{\prime}}, \label{eq:full_convolution}
+\end{equation*}
+where uppercase letters denote $\STFT$ representations of lowercase letters. $\mathcal{H}$ can be obtained in closed form from the RIR $h$.
+\end{itemize}
+
+\note[item]{Now I will present the formulation of the dereverberation problem and its notations.}
+\note{So our goal is to retrieve a dry signal s from a reverberant input recording y.}
+\note{And in the noiseless case, y and s are related thanks to the room impulse response called h.}
+\note{y equals the convolution of a room impulse response h and the dry signal s.
+
+In the time frequency plane, the equation is almost the same. But we need to consider inter-band convolution as well as intra-band convolution. The STFT transforms of y and s are still related thanks to a 3D kernel that can be computed from the room impulse response h.
+
+
+}
+\end{frame}
+
+
+\begin{frame}{Polack's RIR Model}
+\note{This slide is only meant to present Polack's model, but there is another one in which the acoustic parameters are visually explained}
+\begin{columns}
+\begin{column}{0cm}
+    
+\end{column}
+\begin{column}{0.49\textwidth}
+    \begin{figure}
+        \includegraphics[width=1.1\textwidth, trim={2cm 0 0 0}, clip]{rir.pdf}
+    \end{figure}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+    \begin{itemize}
+        \item RIR divided in three parts: direct path, early echoes and late reverberation ($h_l$)
+        \item Mixing time as a multiple of the mean free path~\cite{blesser2001synthesisOfReverbViewPoints}: 
+        $n_m = \frac{4V f_s}{c A}$, where $V, f_s, c$ and $A$ are respectively the room volume, the sampling frequency, the speed of sound and the area of the walls.
+        \item Polack's RIR model~\cite{polackTransmissionEnergieSonore1988}:
+\begin{equation*}
+h_l(n) = b(n) e^{-(n+3 n_m)/ \tau}, 
+\end{equation*}
+where $b(n) \sim \mathcal{N}(0, \sigma^2)$ and $\tau=\frac{\rtsixty f_s}{3 \ln(10) }$
+    \end{itemize}
+    \end{column}
+\end{columns}
+    \note{
+    Now I'll do a short introduction on the room impulse response model that will serve as a base for our room impulse response model.
+    
+      The room impulse response is divided in three parts. There's the direct path in red, early echoes in orange, and late reverberation is in blue.
+    
+     The mixing time is the transition between early echoes and late reverberation, here between orange and blue. In the literature, it has been considered as a multiple of the mean free path that is dependent on the volume of the room, and the area of the walls.
+    
+     Polack's room impulse response model that serves as the basis for our room impulse response model states that late reverberation is an exponentially decaying white noise and parametrized by two parameters: the variance of that white noise, sigma squared, and the rate of the decay depends on the well-known RT60 reverberation time parameter. 
+    }
+\end{frame}
+
+\section{Method}
+\begin{frame}{Our method: Basic principle}
+We want to take a signal, remove reverberation, add reverberation and obtain the same reverberant signal\\
+  \begin{figure}
+  \resizebox{\textwidth}{!}{
+      \centering
+      \begin{tikzpicture}
+      \tikzstyle{rectangle}=[minimum width=3cm, minimum height=1cm];
+      \node[rectangle, align=right] (y) at (0,0) {Reverberant signal\\$y$};
+      \node[rectangle, draw] (remove_reverb) at (4,0) {Remove reverb};
+      \node[rectangle, draw] (add_reverb) at (8,0) {Add reverb};
+      \node[rectangle, align=left] (y_hat) at (12,0) {Re-reverberated signal\\ $\hat{y}$};
+      \draw[->] (y) -- (remove_reverb) node[midway] (middlearrow){};
+      \draw[->] (remove_reverb) -- (add_reverb) node[midway, above] (s_hat){$\hat{s}$};
+      \draw[->] (add_reverb) -- (y_hat) node[midway] (middlearrow){};
+      \end{tikzpicture}
+    }
+  \end{figure}
+  \note{
+So basically what we want is given a reverberant signal to use a deep
+neural network to remove reverberation and then add synthetic reverberation to obtain a reverberant signal
+that is close to the one we are given at input. The procedure is summarized in the box diagram below.
+
+A reverberant signal, a deep neural network that performs the dereverberation task, we obtain a dry signal estimate s-hat, we add reverberation, and we compare both reverberant signals. Okay let's dive into the details.  
+  }
+\end{frame}
+\begin{frame}{Our method: Overview}
+    \begin{figure}
+        \centering
+        \only<1,5>{\includegraphics[width=0.7\linewidth]{icassp_box_diagram.pdf}
+        \note{Whole diagram. Don't hesitate to replace it by the blue and pink version to match the notations of the venn diagram}}
+        \only<2>{\includegraphics[width=0.7\linewidth]{icassp_box_diagram_only_dereverb}
+        \note{Focus on the dereverberation model, explain that deep-learning based.}}
+        \only<3>{\includegraphics[width=0.7\linewidth]{icassp_box_diagram_only_rir}
+        \note{Our improvement: we explicitely model the RIR parameters in our linear model. THe decay rate and Direct-to-reverberant ratio are converted to an RIR here}}
+        \only<4>{\includegraphics[width=0.7\linewidth]{icassp_box_diagram_only_convolutive}
+        \note{Linear model is here}}
+    \end{figure}
+\note{
+This is a better diagram of our method. It's composed of a dereverberation model, a room impulse response
+synthesizer, and a convolution block that will be used for the reverberation matching loss. So the orange (pink)
+blocks are not parametric, they don't need to be trained, and the number of parameters of the whole training
+architecture is the same as the number of parameters of the learned dereverberation model in blue.
+At inference, only the blue box is needed, and the grayed out area can be discarded.
+}
+    
+\end{frame}
+\begin{frame}{Dereverberation model}
+\begin{columns}
+\begin{column}[t]{1.8cm}
+    
+\end{column}
+\begin{column}[t]{.7\textwidth}
+\begin{itemize}
+    \item Any deep learning model could be used here
+    \item For our experiments:
+    \begin{itemize}
+        \item BiLSTM~\footcite{weningerSpeechEnhancementLSTM2015}, also used in the baseline~\footcite{fuMetricGANUUnsupervisedSpeech2022}
+        \item FullSubNet~\footcite{hao_fullsubnet_2021} (FSN), able to process phase and used before for reverberation-aware dereverberation.
+    \end{itemize}
+\end{itemize}    
+\vspace{2cm}
+\end{column} 
+\begin{column}[t]{.4\textwidth}
+    \begin{figure}
+        \includegraphics[width=\linewidth]{icassp_box_diagram_only_dereverb.pdf}
+    \end{figure}
+\end{column}
+\end{columns}
+\note{
+First the dereverberation model. Any deep learning model could be used here, but in our
+experiments we use a BiLSTM (bi-directional LSTM), which is also used in the baseline. And we also
+
+experiment with FullSubNet, which is a bit more complex deep neural network. It's able to process phase,
+and has been used before for reverberation-aware dereverberation.
+
+We've already proven that FullSubNet is capbale of internally modeling the room impulse response, and to be trained with a physical-consistency objective based on the exponential decay of the RIR. (Parler de mon Interspeech)
+
+}
+\end{frame}
+
+
+\begin{frame}{RIR synthesizer}
+\begin{columns}
+    \begin{column}{1.8cm}
+        
+    \end{column}
+    \begin{column}{.7\textwidth}
+\begin{equation*}
+    \mathcal{R}(\Theta)(n) = \begin{cases}
+        | b(n) | e^{-\frac{3 \ln(10)}{\only<1>{\rtsixty} \only<2>{\textcolor{green}{\rtsixty}} f_s} n } & \text{if } n > 2n_m\\
+        1 & \text{if } n = 0\\
+        0 & \text{otherwise},   
+    \end{cases}
+\end{equation*}
+where $b(n)$ is drawn from a Gaussian distribution $\mathcal{N}(0, \only<1>{\sigma} \only<2>{\textcolor{red}{\sigma}}^2)$, and $n_m = \frac{4 \only<1>{V} \only<2>{\textcolor{orange}{V}} f_s}{c \only<1>{A} \only<2>{\textcolor{orange}{A}}}$ is the mixing time.\\
+% 3 Main parameters:
+% \begin{itemize}
+%     \item \textcolor{orange}{Mixing time $n_m$}
+%     \item \textcolor{red}{Reverberation amplitude $\sigma$}
+%     \item \textcolor{green}{Reverberation decay rate $\rtsixty$}
+% \end{itemize}
+\uncover<2>{
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{rir_with_parameters.pdf}
+\end{figure}
+}
+    \end{column}
+    \begin{column}{.4\textwidth}
+        \begin{figure}
+        \includegraphics[width=\linewidth]{icassp_box_diagram_only_rir.pdf}
+    \end{figure}
+    \end{column}
+\end{columns}
+
+\note{
+The second part of our model is the room impulse response synthesizer. It takes as input acoustic 
+parameters, and synthesizes a room impulse response matching those parameters. So the room impulse
+response synthesizer is very close to Polack's model, since we draw noise from a Gaussian distribution,
+and apply an exponential envelope to it. 
+
+
+However, because our synthetic dataset is synthesized using the
+image source method, the samples of the room impulse response are mostly positive. So we take the
+absolute value of the RIR obtained by Polack's model to synthesize our room impulse response.
+
+Another parameter is the mixing time, because we consider that Polack's model is only valid
+after the mixing time, which is called Nm.
+
+
+Hence, if we list the parameters, we end up with the
+RT60, which is the exponential decay of the room impulse response in green. Sigma squared, which is the variance of the white noise that serves this Polack's model, and is represented somehow in the amplitude in red.
+And the mixing time, which defines at which point the late reverberation starts, and is dependent on the volume of the room and the area of the walls, and represented in orange here
+}
+\end{frame}
+
+\begin{frame}{Convolutive model and reverberation matching loss }
+\begin{columns}
+\begin{column}{1.8cm}
+    
+\end{column}
+\begin{column}{.7\textwidth}
+\begin{itemize}
+\item Convolutive model in the time-frequency domain.
+\begin{align*}
+    \hat{\bm{Y}}_{f,t} \triangleq \mathcal{C}(\hat{\bm{S}}, \hat{h}) 
+    = 
+    \sum_{f^{\prime}=f-F^{\prime}}^{f+F^{\prime}}\sum_{t^{\prime}=0}^{\min(t; T_h)} \hat{\mathcal{H}}_{f, f', t'}\hat{S}_{f^{\prime},t-t^{\prime}} \label{eq:cb_convol_model}
+    , 
+\end{align*}
+with $\hat{\mathcal{H}}_{f, f', t'} \triangleq \sum_{m=-N+1}^{N-1} \hat{h}(t'L - m) W_{f,f'}(m)$ as in~\cite{avargel_system_2007}
+    \item Reverberation matching Loss:
+\begin{equation*}
+ \mathcal{L} = \sum_{f,t} \left[\lvert \hat{Y}_{f,t}  - Y_{f,t} \rvert^2 + \lambda \left| \log\left(\frac{1 + \gamma \lvert \hat{Y}_{f,t}\rvert}{1 + \gamma \lvert Y_{f,t} \rvert} \right) \right|^2 \right]
+\end{equation*}
+,with $\lambda=\gamma=1$ as in~\cite{schwarMultiScaleSpectralLoss2023}
+\end{itemize}
+\end{column}
+\begin{column}{.4\textwidth}
+    \begin{figure}
+    \centering
+\includegraphics[width=\textwidth]{icassp_box_diagram_only_convolutive.pdf}
+\end{figure}
+\end{column}
+\end{columns}
+\note{
+The last part is the convolutive model
+and the reverberation matching loss. The convolutive model performs convolution in the time frequency domain,
+using the equation that I mentioned in the problem formulation slide, and synthesizes an estimated reverberant signal from
+the estimated dry signal and the synthesized room impulse response to get a reverberant STFT.
+
+And then we use a reverberation matching loss to compare the reverberant STFT given as input to our model
+with the synthesized reverberant STFT. The reverberation matching loss is the sum of
+the Euclidean distance between synthesized reverberant STFT and known reverberant STFT,
+plus a log term considering the magnitudes of those STFT.
+
+}
+\end{frame}
+
+\begin{frame}{Weak supervision paradigms}
+    \begin{columns}
+        \begin{column}{0cm}
+            
+        \end{column}
+        \begin{column}{.5\textwidth}
+            \begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{rir_with_parameters.pdf}
+\end{figure}
+        \end{column}
+         \begin{column}{.5\textwidth}
+         \begin{itemize}
+              \item $\Theta \triangleq \{\textcolor{green}{\rtsixty},\textcolor{red}{\sigma}, \textcolor{orange}{V,A}\}$: all the parameters
+    \item $\{\textcolor{green}{\rtsixty}, \textcolor{red}{\sigma} \}$:  fixed \textcolor{orange}{mixing time} at $20$~ms after the peak (mean over training dataset)
+    \item  $\{ \textcolor{green}{\rtsixty} \}$:  fixed \textcolor{orange}{mixing time} at $20$~ms, fixed $\textcolor{red}{\sigma} = 0.02$ (median over the training dataset).
+    % This is the least-supervised model and is motivated by realistic scenarios where only the reverberation time can be computed from a reverberant signal~\cite{prego_2015_blind}.
+         \end{itemize}
+    \end{column}
+    \end{columns}
+    \note{
+Given our room impulse response model,
+we consider several weak supervision paradigms. So again, our room impulse response is in the left,
+and it's characterized by a few parameters. The RT60 reverberation time, which basically sets the decay of
+exponential envelope. The parameter sigma, which defines the amplitude of that room impulse response,
+and the volume and area of the walls, which define the mixing time, at which point we start
+our reverberation model. 
+
+So the whole set of parameters is for those four parameters, but we also
+consider variants with less parameters. For instance, we considered a second variant with only RT60 and sigma
+parameters, and the mixing time is set as the mean mixing time over the training set (20 ms).
+
+And also, we consider the weakest supervision variant, which is only supervised by the RT60.
+In this variant the mixing time is fixed, sigma is fixed as the mean over the training dataset, and only the
+RT60 is provided for each reverberant recording. 
+    
+    }
+\end{frame}
+
+
+\section{Experiments}
+\begin{frame}{Experiments}
+\begin{itemize}
+    \item Dataset: WSJ1 + Synthethic RIRs sampled from various rooms
+    \item Variants: 
+    \begin{itemize}
+        \item 3 Weak supervision variants ($\{ \rtsixty,\sigma, V,A\}, \{ \rtsixty, \sigma \}, \{ \rtsixty \})$
+        \item Strong supervision
+        \begin{itemize}
+            \item exact RIR $h$ as an oracle RIR synthesis model (equivalent to having access wet-dry pairs)
+            \item each model's original paired training loss: BiLSTM: mean squared error between dry and dereverberated magnitude spectra. FSN: euclidean distance between its estimated and the ground-truth ideal complex ratio mask (cRM).
+        \end{itemize}
+        \item Baseline: MetricGAN-U's metrics-based weak supervision as a baseline. It corresponds to the BiLSTM model trained with the weak supervision of the SRMR metric.
+    \end{itemize}
+\end{itemize}
+%     \begin{itemize}
+%         \item Weak supervision (WS): Polack's model with either 
+% \begin{itemize}
+%     \item $\Theta \triangleq \{\rtsixty,\sigma, V,A\}$: all the parameters, including those used to estimate the mixing time. 
+%     \item $\{\rtsixty, \sigma \}$:  a fixed mixing time set as $20$~ms after the peak, corresponding to the mean of all mixing times in the training dataset.
+%     \item  $\{ \rtsixty \}$:  a fixed mixing time at $20$~ms and a median value of Polack's variance $\sigma = 0.02$ over the training dataset.
+%     This is the least-supervised model and is motivated by realistic scenarios where only the reverberation time can be computed from a reverberant signal~\cite{prego_2015_blind}.
+% \end{itemize}
+% \item MetricGAN-U's metrics-based weak supervision as a baseline. It corresponds to the BiLSTM model trained with the weak supervision of the SRMR metric.
+% \end{itemize}
+\note{
+
+We tested our method on a dataset composed of the Wall Street
+Journal (WSJ) dry speech and synthetic room impulse responses sampled from various rooms using the image source method.
+
+We considered the three aforementioned weak supervision variants as our contributions, but we also studied the
+influence of strong supervision under two paradigms. We used the exact room impulse response h as an oracle
+room impulse response synthesis model, which is equivalent to having access to wet and dry pairs,
+and just meant to validate the training procedure. So we also considered each model's original paired training loss,
+for the BiLSTM, a mean squared error between dry and reverberant and dereverberated magnitude spectra,
+and for FullSubNet, the Euclidean distance between its estimated and ground truth ideal complex ratio masks.
+
+}
+
+\end{frame}
+\begin{frame}{Results}
+    
+\begin{table}[t]
+  \centering
+  \sisetup{
+    detect-weight, %
+    mode=text, %
+    tight-spacing=true,
+    round-mode=places,
+    round-precision=2,
+    table-format=1.2,
+    table-number-alignment=center
+  }
+  \resizebox{\linewidth}{!}{
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{l|c |r|*{1}{S[round-precision=1,table-format=2.1]@{\,\( \pm \)\,}S[round-precision=1,table-format=1.1]S@{\,\( \pm \)\,}SS@{\,\( \pm \)\,}SS[round-precision=1,table-format=2.1]@{\,\( \pm \)\,}S[round-precision=1,table-format=1.1]S}}
+    Model & \multicolumn{1}{c|}{WS?} & \multicolumn{1}{c|}{Supervision} & \multicolumn{2}{c}{SISDR} & \multicolumn{2}{c}{ESTOI} & \multicolumn{2}{c}{WB-PESQ} & \multicolumn{2}{c}{SRMR}\\
+    \hline
+    \multirow{5}{*}{FSN} 
+    & \multirow{2}{*}{\xmark}& cRM & 5.611 & 3.941 & 0.839 & 0.09448 & 2.549 & 0.6773 & 8.239 & 3.509\\
+     & & $h$ & 4.28 & 3.965 & 0.7682 & 0.1196 & 2.028 & 0.686 & 7.801 & 3.103\\
+     \cline{2-11}
+     & \multirow{3}{*}{\cmark} & $\Theta$ & 0.9851 & 2.54 & \bfnum{0.7078} & \bfnum{0.1449} & \bfnum{1.804} & \bfnum{0.6966} & 6.908 & 2.757\\
+     & & $\{\rtsixty,\sigma\}$ & 1.1 & 2.522 & 0.702 & 0.1428 & 1.782 & 0.6856 & 7.045 & 2.812 \\
+     & & $\{\rtsixty \}$ &  \bfnum{2.904} & \bfnum{3.388} & 0.7072 & 0.1464 & 1.781 & 0.7072 & 6.914 & 2.783\\
+     \hline
+     \multirow{5}{*}{BiLSTM} 
+     & \multirow{2}{*}{\xmark} & $\lvert S_{f,t} \rvert^2,\forall f,t $
+     & 1.285 & 4.187 & 0.7768 & 0.1205 & 2.25 & 0.7924 & 7.882 & 3.032 \\
+    & & $h$ & 0.1231 & 4.081 & 0.7038 & 0.1501 & 1.797 & 0.6992 & 7.163 & 2.663 \\
+    \cline{2-11}
+    & \multirow{3}{*}{\cmark} & $\Theta$ & 0.8073 & 3.984 & 0.6973 & 0.154 & 1.805 & 0.7441 & 6.933 & 2.736 \\
+     & & $\{\rtsixty,\sigma\}$ & 0.7036 & 4.007 & 0.6956 & 0.1517 & 1.778 & 0.7188 & 6.846 & 2.739\\
+     & &  $\{\rtsixty\}$ & \bfnum{1.609} & \bfnum{3.667} & \bfnum{0.7081} & \bfnum{0.1499} & \bfnum{1.837} & \bfnum{0.748} & 6.865 & 2.795\\
+    \hline
+    BiLSTM & \cmark & SRMR \cite{fuMetricGANUUnsupervisedSpeech2022} & -1.4891304969787598 & 3.3998758792877197 & 0.6359751 & 0.18153876066207886 & 1.7828631401062012 & 0.7352843284606934 & \bfnum{10.875326156616211} & \bfnum{4.2486042976379395} \\
+    \hline
+    \multicolumn{3}{c|}{Reverberant} & -1.32 & 3.413 &0.6847 & 0.1614 & 1.753 & 0.7435 & 6.917 & 2.861 \\
+  \end{tabular}
+  }
+  \label{tab:results_v1}
+\end{table}
+\note{
+
+The results are shown in this table, for each dereverberation model, FullSubNet and BiLSTM,
+and for each supervision variant, we observe the performance over various metrics such as the SISDR,
+Extended-STOI, Wide-Band PESQ, and SRMR. 
+
+
+The first remark is that supervision by a metric, i.e. the SRMR for the BiLSTM model,
+performs very well in terms of SRMR, but fails at other metrics.
+So we confirmed the drawback of metrics-based supervision, which is that it only improves the
+performance of one metric and is detrimental to the performance on other metrics. Another result
+that we get is that all of our weekly supervised variants improve the SISDR and STOI, as well as
+WB-PESQ over the reverberant input. 
+
+Another remark is that FullSubNet, which is a bit more
+powerful model, benefits from having access to all reverberation parameters, whereas BiLSTM,
+which is simpler model, can have good results using only the RT60 (reverberation time) information
+
+So our conclusion is that it's possible to train a speech dereverberation
+model supervised only by reverberation speech and RT60. 
+
+
+}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+    Take-home message
+    \begin{itemize}
+        \item Speech dereverberation for various supervision scenarii
+        \item No need for dry signals to supervise a dereverberation model
+    \end{itemize}
+    Current work
+    \begin{itemize}
+    \item Less supervision: Pretrain a model to erform analysis of the RIR parameters whithout requiring annotation of the $\rtsixty$.
+        \item Extension to various signals for data-scarce scenarios (Real RIRs Singing voice, Music)
+        \item More powerful RIR model: Early echoes, frequency-dependant attenuation
+    \end{itemize}
+\end{frame}
+
+
+% \begin{frame}{References}
+%     \printbibliography
+% \end{frame}
+
+\end{document}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="520" viewBox="0 0 1440 520">
+<title>Asynchronous clustered federated learning</title>
+<desc>Three acoustic clients compare two candidate model losses locally. Clients A and C choose cluster one; client B chooses cluster two. Updates arrive at distinct times t1, t2 and t3. The late update from C was based on version zero of cluster one and is applied when that cluster is already at version one.</desc>
+<defs>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#6d94d6"/></marker>
+<marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#9b86bc"/></marker>
+</defs>
+<rect width="1440" height="520" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#334155">
+<text x="720" y="32" font-size="24" text-anchor="middle" fill="#7e8a99" font-weight="normal">Select locally · update the selected cluster as each message arrives</text>
+<rect x="35" y="66" width="510" height="398" rx="18" fill="#f7f9fc" fill-opacity="1" stroke="#e3e8ef" stroke-width="1.5"/>
+<text x="65" y="102" font-size="24" text-anchor="start" fill="#334155" font-weight="bold">Server: a bank of K models</text>
+<rect x="74" y="127" width="428" height="126" rx="13" fill="#6d94d6" fill-opacity="0.12" stroke="none" stroke-width="1"/>
+<text x="99" y="159" font-size="24" text-anchor="start" fill="#6d94d6" font-weight="bold">Cluster model θ₁</text>
+<rect x="112" y="177" width="63" height="34" rx="7" fill="white" fill-opacity="1" stroke="#6d94d6" stroke-width="1.4"/>
+<text x="143.5" y="201" font-size="20" text-anchor="middle" fill="#6d94d6" font-weight="bold">v0</text>
+<rect x="237" y="177" width="63" height="34" rx="7" fill="white" fill-opacity="1" stroke="#6d94d6" stroke-width="1.4"/>
+<text x="268.5" y="201" font-size="20" text-anchor="middle" fill="#6d94d6" font-weight="bold">v1</text>
+<text x="206" y="201" font-size="23" text-anchor="middle" fill="#7e8a99" font-weight="normal">→</text>
+<text x="268.5" y="238" font-size="15" text-anchor="middle" fill="#7e8a99" font-weight="normal">after t₁</text>
+<rect x="362" y="177" width="63" height="34" rx="7" fill="white" fill-opacity="1" stroke="#6d94d6" stroke-width="1.4"/>
+<text x="393.5" y="201" font-size="20" text-anchor="middle" fill="#6d94d6" font-weight="bold">v2</text>
+<text x="331" y="201" font-size="23" text-anchor="middle" fill="#7e8a99" font-weight="normal">→</text>
+<text x="393.5" y="238" font-size="15" text-anchor="middle" fill="#7e8a99" font-weight="normal">after t₃</text>
+<rect x="74" y="303" width="428" height="126" rx="13" fill="#9b86bc" fill-opacity="0.12" stroke="none" stroke-width="1"/>
+<text x="99" y="335" font-size="24" text-anchor="start" fill="#9b86bc" font-weight="bold">Cluster model θ₂</text>
+<rect x="112" y="353" width="63" height="34" rx="7" fill="white" fill-opacity="1" stroke="#9b86bc" stroke-width="1.4"/>
+<text x="143.5" y="377" font-size="20" text-anchor="middle" fill="#9b86bc" font-weight="bold">v0</text>
+<rect x="237" y="353" width="63" height="34" rx="7" fill="white" fill-opacity="1" stroke="#9b86bc" stroke-width="1.4"/>
+<text x="268.5" y="377" font-size="20" text-anchor="middle" fill="#9b86bc" font-weight="bold">v1</text>
+<text x="206" y="377" font-size="23" text-anchor="middle" fill="#7e8a99" font-weight="normal">→</text>
+<text x="268.5" y="414" font-size="15" text-anchor="middle" fill="#7e8a99" font-weight="normal">after t₂</text>
+<path d="M1080 118 C890 105 750 145 506 163" fill="none" stroke="#6d94d6" stroke-width="4" marker-end="url(#blue)"/>
+<path d="M1080 265 C885 250 740 326 506 352" fill="none" stroke="#9b86bc" stroke-width="4" marker-end="url(#purple)"/>
+<path d="M1080 413 C860 430 735 238 506 218" fill="none" stroke="#6d94d6" stroke-width="4" marker-end="url(#blue)"/>
+<text x="792" y="88" font-size="20" text-anchor="middle" fill="#6d94d6" font-weight="normal">t₁: cluster 1, base v0</text>
+<text x="819" y="245" font-size="20" text-anchor="middle" fill="#9b86bc" font-weight="normal">t₂: cluster 2, base v0</text>
+<text x="809" y="449" font-size="20" text-anchor="middle" fill="#6d94d6" font-weight="normal">t₃: cluster 1, base v0 — delayed</text>
+<rect x="1080" y="68" width="320" height="108" rx="13" fill="white" fill-opacity="1" stroke="#dce2ea" stroke-width="1.7"/>
+<rect x="1100" y="80" width="12" height="21" rx="6" fill="#7e8a99"/>
+<path d="M1095 91 V94 a11 11 0 0 0 22 0 V91 M1106 105 V110" fill="none" stroke="#7e8a99" stroke-width="2.2"/>
+<text x="1130" y="99" font-size="21" text-anchor="start" fill="#334155" font-weight="bold">Acoustic client A</text>
+<rect x="1095" y="111" width="137" height="35" rx="7" fill="#6d94d6" fill-opacity="0.17" stroke="#6d94d6" stroke-width="2.2"/>
+<text x="1163.5" y="135" font-size="17" text-anchor="middle" fill="#6d94d6" font-weight="bold">F(θ1) = 0.20</text>
+<rect x="1248" y="111" width="137" height="35" rx="7" fill="#9b86bc" fill-opacity="0.07" stroke="#e4e8ef" stroke-width="0.8"/>
+<text x="1316.5" y="135" font-size="17" text-anchor="middle" fill="#9b86bc" font-weight="normal">F(θ2) = 0.70</text>
+<text x="1240" y="166" font-size="15" text-anchor="middle" fill="#7e8a99" font-weight="normal">select cluster 1</text>
+<rect x="1080" y="219" width="320" height="108" rx="13" fill="white" fill-opacity="1" stroke="#dce2ea" stroke-width="1.7"/>
+<rect x="1100" y="231" width="12" height="21" rx="6" fill="#7e8a99"/>
+<path d="M1095 242 V245 a11 11 0 0 0 22 0 V242 M1106 256 V261" fill="none" stroke="#7e8a99" stroke-width="2.2"/>
+<text x="1130" y="250" font-size="21" text-anchor="start" fill="#334155" font-weight="bold">Acoustic client B</text>
+<rect x="1095" y="262" width="137" height="35" rx="7" fill="#6d94d6" fill-opacity="0.07" stroke="#e4e8ef" stroke-width="0.8"/>
+<text x="1163.5" y="286" font-size="17" text-anchor="middle" fill="#6d94d6" font-weight="normal">F(θ1) = 0.80</text>
+<rect x="1248" y="262" width="137" height="35" rx="7" fill="#9b86bc" fill-opacity="0.17" stroke="#9b86bc" stroke-width="2.2"/>
+<text x="1316.5" y="286" font-size="17" text-anchor="middle" fill="#9b86bc" font-weight="bold">F(θ2) = 0.30</text>
+<text x="1240" y="317" font-size="15" text-anchor="middle" fill="#7e8a99" font-weight="normal">select cluster 2</text>
+<rect x="1080" y="370" width="320" height="108" rx="13" fill="white" fill-opacity="1" stroke="#dce2ea" stroke-width="1.7"/>
+<rect x="1100" y="382" width="12" height="21" rx="6" fill="#7e8a99"/>
+<path d="M1095 393 V396 a11 11 0 0 0 22 0 V393 M1106 407 V412" fill="none" stroke="#7e8a99" stroke-width="2.2"/>
+<text x="1130" y="401" font-size="21" text-anchor="start" fill="#334155" font-weight="bold">Acoustic client C</text>
+<rect x="1095" y="413" width="137" height="35" rx="7" fill="#6d94d6" fill-opacity="0.17" stroke="#6d94d6" stroke-width="2.2"/>
+<text x="1163.5" y="437" font-size="17" text-anchor="middle" fill="#6d94d6" font-weight="bold">F(θ1) = 0.42</text>
+<rect x="1248" y="413" width="137" height="35" rx="7" fill="#9b86bc" fill-opacity="0.07" stroke="#e4e8ef" stroke-width="0.8"/>
+<text x="1316.5" y="437" font-size="17" text-anchor="middle" fill="#9b86bc" font-weight="normal">F(θ2) = 0.44</text>
+<text x="1240" y="468" font-size="15" text-anchor="middle" fill="#7e8a99" font-weight="normal">close losses: uncertain assignment</text>
+<text x="45" y="503" font-size="20" text-anchor="start" fill="#7e8a99" font-weight="normal">Illustrative losses · t₁ &lt; t₂ &lt; t₃ · versions counted separately for each model</text>
+</g></svg>

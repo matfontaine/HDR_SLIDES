@@ -1,0 +1,381 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\maintain_unincluded_children no
+\language american
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize default
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+The general model for 
+\begin_inset Formula $N$
+\end_inset
+
+ sources,
+ 
+\begin_inset Formula $M$
+\end_inset
+
+ microphones (one source can be the noise for instance) is in the time domain:
+\begin_inset Formula 
+\[
+x_{m}\left(\mathsf{t}\right)=\sum_{n=1}^{N}h_{mn}\star s_{n}\left(\mathsf{t}\right)
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $h_{mn}$
+\end_inset
+
+ is the RIR from microphone 
+\begin_inset Formula $m$
+\end_inset
+
+ to source 
+\begin_inset Formula $n$
+\end_inset
+
+ and 
+\begin_inset Formula $s_{n}$
+\end_inset
+
+ is the punctual source.
+ 
+\begin_inset Newline newline
+\end_inset
+
+In the STFT domain,
+ with 
+\begin_inset Formula $TF$
+\end_inset
+
+ the number of time frames and frequency bins,
+ considering the source images 
+\begin_inset Formula $\boldsymbol{x}_{ft}$
+\end_inset
+
+ we generally write the model as the sum of images source:
+\begin_inset Formula 
+\[
+\boldsymbol{x}_{ft}=\sum\boldsymbol{x}_{nft}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Note that it also exist a TF version of the convolution that we will describe later on.
+ 
+\begin_inset Newline newline
+\end_inset
+
+The three first
+\series bold
+ 
+\series default
+work focus more on the model or the prior we can put on them:
+\series bold
+
+\begin_inset Newline newline
+\end_inset
+
+Work of Louis Bahrman
+\series default
+:
+ we consider 
+\begin_inset Formula $n=m=1$
+\end_inset
+
+ plus an additive noise:
+\begin_inset Formula 
+\[
+x\left(t\right)=\left(h\star s\right)\left(t\right)+n\left(t\right)
+\]
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+\series bold
+Work of Haocheng Liu:
+
+\series default
+ we have a more general model 
+\begin_inset Formula 
+\[
+\boldsymbol{x}_{ft}=\sum_{n=1}^{N}\boldsymbol{x}_{nft}
+\]
+
+\end_inset
+
+where we can for instance assume that
+\begin_inset Formula 
+\[
+\boldsymbol{x}_{nft}\sim\mathcal{N}_{\mathbb{C}}^{M}\left(\boldsymbol{0};v_{nft}\tilde{\boldsymbol{G}}_{nft}\right)
+\]
+
+\end_inset
+
+with
+\begin_inset Formula 
+\[
+\tilde{\boldsymbol{G}}_{nft}\sim\mathcal{IW}_{\mathbb{C}}\left(\tilde{\boldsymbol{G}}_{nft}\mid\nu_{n},\boldsymbol{G}_{nft}\right)
+\]
+
+\end_inset
+
+it is widely used as a conjugate prior for covariance matrices in the multivariate complex gaussian models for source separation and localization.
+ It is moreover assume that 
+\begin_inset Formula $\tilde{\boldsymbol{G}}_{ft}=\sum_{n=1}^{N}\tilde{\boldsymbol{G}}_{nft}$
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+\series bold
+Work for Sicheng Mao:
+
+\series default
+ we have that:
+\begin_inset Formula 
+\[
+\boldsymbol{x}_{ft}=\sum_{n=1}^{N}u_{nt}\boldsymbol{x}_{nft}
+\]
+
+\end_inset
+
+with also :
+\begin_inset Formula 
+\[
+\boldsymbol{x}_{nft}\sim\mathcal{N}_{\mathbb{C}}^{M}\left(\boldsymbol{0};v_{nft}\tilde{\boldsymbol{G}}_{nft}\right)
+\]
+
+\end_inset
+
+and 
+\begin_inset Formula 
+\[
+\tilde{\boldsymbol{G}}_{nft}=\boldsymbol{Q}_{f}^{-1}Diag\left(\boldsymbol{d}_{n}\right)\boldsymbol{Q}_{f}^{-H}
+\]
+
+\end_inset
+
+
+\begin_inset Formula $u_{nt}$
+\end_inset
+
+ is either a Bernoulli or goes into a beta prior assumption (detailed later).
+\begin_inset Newline newline
+\end_inset
+
+Note that the work of Louis Lalay on Synthesis the RIR (in the manuscript) also falls into such a scope.
+ Anton works also as a prior information is injected into the DNN somehow and designing the latent vector.
+ 
+\begin_inset Newline newline
+\end_inset
+
+
+\series bold
+Work of Thomas :
+ 
+\series default
+Here,
+ we do not touch the beginning of the model but more the architecture.
+ But we assume that 
+\begin_inset Formula $m=1$
+\end_inset
+
+ and:
+\begin_inset Formula 
+\[
+x\left(\mathsf{t}\right)=\sum_{n\in\sigma}x_{n}\left(\mathsf{t}\right)+i\left(\mathsf{t}\right)+n\left(\mathsf{t}\right)
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $x_{n}$
+\end_inset
+
+ are the target speakers,
+ 
+\begin_inset Formula $i$
+\end_inset
+
+ the interefering voice and 
+\begin_inset Formula $n$
+\end_inset
+
+ the background noise.
+ Here the work focus more on the DNN architecture to get 
+\begin_inset Formula $\sum x_{s}\left(\mathsf{t}\right)=f_{\theta}\left(x\left(\mathsf{t}\right);\left\{ u_{s}\right\} _{s\in\sigma}\right)$
+\end_inset
+
+ where 
+\begin_inset Formula $f$
+\end_inset
+
+ is a DNN and 
+\begin_inset Formula $u_{s}$
+\end_inset
+
+are embeddings.
+\begin_inset Newline newline
+\end_inset
+
+Note also that the work of Elio on streaming speaker diarization is more based on,
+ given the single-channel input 
+\begin_inset Formula 
+\[
+x\left(\mathsf{t}\right)=\sum x_{n}\left(\mathsf{t}\right)+n\left(\mathsf{t}\right)
+\]
+
+\end_inset
+
+and more particulary 
+\begin_inset Formula $x_{\mathsf{t}}^{\Delta}\triangleq\left[x_{\mathsf{t}-\Delta},\dots,x_{\mathsf{t}}\right]$
+\end_inset
+
+we are looking for the speaker activity 
+\begin_inset Formula $e_{1}\left(\mathsf{t}\right),\dots,e_{N}\left(\mathsf{t}\right)=f_{\theta}\left(x_{\mathsf{t}}^{\Delta}\right)$
+\end_inset
+
+ only using past data.
+ The work was then to 
+\begin_inset Quotes eld
+\end_inset
+
+customize
+\begin_inset Quotes erd
+\end_inset
+
+ the function 
+\begin_inset Formula $f_{\theta}$
+\end_inset
+
+to improves the results and need a vector 
+\begin_inset Formula $x_{t}^{\Delta}$
+\end_inset
+
+(question to chatGPT:
+ that we call the buffer?) shorter.
+\begin_inset Newline newline
+\end_inset
+
+ 
+\series bold
+Work of Victor :
+ 
+\series default
+For victor,
+ it also falls in the category of model design but also changing the output as we consider several 
+\begin_inset Formula $y$
+\end_inset
+
+.
+ Given a problem 
+\begin_inset Formula $y=f_{\theta}\left(x\right)$
+\end_inset
+
+ we here considers rather 
+\begin_inset Formula $y_{k}=f_{\theta_{k}}\left(x\right)$
+\end_inset
+
+ and how to give a sense to those 
+\begin_inset Formula $y_{k}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_body
+\end_document

@@ -1,0 +1,931 @@
+@string{icassp = "Proc. ICASSP"}
+@string{interspeech = "Proc. Interspeech"}
+@string{iwaenc = "Proc. IWAENC"}
+@string{waspaa = "Proc. WASPAA"}
+@string{asru = "Proc. ASRU"}
+@string{lrec = "Proc. LREC"}
+@string{ismir = "Proc. ISMIR"}
+@string{sasb = "Proc. ICASSP SASB"}
+@string{dcase = "Proc. DCASE"}
+@string{eusipco = "Proc. EUSIPCO"}
+@string{ieee-taslp = "IEEE Trans. Audio, Speech, Lang. Process."}
+@string{ieee-tassp = "IEEE Trans. Acoust., Speech, Signal Process."}
+@string{ieee-acm-taslp = "IEEE/ACM Trans. Audio, Speech, Lang. Process."}
+@string{ieee-spl = "IEEE Signal Process. Lett."}
+@string{ieee-tsp = "IEEE Trans. Signal Process."}
+@string{ieee-jstsp = "IEEE J. Sel. Top. Signal Process."}
+@string{ieee-spl = "IEEE Signal Process. Lett."}
+@string{ieee-tsp = "IEEE Trans. Signal Process."}
+@string{ieee-spm = "IEEE Signal Process. Mag."}@string{icml = "Proc. ICML"}
+@string{iclr = "Proc. ICLR"}
+@string{aaai = "Proc. AAAI"}
+@string{eccv = "Proc. ECCV"}
+@string{iccv = "Proc. ICCV"}
+@string{nips = "Proc. NeurIPS"}
+@string{csl = "Comput. Speech Lang."}
+@string{slt = "Proc. SLT"}
+@string{chi = "Proc. ACM CHI"}
+@string{acm-multimedia = "Proc. ACM Multimed."}
+@string{ijcai = "Proc. IJCAI"}
+@string{jmlr = "JMLR"}
+@string{ieee-tit = "IEEE Trans. Inf. Theory"}
+@string{ieee-tkde = "IEEE Trans. Knowl. Data Eng."}
+@string{wmt = "Proc. WMT"}
+@string{snlw = "Proc. SNLW"}
+@string{specom = "Proc. SPECOM"}
+@string{cvpr = "Proc. CVPR"}
+@string{eurasip-jasp = "EURASIP J. Adv. Signal Process."}
+@string{jasa="J. Acoust. Soc. Am."}
+
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+    CTLuse_forced_etal       = "yes",
+    CTLmax_names_forced_etal = "7",
+    CTLnames_show_etal       = "7",
+    CTLuse_url = "no",
+}
+
+@manual{wsj0,
+  author = {Garofolo, J. S. and others},
+  title = {{CSR-I} ({WSJ0}) Complete {LDC93S6A}},
+  note={Web Download},
+  address = {Philadelphia},
+  organization = {Linguistic Data Consortium},
+  year = {1993}
+}
+
+@article{houtgast1985review,
+  title={A review of the {MTF} concept in room acoustics and its use for estimating speech intelligibility in auditoria},
+  author={Houtgast, Tammo and Steeneken, Herman JM},
+  journal=jasa,
+  volume={77},
+  number={3},
+  pages={1069--1077},
+  year={1985},
+  publisher={Acoustical Society of America}
+}
+
+@article{yoshioka_making_2012,
+	title = {Making {Machines} {Understand} {Us} in {Reverberant} {Rooms}: {Robustness} {Against} {Reverberation} for {Automatic} {Speech} {Recognition}},
+	volume = {29},
+	issn = {1558-0792},
+	shorttitle = {Making {Machines} {Understand} {Us} in {Reverberant} {Rooms}},
+	url = {https://ieeexplore.ieee.org/abstract/document/6296524},
+	doi = {10.1109/MSP.2012.2205029},
+	abstract = {Speech recognition technology has left the research laboratory and is increasingly coming into practical use, enabling a wide spectrum of innovative and exciting voice-driven applications that are radically changing our way of accessing digital services and information. Most of today's applications still require a microphone located near the talker. However, almost all of these applications would benefit from distant-talking speech capturing, where talkers are able to speak at some distance from the microphones without the encumbrance of handheld or body-worn equipment [1]. For example, applications such as meeting speech recognition, automatic annotation of consumer-generated videos, speech-to-speech translation in teleconferencing, and hands-free interfaces for controlling consumer-products, like interactive TV, will greatly benefit from distant-talking operation. Furthermore, for a number of unexplored but important applications, distant microphones are a prerequisite. This means that distant talking speech recognition technology is essential for extending the availability of speech recognizers as well as enhancing the convenience of existing speech recognition applications.},
+	number = {6},
+	urldate = {2023-09-26},
+	journal = ieee-spm,
+	author = {Yoshioka, Takuya and Sehr, Armin and Delcroix, Marc and Kinoshita, Keisuke and Maas, Roland and Nakatani, Tomohiro and Kellermann, Walter},
+	month = nov,
+	year = {2012},
+	pages = {114--126},
+}
+
+
+@article{neely_invertibility_1979,
+	title = {Invertibility of a room impulse response},
+	volume = {66},
+	issn = {0001-4966},
+	url = {https://asa.scitation.org/doi/abs/10.1121/1.383069},
+	doi = {10.1121/1.383069},
+	number = {1},
+	urldate = {2022-11-07},
+	journal = jasa,
+	author = {Neely, Stephen T. and Allen, J. B.},
+	month = jul,
+	year = {1979},
+	pages = {165--169},
+}
+
+
+@article{mourjopoulos_variation_1985,
+	title = {On the variation and invertibility of room impulse response functions},
+	volume = {102},
+	issn = {0022-460X},
+	url = {https://www.sciencedirect.com/science/article/pii/S0022460X85800547},
+	doi = {10.1016/S0022-460X(85)80054-7},
+	abstract = {This paper presents results concerning variations in impulse response functions measured in different rooms. The variation of these functions for changing source and receiver positions and orientation was examined by assessing the change in energies of the direct and reflected signal components. The various source/receiver positions and orientation examined during these tests correspond to typical positions occupied by human speakers in rooms. It was found that the response functions changed drastically with the variation of these recording parameters. The feasibility of inverting (deconvolving) such functions by using digital signal processing techniques was also examined. It was found that when the exact response function was employed, then such an operation was feasible, leading to enhancement and reduction in the reverberant energy present in signals (e.g., speech) recorded under similar conditions. However, when a response recorded at a different position in the same enclosure was employed, then, in general, the inverse filtering operation increased the distortions present in the signals. This indicates that signal dereverberation by impulse response deconvolution has a limited scope in most practical situations.},
+	language = {en},
+	number = {2},
+	urldate = {2022-11-07},
+	journal = {Journal of Sound and Vibration},
+	author = {Mourjopoulos, J.},
+	month = sep,
+	year = {1985},
+	pages = {217--228},
+}
+
+@inproceedings{cahill_novel_2008,
+	title = {A novel approach to mixed phase room impulse response inversion for speech dereverberation},
+	doi = {10.1109/ICASSP.2008.4518679},
+	abstract = {Outlined in this paper is a novel approach to speech dereverberation when an estimate of the source-receiver transfer function is known. It is a two-stage algorithm based on the minimum phase/allpass decomposition of a mixed phase room impulse response (RIR). The reverberant speech is first filtered with the inverse minimum phase component of the RIR. Then a non-negative matrix factorization (NMF) based denoising approach is used to remove artifacts associated with the allpass component of the RIR from the inverse filtered speech. This approach was tested on speech convolved with synthetically generated room impulse responses. The results of these tests were analyzed using objective measures and listening tests both of which indicate that this approach leads to significant enhancement of the reverberant speech.},
+	booktitle = icassp,
+	author = {Cahill, Niall and Lawlor, Robert},
+	month = mar,
+	year = {2008},
+	keywords = {Dereverbation, Inverse filtering, Non-Negative Matrix Factorization, Room impulse response, Speech},
+	pages = {4593--4596},
+}
+
+
+@inproceedings{xu_personalized_2023,
+	title = {Personalized {Dereverberation} of {Speech}},
+	url = {https://www.isca-archive.org/interspeech_2023/xu23h_interspeech.html},
+	doi = {10.21437/Interspeech.2023-2055},
+	language = {en},
+	urldate = {2024-02-25},
+	booktitle = interspeech,
+	author = {Xu, Ruilin and Krishnan, Gurunandan and Zheng, Changxi and Nayar, Shree K.},
+	month = aug,
+	year = {2023},
+	pages = {3859--3863},
+}
+
+@article{lemercier_diffusion_2023,
+	title = {Diffusion {Posterior} {Sampling} for {Informed} {Single}-{Channel} {Dereverberation}},
+	url = {http://arxiv.org/abs/2306.12286},
+	doi = {10.48550/arXiv.2306.12286},
+	abstract = {We present in this paper an informed single-channel dereverberation method based on conditional generation with diffusion models. With knowledge of the room impulse response, the anechoic utterance is generated via reverse diffusion using a measurement consistency criterion coupled with a neural network that represents the clean speech prior. The proposed approach is largely more robust to measurement noise compared to a state-of-the-art informed single-channel dereverberation method, especially for non-stationary noise. Furthermore, we compare to other blind dereverberation methods using diffusion models and show superiority of the proposed approach for large reverberation times. We motivate the presented algorithm by introducing an extension for blind dereverberation allowing joint estimation of the room impulse response and anechoic speech. Audio samples and code can be found online (https://uhh.de/inf-sp-derev-dps).},
+	urldate = {2023-06-26},
+	publisher = {arXiv},
+	author = {Lemercier, Jean-Marie and Welker, Simon and Gerkmann, Timo},
+	month = jun,
+	year = {2023},
+	journal = {arXiv preprint arXiv:2306.12286},
+	keywords = {Computer Science - Machine Learning, Computer Science - Sound, Electrical Engineering and Systems Science - Audio and Speech Processing},
+}
+
+
+@book{vincent_audio_2018,
+	address = {Hoboken, NJ},
+	title = {Audio source separation and speech enhancement},
+	isbn = {978-1-119-27991-4},
+	abstract = {Learn the technology behind hearing aids, Siri, and Echo Audio source separation and speech enhancement aim to extract one or more source signals of interest from an audio recording involving several sound sources. These technologies are among the most studied in audio signal processing today and bear a critical role in the success of hearing aids, hands-free phones, voice command and other noise-robust audio analysis systems, and music post-production software. Research on this topic has followed three convergent paths, starting with sensor array processing, computational auditory scene analysis, and machine learning based approaches such as independent component analysis, respectively. This book is the first one to provide a comprehensive overview by presenting the common foundations and the differences between these techniques in a unified setting. Key features: -Consolidated perspective on audio source separation and speech enhancement.-Both historical perspective and latest advances in the field, e.g. deep neural networks.-Diverse disciplines: array processing, machine learning, and statistical signal processing.-Covers the most important techniques for both single-channel and multichannel processing. This book provides both introductory and advanced material suitable for people with basic knowledge of signal processing and machine learning. Thanks to its comprehensiveness, it will help students select a promising research track, researchers leverage the acquired cross-domain knowledge to design improved techniques, and engineers and developers choose the right technology for their target application scenario. It will also be useful for practitioners from other fields (e.g., acoustics, multimedia, phonetics, and musicology) willing to exploit audio source separation or speech enhancement as pre-processing tools for their own needs},
+	language = {eng},
+	publisher = {John Wiley \& Sons},
+	editor = {Vincent, Emmanuel and Virtanen, Tuomas and Gannot, Sharon},
+	year = {2018},
+	}
+
+
+
+@article{nakatani_speech_2010,
+	title = {Speech {Dereverberation} {Based} on {Variance}-{Normalized} {Delayed} {Linear} {Prediction}},
+	volume = {18},
+	issn = {1558-7924},
+	doi = {10.1109/TASL.2010.2052251},
+	abstract = {This paper proposes a statistical model-based speech dereverberation approach that can cancel the late reverberation of a reverberant speech signal captured by distant microphones without prior knowledge of the room impulse responses. With this approach, the generative model of the captured signal is composed of a source process, which is assumed to be a Gaussian process with a time-varying variance, and an observation process modeled by a delayed linear prediction (DLP). The optimization objective for the dereverberation problem is derived to be the sum of the squared prediction errors normalized by the source variances; hence, this approach is referred to as variance-normalized delayed linear prediction (NDLP). Inheriting the characteristic of DLP, NDLP can robustly estimate an inverse system for late reverberation in the presence of noise without greatly distorting a direct speech signal. In addition, owing to the use of variance normalization, NDLP allows us to improve the dereverberation result especially with relatively short (of the order of a few seconds) observations. Furthermore, NDLP can be implemented in a computationally efficient manner in the time-frequency domain. Experimental results demonstrate the effectiveness and efficiency of the proposed approach in comparison with two existing approaches.},
+	number = {7},
+	journal = ieee-taslp,
+	author = {Nakatani, Tomohiro and Yoshioka, Takuya and Kinoshita, Keisuke and Miyoshi, Masato and Juang, Biing-Hwang},
+	month = sep,
+	year = {2010},
+		keywords = {Correlation, Dereverberation, Microphones, Optimization, Predictive models, Reverberation, Speech, Speech processing, inverse filtering, multichannel linear prediction, speech enhancement, statistical model-based signal processing},
+	pages = {1717--1731},
+}
+
+
+@inproceedings{kinoshita_neural_2017,
+	title = {Neural {Network}-{Based} {Spectrum} {Estimation} for {Online} {WPE} {Dereverberation}},
+	url = {https://www.isca-speech.org/archive/interspeech_2017/kinoshita17_interspeech.html},
+	doi = {10.21437/Interspeech.2017-733},
+	abstract = {In this paper, we propose a novel speech dereverberation framework that utilizes deep neural network (DNN)-based spectrum estimation to construct linear inverse ﬁlters. The proposed dereverberation framework is based on the state-of-the-art inverse ﬁlter estimation algorithm called weighted prediction error (WPE) algorithm, which is known to eﬀectively reduce reverberation and greatly boost the ASR performance in various conditions. In WPE, the accuracy of the inverse ﬁlter estimation, and thus the deverberation performance, is largely dependent on the estimation of the power spectral density (PSD) of the target signal. Therefore, the conventional WPE iteratively performs the inverse ﬁlter estimation, actual dereverberation and the PSD estimation to gradually improve the PSD estimate. However, while such iterative procedure works well when suﬃciently long acoustically-stationary observed signals are available, WPE’s performance degrades when the duration of observed/accessible data is short, which typically is the case for real-time applications using online block-batch processing with small batches. To solve this problem, we incorporate the DNN-based spectrum estimator into the framework of WPE, because a DNN can estimate the PSD robustly even from very short observed data. We experimentally show that the proposed framework outperforms the conventional WPE, and improves the ASR performance in real noisy reverberant environments in both single-channel and multichannel cases.},
+	language = {en},
+	urldate = {2022-11-17},
+	booktitle = interspeech,
+	author = {Kinoshita, Keisuke and Delcroix, Marc and Kwon, Haeyong and Mori, Takuma and Nakatani, Tomohiro},
+	month = aug,
+	year = {2017},
+	pages = {384--388},
+}
+
+@inproceedings{saito_unsupervised_2023,
+	title = {Unsupervised {Vocal} {Dereverberation} with {Diffusion}-{Based} {Generative} {Models}},
+	url = {https://ieeexplore.ieee.org/abstract/document/10095761},
+	doi = {10.1109/ICASSP49357.2023.10095761},
+	urldate = {2024-01-25},
+	booktitle = icassp,
+	author = {Saito, Koichi and Murata, Naoki and Uesaka, Toshimitsu and Lai, Chieh-Hsin and Takida, Yuhta and Fukui, Takao and Mitsufuji, Yuki},
+	month = jun,
+	year = {2023},
+		keywords = {Adaptation models, Benchmark testing, Data models, Estimation, Predictive models, Reverberation, Training, diffusion-based generative models, vocal dereverberation, weighted prediction error},
+	pages = {1--5},
+}
+
+
+@article{wang_convolutive_2021,
+	title = {Convolutive {Prediction} for {Monaural} {Speech} {Dereverberation} and {Noisy}-{Reverberant} {Speaker} {Separation}},
+	volume = {29},
+	issn = {2329-9304},
+	doi = {10.1109/TASLP.2021.3129363},
+	journal = ieee-acm-taslp,
+	author = {Wang, Zhong-Qiu and Wichern, Gordon and Roux, Jonathan Le},
+	year = {2021},
+	keywords = {Deep learning, Linear regression, Noise measurement, Prediction algorithms, RIR estimation, Reverberation, Speech dereverberation, Speech enhancement, blind deconvolution, deep learning, speech separation},
+	pages = {3476--3490},
+}
+
+@misc{wang_usdnet_2024,
+	title = {{USDnet}: {Unsupervised} {Speech} {Dereverberation} via {Neural} {Forward} {Filtering}},
+	shorttitle = {{USDnet}},
+	url = {http://arxiv.org/abs/2402.00820},
+	doi = {10.48550/arXiv.2402.00820},
+	abstract = {In reverberant conditions with a single speaker, each far-field microphone records a reverberant version of the same speaker signal at a different location. In over-determined conditions, where there are more microphones than speakers, each recorded mixture signal can be leveraged as a constraint to narrow down the solutions to target anechoic speech and thereby reduce reverberation. Equipped with this insight, we propose USDnet, a novel deep neural network (DNN) approach for unsupervised speech dereverberation (USD). At each training step, we first feed an input mixture to USDnet to produce an estimate for target speech, and then linearly filter the DNN estimate to approximate the multi-microphone mixture so that the constraint can be satisfied at each microphone, thereby regularizing the DNN estimate to approximate target anechoic speech. The linear filter can be estimated based on the mixture and DNN estimate via neural forward filtering algorithms such as forward convolutive prediction. We show that this novel methodology can promote unsupervised dereverberation of single-source reverberant speech.},
+	urldate = {2024-03-07},
+	publisher = {arXiv},
+	author = {Wang, Zhong-Qiu},
+	month = feb,
+	year = {2024},
+	note = {arXiv preprint arXiv:2402.00820},
+	keywords = {Electrical Engineering and Systems Science - Audio and Speech Processing, Electrical Engineering and Systems Science - Signal Processing},
+}
+
+@inproceedings{aralikatti_reverberation_2023,
+	title = {Reverberation as {Supervision} {For} {Speech} {Separation}},
+	url = {https://ieeexplore.ieee.org/abstract/document/10095022},
+	doi = {10.1109/ICASSP49357.2023.10095022},
+	abstract = {This paper proposes reverberation as supervision (RAS), a novel unsupervised loss function for single-channel reverberant speech separation. Prior methods for unsupervised separation required the synthesis of mixtures of mixtures or assumed the existence of a teacher model, making them difficult to consider as potential methods explaining the emergence of separation abilities in an animal’s auditory system. We assume the availability of two-channel mixtures at training time, and train a neural network to separate the sources given one of the channels as input such that the other channel may be predicted from the separated sources. As the relationship between the room impulse responses (RIRs) of each channel depends on the locations of the sources, which are unknown to the network, the network cannot rely on learning that relationship. Instead, our proposed loss function fits each of the separated sources to the mixture in the target channel via Wiener filtering, and compares the resulting mixture to the ground-truth one. We show that minimizing the scale-invariant signal-to-distortion ratio (SI-SDR) of the predicted right-channel mixture with respect to the ground truth implicitly guides the network towards separating the left-channel sources. On a semi-supervised reverberant speech separation task based on the WHAMR! dataset, using training data where just 5\% (resp., 10\%) of the mixtures are labeled with associated isolated sources, we achieve 70\% (resp., 78\%) of the SI-SDR improvement obtained when training with supervision on the full training set, while a model trained only on the labeled data obtains 43\% (resp., 45\%).},
+	urldate = {2023-12-08},
+	booktitle = icassp,
+	author = {Aralikatti, Rohith and Boeddeker, Christoph and Wichern, Gordon and Subramanian, Aswin and Le Roux, Jonathan},
+	month = jun,
+	year = {2023},
+	keywords = {Filtering, Neural networks, Reverberation, Signal processing, Speech separation, Training, Training data, Wiener filters, room impulse response, semi-supervised learning, wiener filtering},
+	pages = {1--5},
+}
+
+@misc{wang_unssor_2023,
+	title = {{UNSSOR}: {Unsupervised} {Neural} {Speech} {Separation} by {Leveraging} {Over}-determined {Training} {Mixtures}},
+	shorttitle = {{UNSSOR}},
+	url = {http://arxiv.org/abs/2305.20054},
+	abstract = {In reverberant conditions with multiple concurrent speakers, each microphone acquires a mixture signal of multiple speakers at a different location. In overdetermined conditions where the microphones out-number speakers, we can narrow down the solutions to speaker images and realize unsupervised speech separation by leveraging each mixture signal as a constraint (i.e., the estimated speaker images at a microphone should add up to the mixture). Equipped with this insight, we propose UNSSOR, an algorithm for unsupervised neural speech separation by leveraging over-determined training mixtures. At each training step, we feed an input mixture to a deep neural network (DNN) to produce an intermediate estimate for each speaker, linearly filter the estimates, and optimize a loss so that, at each microphone, the filtered estimates of all the speakers can add up to the mixture to satisfy the above constraint. We show that this loss can promote unsupervised separation of speakers. The linear filters are computed in each sub-band based on the mixture and DNN estimates through the forward convolutive prediction (FCP) algorithm. To address the frequency permutation problem incurred by using sub-band FCP, a loss term based on minimizing intra-source magnitude scattering is proposed. Although UNSSOR requires over-determined training mixtures, we can train DNNs to achieve under-determined separation (e.g., unsupervised monaural speech separation). Evaluation results on two-speaker separation in reverberant conditions show the effectiveness and potential of UNSSOR.},
+	language = {en},
+	urldate = {2023-12-08},
+	publisher = {arXiv},
+	author = {Wang, Zhong-Qiu and Watanabe, Shinji},
+	month = oct,
+	year = {2023},
+	note = {arXiv preprint arXiv:2305.20054},
+	keywords = {Computer Science - Machine Learning, Computer Science - Sound, Electrical Engineering and Systems Science - Audio and Speech Processing},
+}
+
+
+@inproceedings{baby_supervised_2016,
+	title = {Supervised speech dereverberation in noisy environments using exemplar-based sparse representations},
+	url = {https://ieeexplore.ieee.org/abstract/document/7471656},
+	doi = {10.1109/ICASSP.2016.7471656},
+	urldate = {2024-03-08},
+	booktitle = icassp,
+	author = {Baby, Deepak and Van hamme, Hugo},
+	month = mar,
+	year = {2016},
+	keywords = {Deconvolution, Dictionaries, Noise measurement, Noise reduction, Reverberation, Speech, Speech enhancement, non-negative matrix de-convolution, non-negative matrix factorisation, speech dereverberation},
+	pages = {156--160},
+}
+
+@misc{wang_rvae-em_2023,
+	title = {{RVAE}-{EM}: {Generative} speech dereverberation based on recurrent variational auto-encoder and convolutive transfer function},
+	shorttitle = {{RVAE}-{EM}},
+	url = {http://arxiv.org/abs/2309.08157},
+	doi = {10.48550/arXiv.2309.08157},
+	abstract = {In indoor scenes, reverberation is a crucial factor in degrading the perceived quality and intelligibility of speech. In this work, we propose a generative dereverberation method. Our approach is based on a probabilistic model utilizing a recurrent variational auto-encoder (RVAE) network and the convolutive transfer function (CTF) approximation. Different from most previous approaches, the output of our RVAE serves as the prior of the clean speech. And our target is the maximum a posteriori (MAP) estimation of clean speech, which is achieved iteratively through the expectation maximization (EM) algorithm. The proposed method integrates the capabilities of network-based speech prior modelling and CTF-based observation modelling. Experiments on single-channel speech dereverberation show that the proposed generative method noticeably outperforms the advanced discriminative networks.},
+	urldate = {2023-09-26},
+	publisher = {arXiv},
+	author = {Wang, Pengyu and Li, Xiaofei},
+	month = sep,
+	year = {2023},
+	note = {arXiv preprint arXiv:2309.08157},
+	keywords = {Computer Science - Sound, Electrical Engineering and Systems Science - Audio and Speech Processing},
+}
+
+
+@inproceedings{ernst_speech_2018,
+	title = {Speech {Dereverberation} {Using} {Fully} {Convolutional} {Networks}},
+	doi = {10.23919/EUSIPCO.2018.8553141},
+	abstract = {Speech derverberation using a single microphone is addressed in this paper. Motivated by the recent success of the fully convolutional networks (FCN) in many image processing applications, we investigate their applicability to enhance the speech signal represented by short-time Fourier transform (STFT) images. We present two variations: a “U-Net” which is an encoder-decoder network with skip connections and a generative adversarial network (GAN) with U-Net as generator, which yields a more intuitive cost function for training. To evaluate our method we used the data from the REVERB challenge, and compared our results to other methods under the same conditions. We have found that our method outperforms the competing methods in most cases.},
+	booktitle = eusipco,
+	author = {Ernst, Ori and Chazan, Shlomo E. and Gannot, Sharon and Goldberger, Jacob},
+	month = sep,
+	year = {2018},
+	keywords = {Computer architecture, FCN, Fully Convolutional Network, GAN, Gallium nitride, Generative adversarial networks, Reverberation, Spectrogram, Speech enhancement, Task analysis, U-Net},
+	pages = {390--394},
+}
+
+@inproceedings{hao_fullsubnet_2021,
+	title = {Fullsubnet: {A} {Full}-{Band} and {Sub}-{Band} {Fusion} {Model} for {Real}-{Time} {Single}-{Channel} {Speech} {Enhancement}},
+	shorttitle = {Fullsubnet},
+	doi = {10.1109/ICASSP39728.2021.9414177},
+	abstract = {This paper proposes a full-band and sub-band fusion model, named as FullSubNet, for single-channel real-time speech enhancement. Full-band and sub-band refer to the models that input full-band and sub-band noisy spectral feature, output full-band and sub-band speech target, respectively. The sub-band model processes each frequency independently. Its input consists of one frequency and several context frequencies. The output is the prediction of the clean speech target for the corresponding frequency. These two types of models have distinct characteristics. The full-band model can capture the global spectral context and the long-distance cross-band dependencies. However, it lacks the ability to modeling signal stationarity and attending the local spectral pattern. The sub-band model is just the opposite. In our proposed FullSubNet, we connect a pure full-band model and a pure sub-band model sequentially and use practical joint training to integrate these two types of models’ advantages. We conducted experiments on the DNS challenge (INTERSPEECH 2020) dataset to evaluate the proposed method. Experimental results show that full-band and sub-band information are complementary, and the FullSubNet can effectively integrate them. Besides, the performance of the FullSubNet also exceeds that of the top-ranked methods in the DNS Challenge (INTERSPEECH 2020).},
+	booktitle = icassp,
+	author = {Hao, Xiang and Su, Xiangdong and Horaud, Radu and Li, Xiaofei},
+	month = jun,
+	year = {2021},
+	keywords = {Acoustics, Conferences, Full-band and Sub-band Fusion, FullSubNet, Noise measurement, Real-time systems, Signal processing, Speech Enhancement, Speech enhancement, Sub-band, Training},
+	pages = {6633--6637},
+}
+
+
+@article{wu_reverberation-time-aware_2017,
+	title = {A {Reverberation}-{Time}-{Aware} {Approach} to {Speech} {Dereverberation} {Based} on {Deep} {Neural} {Networks}},
+	volume = {25},
+	issn = {2329-9304},
+	doi = {10.1109/TASLP.2016.2623559},
+	abstract = {A reverberation-time-aware deep-neural-network (DNN)-based speech dereverberation framework is proposed to handle a wide range of reverberation times. There are three key steps in designing a robust system. First, in contrast to sigmoid activation and min-max normalization in state-of-the-art algorithms, a linear activation function at the output layer and global mean-variance normalization of target features are adopted to learn the complicated nonlinear mapping function from reverberant to anechoic speech and to improve the restoration of the low-frequency and intermediate-frequency contents. Next, two key design parameters, namely, frame shift size in speech framing and acoustic context window size at the DNN input, are investigated to show that RT60-dependent parameters are needed in the DNN training stage in order to optimize the system performance in diverse reverberant environments. Finally, the reverberation time is estimated to select the proper frame shift and context window sizes for feature extraction before feeding the log-power spectrum features to the trained DNNs for speech dereverberation. Our experimental results indicate that the proposed framework outperforms the conventional DNNs without taking the reverberation time into account, while achieving a performance only slightly worse than the oracle cases with known reverberation times even for extremely weak and severe reverberant conditions. It also generalizes well to unseen room sizes, loudspeaker and microphone positions, and recorded room impulse responses.},
+	number = {1},
+	journal = ieee-acm-taslp,
+	author = {Wu, Bo and Li, Kehuang and Yang, Minglei and Lee, Chin-Hui},
+	month = jan,
+	year = {2017},
+		keywords = {Acoustic context, Context, Feature extraction, Reverberation, Speech, Speech processing, Training, deep neural networks (DNNs), frame shift, linear output layer, mean-variance normalization, reverberation-time-aware (RTA), speech dereverberation},
+	pages = {102--111},
+}
+
+@article{williamson_complex_2016,
+	title = {Complex {Ratio} {Masking} for {Monaural} {Speech} {Separation}},
+	volume = {24},
+	issn = {2329-9304},
+	doi = {10.1109/TASLP.2015.2512042},
+	abstract = {Speech separation systems usually operate on the short-time Fourier transform (STFT) of noisy speech, and enhance only the magnitude spectrum while leaving the phase spectrum unchanged. This is done because there was a belief that the phase spectrum is unimportant for speech enhancement. Recent studies, however, suggest that phase is important for perceptual quality, leading some researchers to consider magnitude and phase spectrum enhancements. We present a supervised monaural speech separation approach that simultaneously enhances the magnitude and phase spectra by operating in the complex domain. Our approach uses a deep neural network to estimate the real and imaginary components of the ideal ratio mask defined in the complex domain. We report separation results for the proposed method and compare them to related systems. The proposed approach improves over other methods when evaluated with several objective metrics, including the perceptual evaluation of speech quality (PESQ), and a listening test where subjects prefer the proposed approach with at least a 69\% rate.},
+	number = {3},
+	journal = ieee-acm-taslp,
+	author = {Williamson, Donald S. and Wang, Yuxuan and Wang, DeLiang},
+	month = mar,
+	year = {2016},
+	keywords = {Complex ideal ratio mask, Noise measurement, Signal to noise ratio, Spectrogram, Speech, Speech enhancement, Time-frequency analysis, deep neural networks, speech quality, speech separation},
+	pages = {483--492},
+}
+
+@inproceedings{kodrasi_frequency-domain_2014,
+	title = {Frequency-domain single-channel inverse filtering for speech dereverberation: {Theory} and practice},
+	shorttitle = {Frequency-domain single-channel inverse filtering for speech dereverberation},
+	url = {https://ieeexplore.ieee.org/abstract/document/6854590},
+	doi = {10.1109/ICASSP.2014.6854590},
+	abstract = {The objective of single-channel inverse filtering is to design an inverse filter that achieves dereverberation while being robust to an inaccurate room impulse response (RIR) measurement or estimate. Since a stable and causal inverse filter typically does not exist, approximate time-domain inverse filtering techniques such as singlechannel least-squares (SCLS) have been proposed. However, besides being computationally expensive and often infeasible, SCLS generally leads to distortions in the output signal in the presence of RIR inaccuracies. In this paper, a theoretical analysis is initially provided, showing that the direct inversion of the acoustic transfer function in the frequency-domain generally yields instability and acausality issues. In order to resolve these issues, a novel frequency-domain inverse filtering technique is proposed that incorporates regularization and uses a single-channel speech enhancement scheme. Experimental results demonstrate that the proposed technique yields a higher dereverberation performance and has a significantly lower computational complexity compared to the SCLS technique.},
+	urldate = {2024-03-08},
+	booktitle = icassp,
+	author = {Kodrasi, Ina and Gerkmann, Timo and Doclo, Simon},
+	month = may,
+	year = {2014},
+	keywords = {Acoustics, Frequency-domain analysis, Noise, Speech, Speech enhancement, Transfer functions, acoustic single-channel inversion, causality, stability},
+	pages = {5177--5181},
+}
+
+
+@article{li_composite_2023,
+	title = {A {Composite} {T60} {Regression} and {Classification} {Approach} for {Speech} {Dereverberation}},
+	issn = {2329-9304},
+	doi = {10.1109/TASLP.2023.3245423},
+	abstract = {Dereverberation is often performed directly on the reverberant audio signal, without knowledge of the acoustic environment. Reverberation time, $_{\textrm{60}}$, however, is an essential acoustic factor that reflects how reverberation may impact a signal. In this work, we propose to perform dereverberation while leveraging key acoustic information from the environment. More specifically, we develop a joint learning approach that uses a composite $_{\textrm{60}}$ module and a separate dereverberation module to simultaneously perform reverberation time estimation and dereverberation. The reverberation time module provides key features to the dereverberation module during fine tuning. We evaluate our approach in simulated and real environments, and compare against several approaches. The results show that this composite framework improves performance in environments.},
+	journal = ieee-acm-taslp,
+	author = {Li, Yuying and Liu, Yuchen and Williamson, Donald S.},
+	year = {2023},
+	keywords = {Convolution, Estimation, Feature extraction, Noise measurement, Reverberation, Time-frequency analysis, Training, deep neural networks, dereverberation, joint learning, reverberation time},
+	pages = {1--11},
+}
+
+@article{avargel_system_2007,
+	title = {System {Identification} in the {Short}-{Time} {Fourier} {Transform} {Domain} {With} {Crossband} {Filtering}},
+	volume = {15},
+	issn = {1558-7924},
+	url = {https://ieeexplore.ieee.org/abstract/document/4156182},
+	doi = {10.1109/TASL.2006.889720},
+	abstract = {In this paper, we investigate the influence of crossband filters on a system identifier implemented in the short-time Fourier transform (STFT) domain. We derive analytical relations between the number of crossband filters, which are useful for system identification in the STFT domain, and the power and length of the input signal. We show that increasing the number of crossband filters not necessarily implies a lower steady-state mean-square error (mse) in subbands. The number of useful crossband filters depends on the power ratio between the input signal and the additive noise signal. Furthermore, it depends on the effective length of input signal employed for system identification, which is restricted to enable tracking capability of the algorithm during time variations in the system. As the power of input signal increases or as the time variations in the system become slower, a larger number of crossband filters may be utilized. The proposed subband approach is compared to the conventional fullband approach and to the commonly used subband approach that relies on multiplicative transfer function (MTF) approximation. The comparison is carried out in terms of mse performance and computational complexity. Experimental results verify the theoretical derivations and demonstrate the relations between the number of useful crossband filters and the power and length of the input signal},
+	number = {4},
+	urldate = {2024-01-15},
+	journal = ieee-taslp,
+	author = {Avargel, Yekutiel and Cohen, Israel},
+	month = may,
+	year = {2007},
+	pages = {1305--1319},
+}
+
+@ARTICLE{wang_tf-gridnet_2023,
+  author={Wang, Zhong-Qiu and Cornell, Samuele and Choi, Shukjae and Lee, Younglo and Kim, Byeong-Yeol and Watanabe, Shinji},
+  journal={IEEE/ACM Transactions on Audio, Speech, and Language Processing}, 
+  title={TF-GridNet: Integrating Full- and Sub-Band Modeling for Speech Separation}, 
+  year={2023},
+  volume={31},
+  number={},
+  pages={3221-3236},
+  keywords={Noise measurement;Speech enhancement;Task analysis;Reverberation;Computational modeling;Time-domain analysis;Computer architecture;Acoustic beamforming;complex spectral mapping;full- and sub-band integration;speech separation},
+  doi={10.1109/TASLP.2023.3304482}}
+
+
+@inproceedings{roux_sdr_2019,
+	title = {{SDR} – {Half}-baked or {Well} {Done}?},
+	doi = {10.1109/ICASSP.2019.8683855},
+	abstract = {In speech enhancement and source separation, signal-to-noise ratio is a ubiquitous objective measure of denoising/separation quality. A decade ago, the BSS\_eval toolkit was developed to give researchers worldwide a way to evaluate the quality of their algorithms in a simple, fair, and hopefully insightful way: it attempted to account for channel variations, and to not only evaluate the total distortion in the estimated signal but also split it in terms of various factors such as remaining interference, newly added artifacts, and channel errors. In recent years, hundreds of papers have been relying on this toolkit to evaluate their proposed methods and compare them to previous works, often arguing that differences on the order of 0.1 dB proved the effectiveness of a method over others. We argue here that the signal-to-distortion ratio (SDR) implemented in the BSS\_eval toolkit has generally been improperly used and abused, especially in the case of single-channel separation, resulting in misleading results. We propose to use a slightly modified definition, resulting in a simpler, more robust measure, called scale-invariant SDR (SI-SDR). We present various examples of critical failure of the original SDR that SI-SDR overcomes.},
+	booktitle = icassp,
+	author = {Le Roux, Jonathan and Wisdom, Scott and Erdogan, Hakan and Hershey, John R.},
+	month = may,
+	year = {2019},
+	keywords = {objective measure, signal-to-noise-ratio, source separation, speech enhancement},
+	pages = {626--630},
+}
+
+@inproceedings{ratnarajah_towards_2023,
+	title = {Towards {Improved} {Room} {Impulse} {Response} {Estimation} for {Speech} {Recognition}},
+	url = {https://ieeexplore.ieee.org/abstract/document/10094770},
+	doi = {10.1109/ICASSP49357.2023.10094770},
+	abstract = {We propose a novel approach for blind room impulse response (RIR) estimation systems in the context of a downstream application scenario, far-field automatic speech recognition (ASR). We first draw the connection between improved RIR estimation and improved ASR performance, as a means of evaluating neural RIR estimators. We then propose a generative adversarial network (GAN) based architecture that encodes RIR features from reverberant speech and constructs an RIR from the encoded features, and uses a novel energy decay relief loss to optimize for capturing energy-based properties of the input reverberant speech. We show that our model outperforms the state-of-the-art baselines on acoustic benchmarks (by 17\% on the energy decay relief and 22\% on an early-reflection energy metric), as well as in an ASR evaluation task (by 6.9\% in word error rate).},
+	urldate = {2024-01-08},
+	booktitle = icassp,
+	author = {Ratnarajah, Anton and Ananthabhotla, Ishwarya and Ithapu, Vamsi Krishna and Hoffmann, Pablo and Manocha, Dinesh and Calamia, Paul},
+	month = jun,
+	year = {2023},
+	pages = {1--5},
+}
+
+
+@inproceedings{wang_convolutive_2021_waspaa,
+	title = {Convolutive {Prediction} for {Reverberant} {Speech} {Separation}},
+	url = {https://ieeexplore.ieee.org/abstract/document/9632667},
+	doi = {10.1109/WASPAA52581.2021.9632667},
+	abstract = {We investigate the effectiveness of convolutive prediction, a novel formulation of linear prediction for speech dereverberation, for speaker separation in reverberant conditions. The key idea is to first use a deep neural network (DNN) to estimate the direct-path signal of each speaker, and then identify delayed and decayed copies of the estimated direct-path signal. Such copies are likely due to reverberation, and can be directly removed for dereverberation or used as extra features for another DNN to perform better dereverberation and separation. To identify such copies, we solve a linear regression problem per frequency efficiently in the time-frequency (T-F) domain to estimate the underlying room impulse response (RIR). In the multi-channel extension, we perform minimum variance distortionless response (MVDR) beamforming on the outputs of convolutive prediction. The beamforming and dereverberation results are used as extra features for a second DNN to perform better separation and dereverberation. State-of-the-art results are obtained on the SMS-WSJ corpus.},
+	urldate = {2024-01-09},
+	booktitle = waspaa,
+	author = {Wang, Zhong-Qiu and Wichern, Gordon and Le Roux, Jonathan},
+	month = oct,
+	year = {2021},
+	note = {ISSN: 1947-1629},
+	pages = {56--60},
+}
+
+@article{lebart_new_2001,
+	title = {A {New} {Method} {Based} on {Spectral} {Subtraction} for {Speech} {Dereverberation}},
+	volume = {87},
+	abstract = {A new monaural method for the suppression of late room reverberation from speech signals, based on spectral subtraction, is presented. The problem of reverberation suppression differs from classical speech de-noising in that the "reverberation noise" is non stationary. In this paper,
+the use of a novel estimator of the non-stationary reverberation-noise power spectrum, based on a statistical model of late reverberation, is presented. The algorithm is tested on real reverberated signals. The performances for different RIRs with Tr
+ ranging from 0.34 s to
+1.7 s consistently show significant noise reduction with little signal distortion. Moreover, when used as a front end to an automatic speech recognition system, the algorithm brings about dramatic improvements in terms of automatic speech recognition scores in various reverberant environments.},
+	number = {3},
+	journal = {Acta Acustica united with Acustica},
+	author = {Lebart, K. and Boucher, J. M. and Denbigh, P. N.},
+	month = may,
+	year = {2001},
+	pages = {359--366},
+}
+
+
+@inproceedings{jot_analysissynthesis_1992,
+	title = {An analysis/synthesis approach to real-time artificial reverberation},
+	isbn = {978-0-7803-0532-8},
+	doi = {10.1109/ICASSP.1992.226080},
+	abstract = {A general approach is proposed to the problem of realizing a recursive digital display network capable of simulating in real time the perceptively relevant characteristics of the reverberation decay in a room. The analysis/synthesis method presented makes it possible to imitate the late reverberation of a given room by optimizing some of the reverberant filter's parameters. The analysis phase is based on a time-frequency representation of the energy decay, computed from an impulse response measured in the room. The energy decay relief is proposed as a spectral development of the integrated energy decay curve introduced by Schroeder. Its three-dimensional representation allows perceptively relevant visual comparison of two room responses (measured or artificial) and accurate calculation of some widely used objective criteria of room acoustic quality.},
+	booktitle = icassp,
+	author = {Jot, J.-M.},
+	month = mar,
+	year = {1992},
+	pages = {221--224},
+}
+
+
+@inproceedings{chen_gradnorm_2018,
+	title = {{GradNorm}: {Gradient} {Normalization} for {Adaptive} {Loss} {Balancing} in {Deep} {Multitask} {Networks}},
+	shorttitle = {{GradNorm}},
+	abstract = {Deep multitask networks, in which one neural network produces multiple predictive outputs, can offer better speed and performance than their single-task counterparts but are challenging to train properly. We present a gradient normalization (GradNorm) algorithm that automatically balances training in deep multitask models by dynamically tuning gradient magnitudes. We show that for various network architectures, for both regression and classification tasks, and on both synthetic and real datasets, GradNorm improves accuracy and reduces overfitting across multiple tasks when compared to single-task networks, static baselines, and other adaptive multitask loss balancing techniques. GradNorm also matches or surpasses the performance of exhaustive grid search methods, despite only involving a single asymmetry hyperparameter αα{\textbackslash}alpha. Thus, what was once a tedious search process that incurred exponentially more compute for each task added can now be accomplished within a few training runs, irrespective of the number of tasks. Ultimately, we will demonstrate that gradient manipulation affords us great control over the training dynamics of multitask networks and may be one of the keys to unlocking the potential of multitask learning.},
+	booktitle = icml,
+	author = {Chen, Zhao and Badrinarayanan, Vijay and Lee, Chen-Yu and Rabinovich, Andrew},
+	month = jul,
+	year = {2018},
+	pages = {794--803},
+}
+
+
+@misc{zhou_speech_2022,
+	title = {Speech {Dereverberation} with {A} {Reverberation} {Time} {Shortening} {Target}},
+	url = {http://arxiv.org/abs/2204.08765},
+	doi = {10.48550/arXiv.2204.08765},
+	abstract = {This work proposes a new learning target based on reverberation time shortening (RTS) for speech dereverberation. The learning target for dereverberation is usually set as the direct-path speech or optionally with some early reflections. This type of target suddenly truncates the reverberation, and thus it may not be suitable for network training. The proposed RTS target suppresses reverberation and meanwhile maintains the exponential decaying property of reverberation, which will ease the network training, and thus reduce signal distortion caused by the prediction error. Moreover, this work experimentally study to adapt our previously proposed FullSubNet speech denoising network to speech dereverberation. Experiments show that RTS is a more suitable learning target than direct-path speech and early reflections, in terms of better suppressing reverberation and signal distortion. FullSubNet is able to achieve outstanding dereverberation performance.},
+	urldate = {2023-02-22},
+	publisher = {arXiv},
+	author = {Zhou, Rui and Zhu, Wenye and Li, Xiaofei},
+	month = nov,
+	year = {2022},
+	note = {arXiv preprint arXiv:2204.08765},
+	keywords = {Computer Science - Sound, Electrical Engineering and Systems Science - Audio and Speech Processing, Electrical Engineering and Systems Science - Signal Processing},
+}
+
+
+@inproceedings{panayotov_librispeech_2015,
+	title = {Libri{S}peech: {An} {ASR} corpus based on public domain audio books},
+	shorttitle = {Librispeech},
+	doi = {10.1109/ICASSP.2015.7178964},
+	abstract = {This paper introduces a new corpus of read English speech, suitable for training and evaluating speech recognition systems. The LibriSpeech corpus is derived from audiobooks that are part of the LibriVox project, and contains 1000 hours of speech sampled at 16 kHz. We have made the corpus freely available for download, along with separately prepared language-model training data and pre-built language models. We show that acoustic models trained on LibriSpeech give lower error rate on the Wall Street Journal (WSJ) test sets than models trained on WSJ itself. We are also releasing Kaldi scripts that make it easy to build these systems.},
+	booktitle = icassp,
+	author = {Panayotov, Vassil and Chen, Guoguo and Povey, Daniel and Khudanpur, Sanjeev},
+	month = apr,
+	year = {2015},
+	note = {ISSN: 2379-190X},
+	keywords = {Bioinformatics, Blogs, Corpus, Electronic publishing, Genomics, Information services, LibriVox, Resource description framework, Speech Recognition},
+	pages = {5206--5210},
+}
+
+@INPROCEEDINGS{prego_2015_blind,
+  author={de M. Prego, Thiago and de Lima, Amaro A. and Zambrano-López, Rafael and Netto, Sergio L.},
+  booktitle=waspaa, 
+  title={Blind estimators for reverberation time and direct-to-reverberant energy ratio using subband speech decomposition}, 
+  year={2015},
+  volume={},
+  number={},
+  pages={1-5},
+  keywords={Speech;Reverberation;Signal processing algorithms;Algorithm design and analysis;Estimation;Signal to noise ratio;blind estimation;reverberation time;direct-to-reverberant energy ratio;subband analysis},
+  doi={10.1109/WASPAA.2015.7336954}}
+
+
+
+@inproceedings{fuMetricGANUUnsupervisedSpeech2022,
+	title = {{MetricGAN}-{U}: {Unsupervised} {Speech} {Enhancement}/ {Dereverberation} {Based} {Only} on {Noisy}/ {Reverberated} {Speech}},
+	shorttitle = {{MetricGAN}-{U}},
+	doi = {10.1109/ICASSP43922.2022.9747180},
+	abstract = {Most of the deep learning-based speech enhancement models are learned in a supervised manner, which implies that pairs of noisy and clean speech are required during training. Consequently, several noisy speeches recorded in daily life cannot be used to train the model. Although certain unsupervised learning frameworks have also been proposed to solve the "pair" constraint, they still require clean speech or noise for training. Therefore, in this paper, we propose MetricGAN-U, which stands for MetricGANunsupervised, to further release the constraint from conventional unsupervised learning. In MetricGAN-U, only noisy speech is required to train the model by optimizing non-intrusive speech quality metrics. The experimental results verified that MetricGAN-U outperforms baselines in both objective and subjective metrics.},
+	booktitle = icassp,
+	author = {Fu, Szu-Wei and Yu, Cheng and Hung, Kuo-Hsuan and Ravanelli, Mirco and Tsao, Yu},
+	month = may,
+	year = {2022},
+	keywords = {Speech enhancement, Acoustics, Training, Signal processing, Conferences, Training data, Data models, MetricGAN, Unsupervised speech enhancement},
+	pages = {7412--7416},
+	file =  {IEEE Xplore Abstract Record:/home/louis/Zotero/storage/PWRPSYRP/footnotes.html:text/html;IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/WDXL37CG/Fu et al. - 2022 - MetricGAN-U Unsupervised Speech Enhancement Dere.pdf:application/pdf},
+}
+
+@inproceedings{deoliveira24_interspeech,
+  title     = {The PESQetarian: On the Relevance of Goodhart's Law for Speech Enhancement},
+  author    = {Danilo {de Oliveira} and Simon Welker and Julius Richter and Timo Gerkmann},
+  year      = {2024},
+  booktitle = interspeech,
+  pages     = {3854--3858},
+  doi       = {10.21437/Interspeech.2024-2051},
+}
+
+
+@article{schwarMultiScaleSpectralLoss2023,
+	title = {Multi-{Scale} {Spectral} {Loss} {Revisited}},
+	volume = {30},
+	copyright = {https://creativecommons.org/licenses/by/4.0/legalcode},
+	issn = {1070-9908, 1558-2361},
+	doi = {10.1109/LSP.2023.3333205},
+	abstract = {The Multi-Scale Spectral (MSS) loss is commonly used for comparing audio signals, as it provides a good trade-off between temporal and spectral resolution. However, some conﬁguration choices, including window type and size, magnitude compression, as well as the distance between spectrograms, are often set implicitly, even though they can signiﬁcantly impact the loss properties and the convergence of trained models. Particularly in the context of differentiable digital signal processing (DDSP), where learned parameters may explicitly control the frequency of synthesis components, the MSS loss often fails to provide informative gradients. The main goal of this letter is to gain a better understanding of how different conﬁgurations of the MSS loss affect this problem. As an illustrative example, we analyze the task of sinusoid frequency estimation via gradient descent to compare different conﬁgurations and their effect on the loss properties. Furthermore, we show that favorable conﬁgurations can also facilitate unsupervised training of a more complex DDSP additive synthesis autoencoder. Our results indicate that a careful conﬁguration may beneﬁt many applications where the MSS loss is utilized.},
+	language = {en},
+	urldate = {2024-06-27},
+	journal = ieee-spl,
+	author = {Schwär, Simon and Müller, Meinard},
+	year = {2023},
+	pages = {1712--1716},
+	file =  {Schwär and Müller - 2023 - Multi-Scale Spectral Loss Revisited.pdf:/home/louis/Zotero/storage/R3L5YSD9/Schwär and Müller - 2023 - Multi-Scale Spectral Loss Revisited.pdf:application/pdf},
+}
+
+
+@article{wangUSDnetUnsupervisedSpeech2024a,
+	title = {{USDnet}: {Unsupervised} {Speech} {Dereverberation} via {Neural} {Forward} {Filtering}},
+	volume = {32},
+	issn = {2329-9304},
+	shorttitle = {{USDnet}},
+	doi = {10.1109/TASLP.2024.3445120},
+	abstract = {In reverberant conditions with a single speaker, each far-field microphone records a reverberant version of the same speaker signal at a different location. In over-determined conditions, where there are multiple microphones but only one speaker, each recorded mixture signal can be leveraged as a constraint to narrow down the solutions to target anechoic speech and thereby reduce reverberation. Equipped with this insight, we propose USDnet, a novel deep neural network (DNN) approach for unsupervised speech dereverberation (USD). At each training step, we first feed an input mixture to USDnet to produce an estimate for target speech, and then linearly filter the DNN estimate to approximate the multi-microphone mixture so that the constraint can be satisfied at each microphone, thereby regularizing the DNN estimate to approximate target anechoic speech. The linear filter can be estimated based on the mixture and DNN estimate via neural forward filtering algorithms such as forward convolutive prediction. We show that this novel methodology can promote unsupervised dereverberation of single-source reverberant speech.},
+	urldate = {2024-09-09},
+	journal = ieee-acm-taslp,
+	author = {Wang, Zhong-Qiu},
+	year = {2024},
+	keywords = {Filtering algorithms, Mathematical models, Microphones, Noise measurement, Nonlinear filters, Reverberation, Training, Unsupervised neural speech dereverberation (USD)},
+	pages = {3882--3895},
+	file =  {IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/F5AWNUBR/Wang - 2024 - USDnet Unsupervised Speech Dereverberation via Ne.pdf:application/pdf},
+}
+
+
+
+@article{wuReverberationTimeAwareApproachSpeech2017,
+	title = {A {Reverberation}-{Time}-{Aware} {Approach} to {Speech} {Dereverberation} {Based} on {Deep} {Neural} {Networks}},
+	volume = {25},
+	issn = {2329-9304},
+	doi = {10.1109/TASLP.2016.2623559},
+	abstract = {A reverberation-time-aware deep-neural-network (DNN)-based speech dereverberation framework is proposed to handle a wide range of reverberation times. There are three key steps in designing a robust system. First, in contrast to sigmoid activation and min-max normalization in state-of-the-art algorithms, a linear activation function at the output layer and global mean-variance normalization of target features are adopted to learn the complicated nonlinear mapping function from reverberant to anechoic speech and to improve the restoration of the low-frequency and intermediate-frequency contents. Next, two key design parameters, namely, frame shift size in speech framing and acoustic context window size at the DNN input, are investigated to show that RT60-dependent parameters are needed in the DNN training stage in order to optimize the system performance in diverse reverberant environments. Finally, the reverberation time is estimated to select the proper frame shift and context window sizes for feature extraction before feeding the log-power spectrum features to the trained DNNs for speech dereverberation. Our experimental results indicate that the proposed framework outperforms the conventional DNNs without taking the reverberation time into account, while achieving a performance only slightly worse than the oracle cases with known reverberation times even for extremely weak and severe reverberant conditions. It also generalizes well to unseen room sizes, loudspeaker and microphone positions, and recorded room impulse responses.},
+	number = {1},
+	journal = ieee-acm-taslp,
+	author = {Wu, Bo and Li, Kehuang and Yang, Minglei and Lee, Chin-Hui},
+	month = jan,
+	year = {2017},
+	keywords = {Reverberation, Training, Speech processing, Speech, speech dereverberation, Feature extraction, Acoustic context, Context, deep neural networks (DNNs), frame shift, linear output layer, mean-variance normalization, reverberation-time-aware (RTA)},
+	pages = {102--111},
+	file =  {IEEE Xplore Abstract Record:/home/louis/Zotero/storage/RE2LMW9Y/7726012.html:text/html;IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/39AW8JG7/Wu et al. - 2017 - A Reverberation-Time-Aware Approach to Speech Dere.pdf:application/pdf},
+}
+
+
+@article{liCompositeT60Regression2023,
+	title = {A {Composite} {T60} {Regression} and {Classification} {Approach} for {Speech} {Dereverberation}},
+	issn = {2329-9304},
+	doi = {10.1109/TASLP.2023.3245423},
+	abstract = {Dereverberation is often performed directly on the reverberant audio signal, without knowledge of the acoustic environment. Reverberation time, $_{\textrm{60}}$, however, is an essential acoustic factor that reflects how reverberation may impact a signal. In this work, we propose to perform dereverberation while leveraging key acoustic information from the environment. More specifically, we develop a joint learning approach that uses a composite $_{\textrm{60}}$ module and a separate dereverberation module to simultaneously perform reverberation time estimation and dereverberation. The reverberation time module provides key features to the dereverberation module during fine tuning. We evaluate our approach in simulated and real environments, and compare against several approaches. The results show that this composite framework improves performance in environments.},
+	journal = ieee-acm-taslp,
+	author = {Li, Yuying and Liu, Yuchen and Williamson, Donald S.},
+	year = {2023},
+	keywords = {Estimation, Reverberation, Convolution, Training, Time-frequency analysis, Noise measurement, dereverberation, Feature extraction, deep neural networks, joint learning, reverberation time},
+	pages = {1--11},
+	annote = {Estimation of RT\_60 estimation, which informs a dereverb block
+},
+	file =  {IEEE Xplore Abstract Record:/home/louis/Zotero/storage/BHLF7QQ2/10048533.html:text/html;IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/Z2C95TZS/Li et al. - 2023 - A Composite T60 Regression and Classification Appr.pdf:application/pdf},
+}
+
+
+
+@article{10.1121/1.392224,
+    author = {Houtgast, T. and Steeneken, H. J. M.},
+    title = "{A review of the MTF concept in room acoustics and its use for estimating speech intelligibility in auditoria}",
+    journal = jasa,
+    volume = {77},
+    number = {3},
+    pages = {1069-1077},
+    year = {1985},
+    month = {03},
+    abstract = "{The concept of the Modulation Transfer Function (MTF) can successfully be applied to evaluate the quality of speech transmission from a talker to a listener in an auditorium. Typically, depending on the auditorium acoustics, the intensity modulations contained in the original sound are to some extent reduced when measured at a listener’s location, especially for higher modulation frequencies. The implementation of such an acoustical MTF analysis with a sinusoidally modulated test signal is described in detail. The performance of a sound transmission system as revealed by the MTF can be expressed in one single index (the Speech Transmission Index, STI), which relates well to the performance as determined by intelligibility tests with talkers and listeners. A review is given of a series of studies on various aspects of the chain of relations between auditorium acoustics, MTF, STI, and speech intelligibility, illustrating the use of this approach for estimating speech intelligibility, either from MTF calculations at the design stage of an auditorium or from MTF measurements in actual situations.}",
+    issn = {0001-4966},
+    doi = {10.1121/1.392224},
+    eprint = {https://pubs.aip.org/asa/jasa/article-pdf/77/3/1069/11834905/1069\_1\_online.pdf},
+}
+
+@INPROCEEDINGS{lemercier_diffusion_posterior_sampling_2023,
+  author={Lemercier, Jean-Marie and Welker, Simon and Gerkmann, Timo},
+  booktitle=waspaa, 
+  title={Diffusion Posterior Sampling for Informed Single-Channel Dereverberation}, 
+  year={2023},
+  volume={},
+  number={},
+  pages={1-5},
+  keywords={Knowledge engineering;Codes;Conferences;Neural networks;Signal processing algorithms;Estimation;Signal processing;Informed dereverberation;diffusion models;posterior sampling;inverse problems},
+  doi={10.1109/WASPAA58266.2023.10248108}}
+
+@INPROCEEDINGS{rvae-em,
+  author={Wang, Pengyu and Li, Xiaofei},
+  booktitle=icassp, 
+  title={RVAE-EM: Generative Speech Dereverberation Based On Recurrent Variational Auto-Encoder And Convolutive Transfer Function}, 
+  year={2024},
+  volume={},
+  number={},
+  pages={496-500},
+  keywords={Transfer functions;Signal processing algorithms;Estimation;Speech enhancement;Probabilistic logic;Approximation algorithms;Reverberation;Speech enhancement;speech dereverberation;variational auto-encoder;convolutive transfer function;unsupervised learning},
+  doi={10.1109/ICASSP48485.2024.10447010}}
+
+@inproceedings{muckenhirnCycleGANbasedUnpairedSpeech2022a,
+  title = {{{CycleGAN-based Unpaired Speech Dereverberation}}},
+  booktitle = interspeech,
+  author = {Muckenhirn, Hannah and Safin, Aleksandr and Erdogan, Hakan and De Chaumont Quitry, Felix and Tagliasacchi, Marco and Wisdom, Scott and Hershey, John R.},
+  year = {2022},
+  month = sep,
+  pages = {196--200},
+  publisher = {ISCA},
+  doi = {10.21437/Interspeech.2022-10104},
+  urldate = {2024-09-10},
+  abstract = {Typically, neural network-based speech dereverberation models are trained on paired data, composed of a dry utterance and its corresponding reverberant utterance. The main limitation of this approach is that such models can only be trained on large amounts of data and a variety of room impulse responses when the data is synthetically reverberated, since acquiring real paired data is costly. In this paper we propose a CycleGAN-based approach that enables dereverberation models to be trained on unpaired data. We quantify the impact of using unpaired data by comparing the proposed unpaired model to a paired model with the same architecture and trained on the paired version of the same dataset. We show that the performance of the unpaired model is comparable to the performance of the paired model on two different datasets, according to objective evaluation metrics. Furthermore, we run two subjective evaluations and show that both models achieve comparable subjective quality on the AMI dataset, which was not seen during training.},
+  langid = {english},
+  file =  {/home/louis/Zotero/storage/7YR3RDSR/Muckenhirn et al. - 2022 - CycleGAN-based Unpaired Speech Dereverberation.pdf}
+}
+
+
+@inproceedings{yuCycleGANbasedNonparallelSpeech2021,
+	title = {{CycleGAN}-based {Non}-parallel {Speech} {Enhancement} with an {Adaptive} {Attention}-in-attention {Mechanism}},
+	abstract = {Non-parallel training is a difficult but essential task for DNN-based speech enhancement methods, for the lack of adequate noisy and paired clean speech corpus in many real scenarios. In this paper, we propose a novel adaptive attention-in-attention CycleGAN (AIA-CycleGAN) for non-parallel speech enhancement. In previous CycleGAN-based non-parallel speech enhancement methods, the limited mapping ability of the gen-erator may cause performance degradation and insufficient feature learning. To alleviate this degradation, we propose an integration of adaptive time-frequency attention (ATFA) and adaptive hierarchical attention (AHA) to form an attention-in-attention (AIA) module for more flexible feature learning during the mapping procedure. More specifically, ATFA can capture the long-range temporal-spectral contextual information for more effective feature representations, while AHA can flexibly aggregate different AFTA's intermediate output feature maps by adaptive attention weights depending on the global context. Numerous experimental results demonstrate that the proposed approach achieves consistently more superior performance over previous GAN-based and CycleGAN-based methods in non-parallel training. Moreover, experiments in parallel training verify that the proposed AIA-CycleGAN also outperforms most advanced GAN-based and Non-GAN based speech enhancement approaches, especially in maintaining speech integrity and re-ducing speech distortion.},
+	urldate = {2024-09-10},
+	booktitle = {2021 {Asia}-{Pacific} {Signal} and {Information} {Processing} {Association} {Annual} {Summit} and {Conference} ({APSIPA} {ASC})},
+	author = {Yu, Guochen and Wang, Yutian and Zheng, Chengshi and Wang, Hui and Zhang, Qin},
+	month = dec,
+	year = {2021},
+	keywords = {Aggregates, Degradation, Generators, Representation learning, Speech enhancement, Time-frequency analysis, Training},
+	pages = {523--529},
+	file =  {IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/4AVUPI2B/Yu et al. - 2021 - CycleGAN-based Non-parallel Speech Enhancement wit.pdf:application/pdf},
+}
+
+
+@inproceedings{weningerSpeechEnhancementLSTM2015,
+	address = {Cham},
+	title = {Speech {Enhancement} with {LSTM} {Recurrent} {Neural} {Networks} and its {Application} to {Noise}-{Robust} {ASR}},
+	isbn = {978-3-319-22482-4},
+	doi = {10.1007/978-3-319-22482-4_11},
+	abstract = {We evaluate some recent developments in recurrent neural network (RNN) based speech enhancement in the light of noise-robust automatic speech recognition (ASR). The proposed framework is based on Long Short-Term Memory (LSTM) RNNs which are discriminatively trained according to an optimal speech reconstruction objective. We demonstrate that LSTM speech enhancement, even when used ‘naïvely’ as front-end processing, delivers competitive results on the CHiME-2 speech recognition task. Furthermore, simple, feature-level fusion based extensions to the framework are proposed to improve the integration with the ASR back-end. These yield a best result of 13.76 \% average word error rate, which is, to our knowledge, the best score to date.},
+	language = {en},
+	booktitle = {Latent {Variable} {Analysis} and {Signal} {Separation}},
+	publisher = {Springer International Publishing},
+	author = {Weninger, Felix and Erdogan, Hakan and Watanabe, Shinji and Vincent, Emmanuel and Le Roux, Jonathan and Hershey, John R. and Schuller, Björn},
+	editor = {Vincent, Emmanuel and Yeredor, Arie and Koldovský, Zbyněk and Tichavský, Petr},
+	year = {2015},
+	keywords = {Automatic Speech Recognition, Deep Neural Network, Recurrent Neural Network, Source Separation, Speech Enhancement},
+	pages = {91--99},
+	file =  {Full Text PDF:/home/louis/Zotero/storage/QV9UEJ5N/Weninger et al. - 2015 - Speech Enhancement with LSTM Recurrent Neural Netw.pdf:application/pdf},
+}
+
+
+@article{falkNonIntrusiveQualityIntelligibility2010,
+	title = {A {Non}-{Intrusive} {Quality} and {Intelligibility} {Measure} of {Reverberant} and {Dereverberated} {Speech}},
+	volume = {18},
+	issn = {1558-7924},
+	doi = {10.1109/TASL.2010.2052247},
+	abstract = {A modulation spectral representation is investigated for non-intrusive quality and intelligibility measurement of reverberant and dereverberated speech. The representation is obtained by means of an auditory-inspired filterbank analysis of critical-band temporal envelopes of the speech signal. Modulation spectral insights are used to develop an adaptive measure termed speech to reverberation modulation energy ratio. Experimental results show the proposed measure outperforming three standard algorithms for tasks involving estimation of multiple dimensions of perceived coloration, as well as quality measurement and intelligibility estimation of reverberant and dereverberated speech.},
+	number = {7},
+	journal = ieee-taslp,
+	author = {Falk, Tiago H. and Zheng, Chenxi and Chan, Wai-Yip},
+	month = sep,
+	year = {2010},
+	keywords = {Reverberation, reverberation, Speech processing, Speech, Coloration, Databases, dereverberation, Frequency modulation, modulation spectrum, quality diagnosis},
+	pages = {1766--1774},
+	file =  {IEEE Xplore Abstract Record:/home/louis/Zotero/storage/47H96DQD/5547575.html:text/html;IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/K8QK2NH5/Falk et al. - 2010 - A Non-Intrusive Quality and Intelligibility Measur.pdf:application/pdf},
+}
+
+@article{joyceSabineReverberationTime1975,
+    author = {Joyce, W. B.},
+    title = "{Sabine’s reverberation time and ergodic auditoriums}",
+    journal = jasa,
+    volume = {58},
+    number = {3},
+    pages = {643-655},
+    year = {1975},
+    month = {09},
+    abstract = "{It is shown in geometrical acoustics that ergodic specular enclosures do exist and that in such auditoriums, but not in general, 4V/S′ is the exact mean directed path length (V is volume and S′ is any part of surface area S). Sabine’s expression is then demonstrated to yield the exact reverberation time, provided the enclosure is mixing and provided the inhomogeneous anisotropic surface absorptivity is sufficiently weak. It is further proven that the functional form of Sabine’s expression cannot be modified so as to become correct for large absorption. In an attempt to reassign credit and to reconcile these results with influential findings to the contrary, a short historical account is added. Conditions imposed upon the surface reflectivity—whether the reflectivity be reversible (specular or other) or irreversible (statistical) —by the second law of thermodynamics and by the principle of detailed balance are evaluated. Extensions (e.g., mean length of curved paths in an ergodic auditorium with a thermal gradient) and other applications (electroluminescent‐diode design) are noted.Subject Classification: 55.20, 55.30, 55.55. }",
+    issn = {0001-4966},
+    doi = {10.1121/1.380711},
+    eprint = {https://pubs.aip.org/asa/jasa/article-pdf/58/3/643/11536530/643\_1\_online.pdf},
+}
+
+
+@article{blesser2001synthesisOfReverbViewPoints, 
+author={Blesser  Barry A.}, 
+journal={journal of the audio engineering society}, 
+title={an interdisciplinary synthesis of reverberation viewpoints}, 
+year={2001}, 
+volume={49}, 
+issue={10}, 
+pages={867-903}, 
+month={10},} 
+
+@phdthesis{polackTransmissionEnergieSonore1988,
+	type = {{PhD} {Thesis}},
+	title = {La transmission de l'energie sonore dans les salles},
+	author = {Polack, Jean-Dominique},
+	year = {1988},
+	keywords = {Room acoustics, Measurement, Acoustique architecturale, Acoustique moléculaire, Acoustique salle, Architectural acoustics, Domaines classiques de la physique, Mesure, Perception, Physique, Simulation, Son -- Mesure, Son -- Propagation, Sound transmission, Traitement du signal, Transmission son},
+	annote = {1988LEMA1011},
+	annote = {Sous la direction de  Michel Bruneau. Soutenue en 1988,à Le Mans .},
+	annote = {Thèse de doctorat dirigée par Bruneau, Michel Physique Le Mans 1988},
+}
+
+@inproceedings{bahrman24_interspeech,
+  title     = {Speech dereverberation constrained on room impulse response characteristics},
+  author    = {Louis Bahrman and Mathieu Fontaine and Jonathan {Le Roux} and Gaël Richard},
+  year      = {2024},
+  booktitle = {Interspeech 2024},
+  pages     = {622--626},
+  doi       = {10.21437/Interspeech.2024-1173},
+}
+
+@INPROCEEDINGS{zhou_2023_reverb_time_shortening,
+  author={Zhou, Rui and Zhu, Wenye and Li, Xiaofei},
+  booktitle=icassp, 
+  title={Speech Dereverberation with a Reverberation Time Shortening Target}, 
+  year={2023},
+  volume={},
+  number={},
+  pages={1-5},
+  keywords={Training;Acoustic distortion;Noise reduction;Reflection;Reverberation;Speech processing;Speech dereverberation;Reverberation time shortening;Fullsubnet},
+  doi={10.1109/ICASSP49357.2023.10096164}}
+
+
+@manual{wsj1,
+  author = {Garofolo, J. S. and others},
+  title = {{CSR-II} ({WSJ1}) Complete {LDC94S13A}},
+  address = {Philadelphia},
+  organization = {Linguistic Data Consortium},
+  year = {1994},
+}
+
+
+@inproceedings{scheibler_pyroomacoustics_2018,
+	title = {Pyroomacoustics: {A} {Python} {Package} for {Audio} {Room} {Simulation} and {Array} {Processing} {Algorithms}},
+	shorttitle = {Pyroomacoustics},
+	doi = {10.1109/ICASSP.2018.8461310},
+	urldate = {2024-03-09},
+	booktitle = icassp,
+	author = {Scheibler, Robin and Bezzam, Eric and Dokmanić, Ivan},
+	month = apr,
+	year = {2018},
+	keywords = {Array signal processing, Computer Science - Sound, Electrical Engineering and Systems Science - Audio and Speech Processing, Generators, Mathematical model, Microphones, Object oriented modeling, Python, RIR, Three-dimensional displays, rapid prototyping, reference implementations, reproducibility, simulation},
+	pages = {351--355},
+}
+
+@misc{molinerBUDDySingleChannelBlind2024,
+	title = {{BUDDy}: {Single}-{Channel} {Blind} {Unsupervised} {Dereverberation} with {Diffusion} {Models}},
+	shorttitle = {{BUDDy}},
+	abstract = {In this paper, we present an unsupervised single-channel method for joint blind dereverberation and room impulse response estimation, based on posterior sampling with diffusion models. We parameterize the reverberation operator using a filter with exponential decay for each frequency subband, and iteratively estimate the corresponding parameters as the speech utterance gets refined along the reverse diffusion trajectory. A measurement consistency criterion enforces the fidelity of the generated speech with the reverberant measurement, while an unconditional diffusion model implements a strong prior for clean speech generation. Without any knowledge of the room impulse response nor any coupled reverberant-anechoic data, we can successfully perform dereverberation in various acoustic scenarios. Our method significantly outperforms previous blind unsupervised baselines, and we demonstrate its increased robustness to unseen acoustic conditions in comparison to blind supervised methods. Audio samples and code are available online1.},
+	language = {en},
+	urldate = {2024-06-27},
+	publisher = {arXiv},
+	author = {Moliner, Eloi and Lemercier, Jean-Marie and Welker, Simon and Gerkmann, Timo and Välimäki, Vesa},
+	month = may,
+	year = {2024},
+	keywords = {Computer Science - Machine Learning, Computer Science - Sound, Electrical Engineering and Systems Science - Audio and Speech Processing},
+	annote = {Comment: Submitted to IWAENC 2024},
+	file =  {Moliner et al. - 2024 - BUDDy Single-Channel Blind Unsupervised Dereverbe.pdf:/home/louis/Zotero/storage/PFM57459/Moliner et al. - 2024 - BUDDy Single-Channel Blind Unsupervised Dereverbe.pdf:application/pdf},
+}
+
+
+@article{lemercierStoRMDiffusionBasedStochastic2023,
+	title = {{StoRM}: {A} {Diffusion}-{Based} {Stochastic} {Regeneration} {Model} for {Speech} {Enhancement} and {Dereverberation}},
+	volume = {31},
+	issn = {2329-9304},
+	shorttitle = {{StoRM}},
+	doi = {10.1109/TASLP.2023.3294692},
+	abstract = {Diffusion models have shown a great ability at bridging the performance gap between predictive and generative approaches for speech enhancement. We have shown that they may even outperform their predictive counterparts for non-additive corruption types or when they are evaluated on mismatched conditions. However, diffusion models suffer from a high computational burden, mainly as they require to run a neural network for each reverse diffusion step, whereas predictive approaches only require one pass. As diffusion models are generative approaches they may also produce vocalizing and breathing artifacts in adverse conditions. In comparison, in such difficult scenarios, predictive models typically do not produce such artifacts but tend to distort the target speech instead, thereby degrading the speech quality. In this work, we present a stochastic regeneration approach where an estimate given by a predictive model is provided as a guide for further diffusion. We show that the proposed approach uses the predictive model to remove the vocalizing and breathing artifacts while producing very high quality samples thanks to the diffusion model, even in adverse conditions. We further show that this approach enables to use lighter sampling schemes with fewer diffusion steps without sacrificing quality, thus lifting the computational burden by an order of magnitude. Source code and audio examples are available online.},
+	urldate = {2024-01-25},
+	journal = ieee-acm-taslp,
+	author = {Lemercier, Jean-Marie and Richter, Julius and Welker, Simon and Gerkmann, Timo},
+	year = {2023},
+	keywords = {Speech enhancement, Task analysis, Computational modeling, Predictive models, Stochastic processes, speech enhancement, speech dereverberation, Diffusion models, Diffusion processes, Mathematical models, predictive learning, score-based generative models},
+	pages = {2724--2737},
+	file =  {IEEE Xplore Abstract Record:/home/louis/Zotero/storage/AZC3D942/10180108.html:text/html;IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/NMG9WCCR/Lemercier et al. - 2023 - StoRM A Diffusion-Based Stochastic Regeneration M.pdf:application/pdf},
+}
+
+@INPROCEEDINGS{lemercierAnalysingDiffusionbasedGenerative2022,
+  author={Lemercier, Jean-Marie and Richter, Julius and Welker, Simon and Gerkmann, Timo},
+  booktitle=icassp, 
+  title={Analysing Diffusion-based Generative Approaches Versus Discriminative Approaches for Speech Restoration}, 
+  year={2023},
+  volume={},
+  number={},
+  pages={1-5},
+  keywords={Time-frequency analysis;Computer vision;Acoustic distortion;Computational modeling;Noise reduction;Neural networks;Bandwidth;generative modelling;diffusion models;speech enhancement;dereverberation;bandwidth extension},
+  doi={10.1109/ICASSP49357.2023.10095258}}
+
+@inproceedings{fangVariationalAutoencoderSpeech2021,
+	title = {Variational {Autoencoder} for {Speech} {Enhancement} with a {Noise}-{Aware} {Encoder}},
+	doi = {10.1109/ICASSP39728.2021.9414060},
+	abstract = {Recently, a generative variational autoencoder (VAE) has been proposed for speech enhancement to model speech statistics. However, this approach only uses clean speech in the training phase, making the estimation particularly sensitive to noise presence, especially in low signal-to-noise ratios (SNRs). To increase the robustness of the VAE, we propose to include noise information in the training phase by using a noise-aware encoder trained on noisy-clean speech pairs. We evaluate our approach on real recordings of different noisy environments and acoustic conditions using two different noise datasets. We show that our proposed noise-aware VAE outperforms the standard VAE in terms of overall distortion without increasing the number of model parameters. At the same time, we demonstrate that our model is capable of generalizing to unseen noise conditions better than a supervised feedforward deep neural network (DNN). Furthermore, we demonstrate the robustness of the model performance to a reduction of the noisy-clean speech training data size.},
+	booktitle = icassp,
+	author = {Fang, Huajian and Carbajal, Guillaume and Wermter, Stefan and Gerkmann, Timo},
+	month = jun,
+	year = {2021},
+	keywords = {Estimation, Speech enhancement, Acoustics, Training, Robustness, speech enhancement, Training data, variational autoencoder, generative model, Nonlinear distortion, semi-supervised learning},
+	pages = {676--680},
+	annote = {Hyper inteligent, on minimise la KL dans l’espace latent entre un encoder entrainé sur du signal sec et du signal bruité
+},
+	file = {IEEE Xplore Abstract Record:/home/louis/Zotero/storage/8JM4SZFW/9414060.html:text/html;IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/9VU7UTP3/Fang et al. - 2021 - Variational Autoencoder for Speech Enhancement wit.pdf:application/pdf},
+}
+
+
+@inproceedings{leglaiveRecurrentVariationalAutoencoder2020,
+	title = {A {Recurrent} {Variational} {Autoencoder} for {Speech} {Enhancement}},
+	doi = {10.1109/ICASSP40776.2020.9053164},
+	abstract = {This paper presents a generative approach to speech enhancement based on a recurrent variational autoencoder (RVAE). The deep generative speech model is trained using clean speech signals only, and it is combined with a nonnegative matrix factorization noise model for speech enhancement. We propose a variational expectation-maximization algorithm where the encoder of the RVAE is finetuned at test time, to approximate the distribution of the latent variables given the noisy speech observations. Compared with previous approaches based on feed-forward fully-connected architectures, the proposed recurrent deep generative speech model induces a posterior temporal dynamic over the latent variables, which is shown to improve the speech enhancement results.},
+	booktitle =icassp,
+	author = {Leglaive, Simon and Alameda-Pineda, Xavier and Girin, Laurent and Horaud, Radu},
+	month = may,
+	year = {2020},
+	keywords = {Speech enhancement, Signal processing algorithms, variational inference, Noise measurement, Signal processing, nonnegative matrix factorization, Approximation algorithms, Heuristic algorithms, Markov processes, recurrent variational autoencoders},
+	pages = {371--375},
+	file = {IEEE Xplore Abstract Record:/home/louis/Zotero/storage/WCPMGHI2/9053164.html:text/html;IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/42YQYWHA/Leglaive et al. - 2020 - A Recurrent Variational Autoencoder for Speech Enh.pdf:application/pdf},
+}
+
+
+@incollection{Gaubitch2010_dereverb_lpc,
+	address = {London},
+	title = {Dereverberation using {LPC}-based approaches},
+	isbn = {978-1-84996-056-4},
+	abstract = {A class of reverberant speech enhancement techniques involve processing of the linear prediction residual signal following Linear Predictive Coding (LPC). These approaches are based on the assumption that reverberation is mainly confined to the prediction residual and affects the LPC coefficients to a lesser extent. This chapter begins with a study on the effects of reverberation on the LPC parameters where mathematical tools from statistical room acoustics are used in the analysis. Consequently, a general framework for dereverberation using LPC is formulated and several existing methods utilizing this approach are reviewed. Finally, a specific method for processing a reverberant prediction residual is presented in detail. This method uses a combination of spatial averaging and larynx cycle-based temporal averaging. Experiments with a microphone array in a small office demonstrate the dereverberation and noise suppression of the spatiotemporal averaging method, showing up to a 5 dB improvement in segmental SRR and 0.33 in the normalized Bark spectral distortion score.},
+	booktitle = {Speech dereverberation},
+	publisher = {Springer London},
+	author = {Gaubitch, Nikolay D. and Thomas, Mark R. P. and Naylor, Patrick A.},
+	editor = {Naylor, Patrick A. and Gaubitch, Nikolay D.},
+	year = {2010},
+	doi = {10.1007/978-1-84996-056-4_4},
+	pages = {95--128},
+}
+
+
+@inproceedings{rouxSDRHalfbakedWell2019,
+	title = {{SDR} – {Half}-baked or {Well} {Done}?},
+	doi = {10.1109/ICASSP.2019.8683855},
+	abstract = {In speech enhancement and source separation, signal-to-noise ratio is a ubiquitous objective measure of denoising/separation quality. A decade ago, the BSS\_eval toolkit was developed to give researchers worldwide a way to evaluate the quality of their algorithms in a simple, fair, and hopefully insightful way: it attempted to account for channel variations, and to not only evaluate the total distortion in the estimated signal but also split it in terms of various factors such as remaining interference, newly added artifacts, and channel errors. In recent years, hundreds of papers have been relying on this toolkit to evaluate their proposed methods and compare them to previous works, often arguing that differences on the order of 0.1 dB proved the effectiveness of a method over others. We argue here that the signal-to-distortion ratio (SDR) implemented in the BSS\_eval toolkit has generally been improperly used and abused, especially in the case of single-channel separation, resulting in misleading results. We propose to use a slightly modified definition, resulting in a simpler, more robust measure, called scale-invariant SDR (SI-SDR). We present various examples of critical failure of the original SDR that SI-SDR overcomes.},
+	booktitle = icassp,
+	author = {Roux, Jonathan Le and Wisdom, Scott and Erdogan, Hakan and Hershey, John R.},
+	month = may,
+	year = {2019},
+	note = {ISSN: 2379-190X},
+	keywords = {speech enhancement, source separation, objective measure, signal-to-noise-ratio},
+	pages = {626--630},
+	file = {IEEE Xplore Abstract Record:/home/louis/Zotero/storage/UB23ALP7/8683855.html:text/html;IEEE Xplore Full Text PDF:/home/louis/Zotero/storage/2PYVAM2H/Roux et al. - 2019 - SDR – Half-baked or Well Done.pdf:application/pdf},
+}
+
+@ARTICLE{stoi,
+  author={Jensen, Jesper and Taal, Cees H.},
+  journal=ieee-acm-taslp, 
+  title={An Algorithm for Predicting the Intelligibility of Speech Masked by Modulated Noise Maskers}, 
+  year={2016},
+  volume={24},
+  number={11},
+  pages={2009-2022},
+  keywords={Speech;Correlation;Noise measurement;Speech processing;Indexes;Prediction algorithms;Modulation;Modulated noise sources;noise reduction;objective distortion measures;speech enhancement;speech intelligibility prediction},
+  doi={10.1109/TASLP.2016.2585878}}
+
+@article{wb_pesq,
+  title={P. 862.2: Wideband extension to recommendation p. 862 for the assessment of wideband telephone networks and speech codecs},
+  author={Rec, ITUT},
+  journal={International Telecommunication Union, CH--Geneva},
+  volume={41},
+  pages={48--60},
+  year={2005}
+}
